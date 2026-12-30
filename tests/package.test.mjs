@@ -37,7 +37,7 @@ test('the preview is unpublished and contains only the reviewed entry points', (
 })
 
 test('the archive includes every stylesheet asset and both notices, with no unrelated files', () => {
-  const expected = new Set(['package.json', 'README.md', 'LICENSE', 'fonts/Newsreader-OFL.txt', 'fonts/Plex-OFL.txt'])
+  const expected = new Set(['package.json', 'README.md', 'LICENSE', 'numbers.js', 'fonts/Newsreader-OFL.txt', 'fonts/Plex-OFL.txt'])
   for (const entry of Object.values(manifest.exports)) {
     for (const path of typeof entry === 'string' ? [entry] : Object.values(entry)) {
       expected.add(path.slice(2))

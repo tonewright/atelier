@@ -46,6 +46,7 @@ jobs:
           node tools/check-surfaces.mjs
           node tools/check-time.mjs
           node tools/check-accessibility.mjs
+          node tools/check-localization.mjs
           cd tests/consumer
           npm test -- --browser
       - name: Check editing and recovery in Firefox
@@ -53,3 +54,4 @@ jobs:
         run: |
           node node_modules/playwright-core/cli.js install firefox
           node tools/check-accessibility.mjs --firefox
+          node tools/check-localization.mjs --firefox

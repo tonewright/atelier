@@ -15,7 +15,7 @@ const guideWords = {
     rejected: value => 'Change declined. Kept ' + value + '.',
     art: 'Print', view: 'View',
     search: 'Find layers', filter: 'Layer group', all: 'All', show: 'Show selected', reveal: 'Reveal selected',
-    count: (n, total) => n ? n + ' of ' + total : 'No matches',
+    count: (n, total) => n === 1 ? 'One layer of ' + total : n ? n + ' of ' + total : 'No matches',
     opacity: 'Opacity', notation: 'Colour format', visibility: name => name + ' visibility',
     inPrint: 'Included in the saved print.', viewOnly: 'The grid stays out of the saved print.',
     hidden: name => 'Show ' + name + ' to adjust opacity.',
@@ -47,7 +47,7 @@ const guideWords = {
     rejected: value => 'Modification refusée. Valeur conservée à ' + value + '.',
     art: 'Estampe', view: 'Vue',
     search: 'Rechercher', filter: 'Groupe de calques', all: 'Tous', show: 'Voir la sélection', reveal: 'Révéler la sélection',
-    count: (n, total) => n ? n + ' sur ' + total : 'Aucun résultat',
+    count: (n, total) => n === 1 ? 'Un calque sur ' + total : n ? n + ' sur ' + total : 'Aucun résultat',
     opacity: 'Opacité', notation: 'Format de couleur', visibility: name => 'Visibilité du calque ' + name,
     inPrint: 'Visible dans l’estampe enregistrée.', viewOnly: 'La grille reste hors de l’estampe.',
     hidden: name => 'Affichez le calque ' + name + ' pour régler son opacité.',
@@ -79,7 +79,9 @@ const guideWords = {
     rejected: value => 'رُفض التغيير. بقيت القيمة ' + value + '.',
     art: 'اللوحة', view: 'العرض',
     search: 'بحث في الطبقات', filter: 'مجموعة الطبقات', all: 'الكل', show: 'عرض المحدد', reveal: 'إظهار المحدد',
-    count: (n, total) => n ? n.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG') : 'لا توجد نتائج',
+    count: (n, total) => n === 1 ? 'طبقة واحدة من ' + region.number.format(total)
+      : n === 2 ? 'طبقتان من ' + region.number.format(total)
+      : n ? region.number.format(n) + ' من ' + region.number.format(total) : 'لا توجد نتائج',
     opacity: 'العتامة', notation: 'تنسيق اللون', visibility: name => 'إظهار طبقة ' + name,
     inPrint: 'تظهر الطبقة في اللوحة المحفوظة.', viewOnly: 'لا تظهر الشبكة في اللوحة المحفوظة.',
     hidden: name => 'أظهر طبقة ' + name + ' لضبط العتامة.',

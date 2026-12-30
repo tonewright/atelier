@@ -1,6 +1,6 @@
 # Accessibility · From a rejected value to a saved print
 
-**A7.3 · In progress.** Can someone recover an edit, change tools and save the intended result without a mouse? In the [showcase](../../showcase/index.html), the same print follows the artist across all nine sections. This lets us verify the final artwork as well as focus, names and readings along the way.
+**A7.3 study · Manual trials open.** Can someone recover an edit, change tools and save the intended result without a mouse? In the [showcase](../../showcase/index.html), the same print follows the artist across all nine sections. This lets us verify the final artwork as well as focus, names and readings along the way.
 
 The [review criteria](../research/systems.md#accessibility-has-observable-outcomes) use WCAG 2.2 AA as a design reference. The following results cover specific tasks. They establish neither conformance nor support for a device.
 

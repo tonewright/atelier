@@ -39,9 +39,10 @@ export async function checkBrowser(folder) {
       </fieldset>
     </body></html>`)
     for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css', 'colour.css', 'surfaces.css', 'time.css']) await page.addStyleTag({ content: read(style) })
-    await page.evaluate(async ([collection, precision, actions, colour, surfaces, time]) => {
+    await page.evaluate(async ([collection, precision, actions, colour, surfaces, time, numbers]) => {
+      const dependency = URL.createObjectURL(new Blob([numbers], { type: 'text/javascript' }))
       async function load(source) {
-        const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
+        const url = URL.createObjectURL(new Blob([source.replace('./numbers.js', dependency)], { type: 'text/javascript' }))
         try { return await import(url) } finally { URL.revokeObjectURL(url) }
       }
       window.time = await load(time)
@@ -53,6 +54,7 @@ export async function checkBrowser(folder) {
       window.binding = bindTooltip(trigger, hint)
       const { bindCollection } = await load(collection)
       const { bindPrecisionRange, bindPrecisionField, bindPrecisionRow } = await load(precision)
+      URL.revokeObjectURL(dependency)
       let selected = 'a'
       window.parts = bindCollection(document.querySelector('.collection'), {
         items: [{ id: 'a', label: 'Dial', group: 'Face' }, { id: 'b', label: 'Moon', group: 'Face' }],
@@ -81,6 +83,10 @@ export async function checkBrowser(folder) {
       const row = document.querySelector('.at-precision')
       window.angle = { value: 0, calls: 0 }
       window.rotation = bindPrecisionRow(row, {
+        entry: {
+          parse: text => /^-?\d+(,\d+)?$/.test(text) ? Number(text.replace(',', '.')) : null,
+          format: n => n.toString().replace('.', ',')
+        },
         read: () => window.angle.value,
         preview(n) { row.dataset.preview = String(n) },
         commit(n) {
@@ -90,7 +96,7 @@ export async function checkBrowser(folder) {
         format: n => n + '°',
         describe: (state, n) => state + ' ' + n
       })
-    }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js'), read('surfaces.js'), read('time.js')])
+    }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js'), read('surfaces.js'), read('time.js'), read('numbers.js')])
     const search = page.getByRole('searchbox', { name: 'Find parts' })
     await search.fill('moon')
     await search.press('Enter')
@@ -154,28 +160,30 @@ export async function checkBrowser(folder) {
     await angle.focus()
     await page.keyboard.down('ArrowLeft')
     await page.keyboard.down('ArrowLeft')
-    assert.equal(await number.inputValue(), '-0.5')
+    assert.equal(await number.inputValue(), '-0,5')
     assert.equal(await row.getAttribute('data-preview'), '-0.5')
     assert.equal(await page.evaluate(() => window.angle.calls), 0)
     await page.keyboard.up('ArrowLeft')
-    await number.fill('-0.5')
+    await number.fill('-0,5')
     await number.press('Enter')
     assert.deepEqual(await page.evaluate(() => window.angle), { value: -0.5, calls: 1 })
     await number.fill('1')
     await number.press('Enter')
     assert.equal(await row.getByRole('status').textContent(), 'rejected -0.5')
     assert.equal(await row.getAttribute('data-preview'), '-0.5')
-    assert.equal(await number.inputValue(), '-0.5')
-    await number.fill('0.25')
+    assert.equal(await number.inputValue(), '-0,5')
+    await number.fill('0,25')
     await page.evaluate(() => { window.angle.value = -1; window.rotation.refresh() })
     assert.equal(await row.getAttribute('data-preview'), '-1')
     assert.equal(await angle.getAttribute('aria-valuetext'), '-1°')
     await row.getByText('Less').evaluate(button => button.click())
     assert.equal(await number.inputValue(), '-1')
     await row.getByText('More').click()
-    assert.equal(await number.inputValue(), '-0.75')
-    await number.fill('0.5')
+    assert.equal(await number.inputValue(), '-0,75')
+    await number.fill('0,5')
     await page.evaluate(() => window.rotation.destroy())
+    assert.equal(await number.getAttribute('type'), 'number')
+    assert.equal(await number.inputValue(), '-0.75')
     assert.equal(await row.getAttribute('data-preview'), '-0.75')
     await row.getByText('More').click()
     await number.fill('0')
@@ -205,6 +213,8 @@ async function checkColour(page) {
     window.picker = window.bindColourPicker(root, {
       wells: ['paper'], palette: ['#000000', '#FFFFFF', '#112233'],
       messages: {
+        degrees: n => n + ' degrees',
+        reading: (name, code) => name + ' ' + code,
         well: () => 'Paper', name: hex => hex === '#FFFFFF' ? 'White' : 'Ink',
         palette: 'Colours', hex: 'Hex', hue: 'Hue', saturation: 'Saturation', brightness: 'Brightness',
         apply: 'Apply', cancel: 'Cancel', invalidHex: 'Use six digits', invalidPercent: 'Use 0–100',
@@ -220,6 +230,7 @@ async function checkColour(page) {
   })
   const root = page.locator('.at-colour')
   const hex = root.getByRole('textbox')
+  assert.match(await root.getByRole('slider').getAttribute('aria-valuetext'), / degrees$/)
   const white = root.getByRole('button', { name: 'White #FFFFFF' })
   const receipts = () => page.evaluate(() => window.receipts)
   await root.evaluate(node => { node.disabled = true })

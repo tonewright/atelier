@@ -54,7 +54,16 @@ export function bindPrecisionField(
 
 export type PrecisionState = 'ready' | 'preview' | 'invalid' | 'rejected'
 
+export interface NumberEntry {
+  /** Format an editable number without its unit. */
+  format: (value: number) => string
+  /** Parse the entire draft in display units. Return null for incomplete or invalid input. */
+  parse: (text: string) => number | null
+}
+
 export interface PrecisionRowHost {
+  /** Opt into localized text entry with native bounds and steps. */
+  entry?: NumberEntry
   /** Return an accepted, in-range reading on a native step. */
   read: () => number
   /** Display a draft or restore the original without writing history. */

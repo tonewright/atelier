@@ -28,6 +28,11 @@ const languages = {
 
 const byId = id => document.getElementById(id)
 const language = byId('language')
+let region = readings(language.value)
+const entryFormat = {
+  parse: text => region.entry.parse(text),
+  format: value => region.entry.format(value)
+}
 const paper = byId('paper')
 let scale = 1
 let zoomPercent = 100
@@ -39,7 +44,7 @@ function frame(next) {
   const size = 800 / scale
   const edge = (800 - size) / 2
   paper.firstElementChild.setAttribute('viewBox', [edge, edge, size, size].join(' '))
-  byId('zoom').value = new Intl.NumberFormat(language.value, { style: 'percent' }).format(scale)
+  byId('zoom').value = region.percent.format(scale)
   const previous = document.activeElement
   byId('out').disabled = byId('fit').disabled = scale === 1
   byId('in').disabled = scale === 2
@@ -74,7 +79,8 @@ function draw() {
 }
 function translate() {
   const copy = { ...languages[language.value], ...words() }
-  document.documentElement.lang = language.value
+  region = readings(language.value)
+  document.documentElement.lang = region.locale
   document.documentElement.dir = language.value === 'ar' ? 'rtl' : 'ltr'
   for (const el of document.querySelectorAll('[data-copy]')) el.textContent = copy[el.dataset.copy]
   for (const id of ['in', 'out']) byId(id).setAttribute('aria-label', copy[id])

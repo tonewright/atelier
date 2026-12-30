@@ -12,7 +12,8 @@ function moduleSource(name, testHook, bindings) {
   const script = read('controls/' + name + '.js').toString()
   const footer = `if (typeof module !== 'undefined') module.exports = { ${testHook} }\n`
   if (!script.endsWith(footer)) throw Error('Review the test footer in ' + name)
-  return script.slice(0, -footer.length) + 'export { ' + bindings.join(', ') + ' }\n'
+  const imports = ['precision', 'colour'].includes(name) ? "import { localNumber } from './numbers.js'\n" : ''
+  return imports + script.slice(0, -footer.length) + 'export { ' + bindings.join(', ') + ' }\n'
 }
 
 // Every output has a named source. Never copy a directory or reuse a build.
@@ -21,6 +22,7 @@ export function packageFiles() {
     ['package.json', read('package/manifest.json')],
     ['README.md', read('package/README.md')],
     ['LICENSE', read('LICENSE')],
+    ['numbers.js', read('controls/numbers.js').toString() + 'export { localNumber }\n'],
     ['actions.js', moduleSource('actions', 'hintPosition', ['bindTooltip'])],
     ['actions.d.ts', read('package/actions.d.ts')],
     ['actions.css', read('controls/actions.css')],

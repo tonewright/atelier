@@ -101,20 +101,21 @@ function bindPrecisionRange(range, host) {
   }
 }
 
-function bindPrecisionField(field, host, { explicit = false } = {}) {
+function bindPrecisionField(field, host, { explicit = false, numbers } = {}) {
   const controller = new AbortController()
   let dirty = false
   const listen = (type, fn) => field.addEventListener(type, fn, { signal: controller.signal })
 
   function preview() {
     dirty = true
-    if (!field.validity.valid || !Number.isFinite(field.valueAsNumber)) {
+    const value = numbers ? numbers.read() : field.valueAsNumber
+    if (!field.validity.valid || !Number.isFinite(value)) {
       field.setAttribute('aria-invalid', 'true')
       host.invalid()
       return false
     }
     field.removeAttribute('aria-invalid')
-    host.preview(field.valueAsNumber)
+    host.preview(value)
     return true
   }
   function commit() {
@@ -150,7 +151,8 @@ function bindPrecisionField(field, host, { explicit = false } = {}) {
     commit, cancel,
     editing: () => dirty,
     step(direction) {
-      if (direction > 0) field.stepUp()
+      if (numbers) numbers.step(direction)
+      else if (direction > 0) field.stepUp()
       else field.stepDown()
       if (preview() && !explicit) commit()
     },
@@ -189,8 +191,11 @@ function bindPrecisionRow(root, host) {
     return value
   }
   let original = accepted()
+  const lifetime = new AbortController()
+  const numbers = host.entry && localNumber(field, host.entry, lifetime.signal)
   function render(value, state, keepDraft = false) {
-    if (!keepDraft) field.valueAsNumber = value
+    if (numbers) numbers.write(value, keepDraft)
+    else if (!keepDraft) field.valueAsNumber = value
     range.valueAsNumber = value
     range.setAttribute('aria-valuetext', host.format(value))
     range.style.setProperty('--at-progress', 100 * (value - min) / (max - min) + '%')
@@ -216,7 +221,7 @@ function bindPrecisionRow(root, host) {
     preview(value) { host.preview(value); render(value, 'preview', true) },
     invalid() { restore('invalid') },
     discard: cancel, cancel, commit
-  })
+  }, { numbers })
   const slider = bindPrecisionRange(range, {
     read: () => original,
     preview(value) { host.preview(value); render(value, 'preview') },
@@ -241,6 +246,7 @@ function bindPrecisionRow(root, host) {
       for (const button of [down, up]) button.removeEventListener('click', stepOnce)
       slider.destroy()
       entry.destroy()
+      lifetime.abort()
     }
   }
 }
