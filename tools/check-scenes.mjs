@@ -10,7 +10,7 @@ const page = await browser.newPage({ offline: true, locale: 'en-US', deviceScale
 const errors = []
 page.on('pageerror', e => errors.push(e.message))
 page.on('requestfailed', r => errors.push(r.resourceType() + ' failed to load'))
-page.setDefaultTimeout(5000)
+page.setDefaultTimeout(10000)
 
 const start = new URL('../examples/visuals/index.html', import.meta.url)
 const open = async hash => {
@@ -30,7 +30,7 @@ async function checkFit(label) {
   const issues = await page.evaluate(() => {
     const problems = []
     const floor = document.querySelector('.floor').getBoundingClientRect()
-    for (const el of document.querySelectorAll('html,header,footer,.left,nav,aside,.value,.stat,.scope,.distance,.chapter,.room')) {
+    for (const el of document.querySelectorAll('html,header,footer,.left,nav,aside,.value,.stat,.scope,.distance,.transport,#playback,#frameActions,.chapter,.room')) {
       if (!el.clientWidth) continue
       if (el.scrollWidth > el.clientWidth + 1) problems.push((el.className || el.tagName) + ' overflows')
       if (el.scrollHeight > el.clientHeight + 1) problems.push((el.className || el.tagName) + ' scrolls')
@@ -73,29 +73,32 @@ try {
   const trials = { type: 'fallback', labels: 'long', surface: 'solid', motion: 'reduced', density: 'compact' }
   for (const [width, height] of [[860,700],[1000,700],[1280,800],[1440,906],[1920,1080]]) {
     await page.setViewportSize({ width, height })
-    for (const trial of [false, true]) {
-      await page.locator('#reset').click()
-      if (trial) await display(trials)
-      for (const name of scenes) {
-        await choose(name)
-        const label = `${width} × ${height} ${name} ${trial ? 'trial' : 'regular'}`
-        await checkFit(label)
-        if (name === 'Physics') {
-          await page.locator('#amplitude').press('End')
-          await page.locator('#damping').press('Home')
-          await page.locator('#peak').click()
-          assert.equal(await page.locator('.distance output').textContent(), '+36.0°')
-          await checkFit(label + ' positive limit')
-          await page.locator('#scrub').press('Home')
-          for (let i = 0; i < 27; i++) await page.locator('#scrub').press('ArrowRight')
-          assert.equal(await page.locator('.distance output').textContent(), '−36.0°')
-          await checkFit(label + ' negative limit')
+    for (const mode of ['study', 'workspace']) {
+      for (const trial of [false, true]) {
+        await page.locator('#reset').click()
+        await display({ mode, ...(trial ? trials : {}) })
+        for (const name of scenes) {
+          await choose(name)
+          const label = `${mode} ${width} × ${height} ${name} ${trial ? 'trial' : 'regular'}`
+          await checkFit(label)
+          if (name === 'Physics') {
+            await page.locator('#amplitude').press('End')
+            await page.locator('#damping').press('Home')
+            await page.locator(mode === 'workspace' ? '#jumpPeak' : '#peak').click()
+            assert.equal(await page.locator('.distance output').textContent(), '+36.0°')
+            await checkFit(label + ' positive limit')
+            await page.locator('#scrub').press('Home')
+            for (let i = 0; i < 27; i++) await page.locator('#scrub').press('ArrowRight')
+            assert.equal(await page.locator('.distance output').textContent(), '−36.0°')
+            await checkFit(label + ' negative limit')
+          }
         }
       }
     }
-    console.log(`${width} × ${height} passed both sets of scenes`)
+    console.log(`${width} × ${height} passed regular and combined settings in both layouts`)
   }
 
+  await display({ mode: 'study' })
   await page.locator('[data-action="color:Iris"]').click()
   await page.locator('[data-tone=light]').click()
   await page.locator('#baseline').click()

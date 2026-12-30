@@ -12,6 +12,7 @@ Each decision has an owner below. Change the owner document first. If a later de
 | Precise values, gesture boundaries and numeric history | [004. Precision input](docs/decisions/004-precision-input.md) | A3 evaluation |
 | Typography, colour, layout and display defaults | [Foundations](docs/foundations.md) | Desktop reference |
 | Desktop visual trials, settings and measured coverage | [Lunaria](docs/studies/visuals.md) | A2 study |
+| Playback, comparison, bookmarks and focus recovery | [Lunaria workspace](docs/studies/workspace.md) | A4 study |
 | What evidence supports a shared component | [Systems study](docs/research/systems.md) | Proposed review criteria |
 | How to evaluate a design | [Evaluation protocol](docs/evaluation.md) | Planned tests |
 | What each milestone delivers | [Roadmap](ROADMAP.md) | Plan |

@@ -1,6 +1,6 @@
 # 002. Keep the edit attached to its subject
 
-**Standing** Proposal for evaluation. [Decision 004](004-precision-input.md) tests the single-value case. Changes of document and selection remain open.
+**Standing** Proposal for evaluation. [Decision 004](004-precision-input.md) tests the single-value case. The [workspace study](../studies/workspace.md) tests comparison, interruption and return to a frame. Changes of document and selection remain open.
 
 ## Problem
 

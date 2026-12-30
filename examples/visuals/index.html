@@ -7,10 +7,13 @@
   <link rel="stylesheet" href="../../patterns/workspace/workspace.css">
   <link rel="stylesheet" href="study.css">
   <link rel="stylesheet" href="trials.css">
+  <link rel="stylesheet" href="workspace.css">
   <script defer src="specimen.js"></script>
   <script defer src="settings.js"></script>
   <script defer src="../../controls/precision.js"></script>
   <script defer src="values.js"></script>
+  <script defer src="../../patterns/workspace/transport.js"></script>
+  <script defer src="workspace.js"></script>
   <script defer src="study.js"></script>
 </head>
 <body>
@@ -20,12 +23,13 @@
       <div class="brand">
         <svg class="hairpin" viewBox="0 0 64 34" fill="none" stroke="currentColor" aria-hidden="true">
           <path d="M32 29Q27 11 8 6Q10 19 24 18Q14 27 22 29Q29 28 32 14Q35 28 42 29Q50 27 40 18Q54 19 56 6Q37 11 32 29ZM26 3L32 14L38 3"/>
-        </svg><b>Atelier</b><i></i><span>Visual studies</span>
+        </svg><b>Atelier</b><i></i><span id="edition">Visual studies</span>
       </div>
       <div class="row centre"><span class="diamond">✧</span><span id="chapter"></span><span class="diamond">✧</span></div>
       <div class="row topTools">
         <button id="review"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M10 3V17"/></svg><span>Compare</span></button>
         <i></i>
+        <button id="clean" hidden aria-label="Clean view" title="Clean view (H)" aria-keyshortcuts="h"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
         <button id="options" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6H5M9 6H18M2 14H11M15 14H18"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Display</button>
       </div>
     </header>
@@ -48,11 +52,20 @@
         </div>
       </div>
       <aside aria-label="Inspector"></aside>
+      <div class="badge" id="peek" hidden>Reference</div>
+      <button id="restore" class="leave" hidden>Return to editor</button>
     </div>
     <div class="scope" hidden>
       <div class="transport">
         <div class="eyebrow">Wing beat</div>
-        <div class="row"><button id="peak">First peak</button></div>
+        <div class="row">
+          <div class="row" id="playback" hidden>
+            <button id="back" aria-label="Previous frame" title="Previous frame"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3v14m12-13L7 10l9 6Z"/></svg></button>
+            <button id="play" aria-label="Play" title="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-11 7Z"/></svg></button>
+            <button id="forward" aria-label="Next frame" title="Next frame"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 3v14M4 4l9 6-9 6Z"/></svg></button>
+          </div>
+          <button id="peak">First peak</button>
+        </div>
         <p id="frame"></p>
       </div>
       <div class="chartBox">
@@ -64,7 +77,12 @@
         </div>
         <div class="space scale"><span>0.0 s</span><span>0.5 s</span><span>1.0 s</span><span>1.5 s</span><span>2.0 s</span></div>
       </div>
-      <div class="distance"><output for="scrub"></output></div>
+      <div class="distance"><output for="scrub"></output>
+        <div class="row" id="frameActions" hidden>
+          <button id="jumpPeak">Peak</button>
+          <button id="mark" aria-label="Bookmark frame" title="Bookmark frame" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14l-5-3-5 3Z"/></svg></button>
+        </div>
+      </div>
     </div>
     <footer>
       <div class="row historyTools">
@@ -84,12 +102,13 @@
     <form method="dialog">
       <div class="space"><div class="eyebrow">Display</div><button value="close" aria-label="Close display settings">✕</button></div>
       <h2 id="dialogTitle">Test a variation</h2>
+      <label>Layout <select id="mode"><option value="study">Visual study</option><option value="workspace">Workspace</option></select></label>
       <label>Typeface <select id="type"><option value="pair">Newsreader + Plex</option><option value="single">Plex only</option><option value="fallback">System fallback</option></select></label>
       <label>Spacing <select id="density"><option value="regular">Regular</option><option value="compact">Compact</option></select></label>
       <label>Labels <select id="labels"><option value="regular">Regular</option><option value="long">Long</option></select></label>
       <label>Overlay <select id="surface"><option value="auto">Follow system</option><option value="solid">Solid</option></select></label>
       <label>UI motion <select id="motion"><option value="auto">Follow system</option><option value="reduced">Reduced</option></select></label>
-      <p class="note">Show baseline switches off the trial settings, keeping the scene and artwork fixed.</p>
+      <p class="note">In Workspace, hold B in Physics, Studio or Materials to see the reference. Press H for a clean view. Show baseline restores the display settings temporarily.</p>
       <div class="space thin"><button type="button" id="defaults">Restore display</button><button class="done" value="done">Done</button></div>
     </form>
   </dialog>

@@ -105,7 +105,7 @@ function bindInspector(model, history, paint) {
   }
 
   function shortcut(e) {
-    if (!history || active || e.defaultPrevented || document.querySelector('dialog[open]')) return
+    if (!history || active || e.defaultPrevented || document.querySelector('dialog[open], main.uncluttered')) return
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 'z') return
     if (e.target.matches('input:not([type=range]), textarea, select, [contenteditable]')) return
     e.preventDefault()

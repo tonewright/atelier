@@ -15,9 +15,9 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-A3 is ready for interaction review. [Precision input](docs/decisions/004-precision-input.md) connects the fold's delayed and rejected edits to the same gestures used for angles, timing and damping in [Lunaria](docs/studies/visuals.md). The [desktop defaults](docs/foundations.md#workspace-preferences) preserve the A2 typography and spacing.
+A4 is ready for interaction review. The [Lunaria workspace](docs/studies/workspace.md) combines [precise entry](docs/decisions/004-precision-input.md) with a motion trace, bookmarks and comparison at a common frame. The [visual study](docs/studies/visuals.md) remains available for checking the desktop reference.
 
-Before expanding to A4, evaluate whether people find exact entry, understand when a held key commits and can recover an interrupted edit. Check physical touch, pen and assistive technology alongside the automated browser exercises. Follow the [comparison protocol](docs/decisions/003-visual-baseline.md) for a workspace change.
+Before the A5 pilot, evaluate whether artists can find exact entry, distinguish the reference from the working copy and return to the same detail after an interruption. Check physical touch, pen and assistive technology alongside the automated browser exercises. Follow the [comparison protocol](docs/decisions/003-visual-baseline.md) for a workspace change.
 
 ## Questions before expanding the system
 
