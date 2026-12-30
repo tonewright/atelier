@@ -18,7 +18,7 @@ Open the [editing pilot](../../examples/visuals/index.html#scene=Parts&mode=pilo
 
 The [collection](../../controls/collection.js) keeps search, group and selection separate. A query matches words in any order, ignoring case and accents. Filtering never changes the edit target. The name above the slider stays visible even when the result count reaches zero. **Reveal selected** clears filters that exclude the target and moves focus to its row.
 
-In the search field, Down moves to the first result and Enter selects it. On a row, use Up, Down, Home or End to move focus and Enter or Space to select. A check mark identifies the current selection. The ring follows the selection on the drawing. The [number control](../decisions/004-precision-input.md) handles precision and cancellation.
+In the search field, Down moves to the first result and Enter selects it. On a row, use Up, Down, Home or End to move focus and Enter or Space to select. Tab leaves the list from the row you are browsing. Exiting Compare restores focus to that row even if a different mark is selected. A check mark identifies the current selection. The ring follows the selection on the drawing. The [number control](../decisions/004-precision-input.md) handles precision and cancellation.
 
 The [example](../../examples/visuals/inlays.js) owns the 180 identifiers, artwork, magnified view and history. Each forewing has nine bands of ten marks. Each tilt edit records the identifier and both values. Undo follows that identifier even if another row is selected. Switching layouts keeps the edits in this tab. The other layouts hide the inlays. Reset study and reload clear the sample edits.
 

@@ -58,14 +58,14 @@ function createPilot(model, workspace) {
     return title('Forewings', 'Inlays') + `<div class="collection"></div>
       <div class="thin"><strong id="selectedInlay"></strong>
       ${parameterRow('tilt', field)}</div>
-      <button class="inspect" data-scene="Materials">Inspect material ↗</button>`
+      <button id="inspectFinish" class="inspect" data-scene="Materials">Inspect material ↗</button>`
   }
   function materials() {
     return `<div class="detail" data-color="${model.color}" data-side="${selected.group}">
       <svg role="img" aria-label="Magnified ${selected.label}" viewBox="${selected.x-38} ${selected.y-18} 76 36">
         <use href="#detail-${selected.group}"/>
       </svg></div>
-      <button class="inspect" data-scene="Parts">${selected.label} ↗</button>`
+      <button id="inspectInlay" class="inspect" data-scene="Parts">${selected.label} ↗</button>`
   }
 
   // The number field stays mounted. Undo follows the ID that owned the
@@ -91,6 +91,12 @@ function createPilot(model, workspace) {
       read: () => selected.id,
       select(id) { selected = index.get(id); inspector.update() }
     })
+    // Comparison rebuilds the inspector. Restore the browsed row even if
+    // the artist has not selected it.
+    one('.collection input').id = 'findInlay'
+    one('.collection select').id = 'inlaySide'
+    one('.collection .results button').id = 'showInlay'
+    all('.collection .choices button').forEach((row, i) => { row.id = 'inlay-' + inlays[i].id })
     return inspector
   }
 

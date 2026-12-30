@@ -32,10 +32,18 @@ function bindCollection(root, { items, name, read, select, state }) {
   field.setAttribute('aria-label', field.placeholder)
   list.setAttribute('aria-label', name)
   for (const group of new Set(items.map(item => item.group))) groups.add(new Option(group, group))
+  let tabStop
+  function moveStop(row) {
+    if (tabStop) tabStop.tabIndex = -1
+    tabStop = row
+    if (row) row.tabIndex = 0
+  }
   for (const item of items) {
     const row = document.createElement('button')
     row.type = 'button'
     row.textContent = item.label
+    row.tabIndex = -1
+    row.onfocus = () => moveStop(row)
     row.onclick = () => { select(item.id); refresh(true) }
     list.append(row)
     rows.set(item.id, row)
@@ -49,9 +57,9 @@ function bindCollection(root, { items, name, read, select, state }) {
     const shown = new Set(visible)
     const selected = read()
     const first = shown.has(selected) ? selected : visible[0]
+    moveStop(rows.get(first))
     for (const [id, row] of rows) {
       row.hidden = !shown.has(id)
-      row.tabIndex = id === first ? 0 : -1
       row.setAttribute('aria-pressed', id === selected)
     }
     status.textContent = visible.length ? visible.length + ' of ' + items.length : 'No matches'
