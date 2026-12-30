@@ -26,6 +26,11 @@
       "import": "./precision.js"
     },
     "./precision.css": "./precision.css",
+    "./surfaces": {
+      "types": "./surfaces.d.ts",
+      "import": "./surfaces.js"
+    },
+    "./surfaces.css": "./surfaces.css",
     "./selection.css": "./selection.css",
     "./collection.css": "./collection.css",
     "./roles.css": "./roles.css",

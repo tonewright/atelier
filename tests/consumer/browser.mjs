@@ -38,12 +38,13 @@ export async function checkBrowser(folder) {
         <p id="message" role="status"></p>
       </fieldset>
     </body></html>`)
-    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css', 'colour.css']) await page.addStyleTag({ content: read(style) })
-    await page.evaluate(async ([collection, precision, actions, colour]) => {
+    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css', 'colour.css', 'surfaces.css']) await page.addStyleTag({ content: read(style) })
+    await page.evaluate(async ([collection, precision, actions, colour, surfaces]) => {
       async function load(source) {
         const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
         try { return await import(url) } finally { URL.revokeObjectURL(url) }
       }
+      window.surfaces = await load(surfaces)
       window.bindColourPicker = (await load(colour)).bindColourPicker
       const { bindTooltip } = await load(actions)
       const trigger = document.querySelector('button')
@@ -88,7 +89,7 @@ export async function checkBrowser(folder) {
         format: n => n + '°',
         describe: (state, n) => state + ' ' + n
       })
-    }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js')])
+    }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js'), read('surfaces.js')])
     const search = page.getByRole('searchbox', { name: 'Find parts' })
     await search.fill('moon')
     await search.press('Enter')
@@ -181,8 +182,9 @@ export async function checkBrowser(folder) {
     await angle.press('ArrowRight')
     assert.deepEqual(await page.evaluate(() => window.angle), { value: -0.75, calls: 3 })
     await checkColour(page)
+    await checkSurfaces(page)
     assert.deepEqual(errors, [])
-    console.log('The installed collection, range, field, property row, tooltip and colour picker passed in Chrome.')
+    console.log('The installed collection, range, field, property row, tooltip, colour picker and workspace surfaces passed in Chrome.')
   } finally {
     await browser.close()
   }
@@ -239,4 +241,59 @@ async function checkColour(page) {
   assert.equal(await root.getAttribute('data-paper'), '#FFFFFF')
   assert.equal(await root.locator('> *').count(), 0)
   assert.deepEqual(await receipts(), [['paper', '#FFFFFF'], ['paper', '#112233']])
+}
+
+async function checkSurfaces(page) {
+  await page.evaluate(() => {
+    const root = document.createElement('section')
+    root.className = 'at-inspector'
+    root.setAttribute('aria-label', 'Print')
+    root.innerHTML = `<div class="at-toolbar" role="toolbar" aria-label="View">
+      <button type="button">Fit</button>
+      <button class="at-button" type="button" disabled>Zoom</button>
+      <button type="button">Options</button>
+    </div>
+    <div popover="auto" class="at-popover" id="options">
+      <button type="button" autofocus aria-haspopup="dialog">Clear guides</button>
+      <dialog id="clear" class="at-dialog" aria-label="Clear guides?">
+        <form method="dialog"><button autofocus>Cancel</button></form>
+      </dialog>
+    </div>`
+    document.body.append(root)
+    const [bar, pop] = root.children
+    const { bindToolbar, bindSurface } = window.surfaces
+    window.workspace = [
+      bindToolbar(bar), bindSurface(bar.lastElementChild, pop),
+      bindSurface(pop.firstElementChild, pop.lastElementChild)
+    ]
+  })
+  const toolbar = page.getByRole('toolbar')
+  const fit = toolbar.getByText('Fit')
+  const options = toolbar.getByText('Options')
+  const zoom = toolbar.getByText('Zoom')
+  const focused = node => node.evaluate(n => n === document.activeElement)
+  await fit.press('ArrowRight')
+  assert.ok(await focused(options))
+  await zoom.evaluate(n => { n.disabled = false })
+  await options.press('ArrowLeft')
+  assert.ok(await focused(zoom))
+  await zoom.evaluate(n => { n.hidden = true })
+  assert.ok(await zoom.isHidden())
+  assert.equal(await fit.getAttribute('tabindex'), '0')
+  await options.click()
+  await page.getByText('Clear guides', { exact: true }).click()
+  assert.ok(await page.locator('#clear').isVisible())
+  await page.evaluate(() => {
+    const [bar, pop, dialog] = window.workspace
+    pop.destroy()
+    dialog.destroy()
+    bar.destroy()
+  })
+  assert.ok(await page.locator('#clear').isHidden())
+  assert.ok(await page.locator('#options').isHidden())
+  assert.equal(await options.getAttribute('tabindex'), null)
+  await options.click()
+  assert.ok(await page.locator('#options').isHidden())
+  await fit.press('ArrowRight')
+  assert.ok(await focused(fit))
 }

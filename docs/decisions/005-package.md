@@ -16,6 +16,8 @@ Offer one package, `@tonewright/atelier`, with explicit entry points. A host sho
 | `/colour.css` | Colour field, wells, readings and swatches | Load roles and action styles first. Supply a dedicated container. |
 | `/collection` | [A searchable list](../../package/collection.d.ts) | Supply items, stable IDs, selection, filters, messages and optional row actions. Destroy before replacement. |
 | `/roles.css` | Visual roles on the document root | Decide where the global variables belong |
+| `/surfaces` | [Toolbar and surface bindings](../../package/surfaces.d.ts) | Name the controls, provide native triggers and surfaces, handle commands and destroy bindings. |
+| `/surfaces.css` | Inspector, toolbar, popover and dialog styles | Load roles and action styles first. Place the inspector beside the work. |
 | `/selection.css` | Segmented radio groups and native selects | Load the roles first. Supply a legend, labels, unique group names and change handlers. |
 | `/collection.css` | Collection styles, including focus and selection | Load the roles first and use a dedicated collection container |
 | `/fonts.css` | Local Latin font faces and relative font URLs | Retain the notices, select fallbacks and check script coverage |

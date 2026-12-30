@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { bindSurface, bindToolbar } from '@tonewright/atelier/surfaces'
 import { bindColourPicker, type ColourMessages } from '@tonewright/atelier/colour'
 import { bindTooltip } from '@tonewright/atelier/actions'
 import { bindCollection, type CollectionMessages } from '@tonewright/atelier/collection'
@@ -37,6 +38,15 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   list.showSelected(true)
   entry.step(-1)
   return () => { list.destroy(); entry.destroy(); slider.destroy() }
+}
+
+export function mountActions(root: HTMLElement, trigger: HTMLButtonElement, panel: HTMLElement) {
+  const toolbar = bindToolbar(root)
+  const actions = bindSurface(trigger, panel)
+  actions.close()
+  // @ts-expect-error A toolbar container cannot open a surface.
+  bindSurface(root, panel)
+  return () => { actions.destroy(); toolbar.destroy() }
 }
 
 export function mountColour(root: HTMLElement, messages: ColourMessages<'paper' | 'ink'>) {

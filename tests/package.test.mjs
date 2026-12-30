@@ -25,6 +25,8 @@ test('the preview is unpublished and contains only the reviewed entry points', (
     './collection': { types: './collection.d.ts', import: './collection.js' },
     './precision': { types: './precision.d.ts', import: './precision.js' },
     './precision.css': './precision.css',
+    './surfaces': { types: './surfaces.d.ts', import: './surfaces.js' },
+    './surfaces.css': './surfaces.css',
     './selection.css': './selection.css',
     './collection.css': './collection.css',
     './roles.css': './roles.css',
@@ -59,6 +61,7 @@ test('modules load without a document and expose only the documented browser bin
     ['actions', ['bindTooltip']],
     ['collection', ['bindCollection']],
     ['colour', ['bindColourPicker']],
+    ['surfaces', ['bindSurface', 'bindToolbar']],
     ['precision', ['bindPrecisionField', 'bindPrecisionRange', 'bindPrecisionRow']]
   ]) {
     const api = await import(pathToFileURL(join(folder, name + '.js')))

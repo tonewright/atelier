@@ -73,7 +73,7 @@ function draw() {
   frame(scale)
 }
 function translate() {
-  const copy = { ...languages[language.value], ...guideWords[language.value] }
+  const copy = { ...languages[language.value], ...words() }
   document.documentElement.lang = language.value
   document.documentElement.dir = language.value === 'ar' ? 'rtl' : 'ltr'
   for (const el of document.querySelectorAll('[data-copy]')) el.textContent = copy[el.dataset.copy]

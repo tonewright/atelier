@@ -107,6 +107,10 @@ output { text-align: center; font-variant-numeric: tabular-nums; min-inline-size
 [data-page=precision] .note { margin-bottom: 0; }
 fieldset { min-inline-size: 0; border: 0; margin: 0; padding: 0; }
 legend { padding: 0; margin-block-end: 10px; }
+[data-page=workspace] .layer-name { display: none; }
+[data-page=workspace] .at-switch { width: 100%; border-block-start: 1px solid var(--surface-line); }
+#layerTools:dir(rtl) :is(#previousLayer, #nextLayer) svg { transform: scaleX(-1); }
+#layerActions hr { border: 0; border-top: 1px solid var(--surface-line); margin: var(--space-near); }
 #opacity { margin-top: 20px; }
 #layerNote { font-size: var(--size-label); color: var(--text-quiet); margin-top: 8px; }
 #roles { margin-top: 40px; border-top: 1px solid var(--surface-line); padding-top: 32px; }

@@ -233,6 +233,66 @@ Preview draws a temporary value or restores the saved one. Apply or Enter in a f
 
 Set the language and direction on an ancestor and call `picker.translate(messages)` to change labels during an edit. Call `picker.cancel()` before hiding the inspector. Call `picker.destroy()` to restore any pending preview and release the container. Remount when replacing the document or changing accepted values externally.
 
+## Group actions in an inspector
+
+Load `@tonewright/atelier/roles.css`, `@tonewright/atelier/actions.css` and `@tonewright/atelier/surfaces.css` in order. Place a named section beside the artwork. This example groups commands for choosing and clearing guides.
+
+```html
+<section class="at-inspector" aria-labelledby="guides">
+  <div class="at-inspector-head">
+    <h2 id="guides">Guides</h2>
+    <div class="at-toolbar" role="toolbar" aria-label="Guide tools">
+      <button type="button" class="at-button at-quiet" id="prev">Previous</button>
+      <button type="button" class="at-button at-quiet" id="next">Next</button>
+      <button type="button" class="at-button at-quiet" id="more" aria-controls="options">More</button>
+    </div>
+  </div>
+  <div id="options" class="at-popover" popover="auto" role="group" aria-label="Guide actions">
+    <button type="button" class="at-button" id="clear" aria-haspopup="dialog" autofocus>Clear guides…</button>
+    <dialog class="at-dialog" id="confirm" aria-labelledby="question">
+      <h2 id="question">Clear all guides?</h2>
+      <form method="dialog" class="at-dialog-actions">
+        <button class="at-button at-quiet" value="cancel" autofocus>Cancel</button>
+        <button class="at-button at-primary" value="clear">Clear</button>
+      </form>
+    </dialog>
+  </div>
+</section>
+```
+
+```js
+import { bindSurface, bindToolbar } from '@tonewright/atelier/surfaces'
+
+function mountGuides(root, { previous, next, clear }) {
+  const find = selector => root.querySelector(selector)
+  const toolbar = bindToolbar(find('.at-toolbar'))
+  const options = bindSurface(find('#more'), find('#options'))
+  const confirm = bindSurface(find('#clear'), find('#confirm'))
+  const events = new AbortController()
+  const listen = { signal: events.signal }
+  find('#prev').addEventListener('click', previous, listen)
+  find('#next').addEventListener('click', next, listen)
+  find('form').addEventListener('submit', event => {
+    if (event.submitter?.value !== 'clear') return
+    event.preventDefault()
+    options.close()
+    clear()
+  }, listen)
+  return () => {
+    events.abort()
+    confirm.destroy()
+    options.destroy()
+    toolbar.destroy()
+  }
+}
+```
+
+Call `mountGuides` with the section and your command handlers. Call the returned function before removing it. Use a fixed set of direct button children for the horizontal toolbar. Disable or hide unavailable buttons with native attributes. Left and Right follow the document direction. Home and End reach the first and last available actions.
+
+Give each surface a unique ID and a dedicated button of type `button`. The binding owns the popover target and expanded state. Keep a child dialog inside its auto popover and choose an initial focus target in each. Escape closes one level. Calling `close()` on the parent dismisses both. Keep the triggers connected and enabled through dismissal. If a command removes a trigger, move focus to a surviving control in the host.
+
+Supply translated labels, including accessible names, and set `lang` and `dir` on an ancestor. The bindings require a browser with native auto popovers and modal dialogs. The host owns the page layout and any alternative for older engines.
+
 ## Licence
 
 GPL-3.0-or-later. The archive includes LICENSE and the SIL Open Font License notices for IBM Plex Sans and Newsreader in the fonts directory.

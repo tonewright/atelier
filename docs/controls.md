@@ -46,6 +46,12 @@ Use a labelled native colour input for a single immediate choice. Use the [colou
 
 Keep the accepted colour visible in its well. Provide names and exact values for swatches. Offer a keyboard route to every colour through hex entry and number fields. Let the host decide whether to accept the draft and record one change.
 
+## Keep commands near the selection
+
+Use a named inspector for a selection with several settings. Keep a single setting inline when it has a clear label. The [workspace controls](studies/surfaces.md) group related commands into one toolbar stop. Tab moves between groups and arrow keys move between buttons. Leave unrelated buttons in the normal Tab order.
+
+Use a popover for occasional actions. Prefer a visible button for a frequent command. Reserve a modal dialog for a decision that must be resolved before continuing. Name the affected work and the consequence, put initial focus on the safe choice and test the path back through each open surface.
+
 ## Before supporting a control
 
 Use the [review criteria](research/systems.md#require-evidence-for-each-promise) and record results beside the example. These controls remain experimental.

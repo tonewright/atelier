@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 const pages = [...document.querySelectorAll('[data-page]')]
-const words = () => guideWords[language.value]
+const words = () => ({ ...guideWords[language.value], ...workspaceWords[language.value] })
 let selected = 'stars'
 let current
 
@@ -10,6 +10,7 @@ function showPage(moveFocus = false) {
   const colourPage = current.dataset.page === 'colour'
   if (!colourPage) picker.cancel()
   byId('roles').hidden = !colourPage
+  showInspector(current.dataset.page === 'workspace')
   for (const panel of pages) panel.hidden = panel !== current
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash.slice(1) === current.dataset.page) link.setAttribute('aria-current', 'page')
@@ -35,6 +36,7 @@ function mountGuide() {
   const buttons = new Map()
   const settings = byId('opacity')
   function update() {
+    updateInspector()
     byId('target').textContent = copy[selected]
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', byId(id).checked)
     settings.disabled = !byId(selected).checked
@@ -71,6 +73,7 @@ function mountGuide() {
   }
   settings.onchange = event => {
     opacity[selected] = Number(event.target.value)
+    updateInspector()
     applyOpacity()
   }
   updateReadings()

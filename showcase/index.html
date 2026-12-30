@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../controls/collection.css">
   <link rel="stylesheet" href="../controls/precision.css">
   <link rel="stylesheet" href="../controls/colour.css">
+  <link rel="stylesheet" href="../controls/surfaces.css">
   <link rel="stylesheet" href="proof.css">
   <link rel="stylesheet" href="../controls/selection.css">
   <script defer src="../controls/collection.js"></script>
@@ -20,6 +21,8 @@
   <script defer src="words.js"></script>
   <script defer src="proof.js"></script>
   <script defer src="inks.js"></script>
+  <script defer src="../controls/surfaces.js"></script>
+  <script defer src="workspace.js"></script>
   <script defer src="guide.js"></script>
 </head>
 <body>
@@ -49,6 +52,8 @@
       <p class="label" data-copy="foundations"></p>
       <a href="#colour" data-copy="colour"></a>
       <a href="#type" data-copy="type"></a>
+      <p class="label" data-copy="patterns"></p>
+      <a href="#workspace" data-copy="workspace"></a>
     </nav>
     <main>
       <h1 tabindex="-1"></h1>
@@ -127,7 +132,7 @@
             <h2 data-copy="layers"></h2>
             <div class="collection"></div>
             <fieldset id="opacity">
-              <legend><span id="target"></span> · <span data-copy="opacity"></span></legend>
+              <legend><span class="layer-name"><span id="target"></span> · </span><span data-copy="opacity"></span></legend>
               <div class="at-segments">
                 <label><input type="radio" name="opacity" value="25"><span></span></label>
                 <label><input type="radio" name="opacity" value="50"><span></span></label>
@@ -135,6 +140,40 @@
               </div>
             </fieldset>
             <p id="layerNote" role="status"></p>
+          </section>
+          <section data-page="workspace" class="at-inspector" aria-labelledby="layerName" hidden>
+            <div class="at-inspector-head">
+              <div aria-live="polite" aria-atomic="true">
+                <span class="at-caption" id="position"></span>
+                <h2 id="layerName"></h2>
+              </div>
+              <div role="toolbar" class="at-toolbar" id="layerTools">
+                <button class="at-button at-quiet at-icon" type="button" id="previousLayer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                </button>
+                <button class="at-button at-quiet at-icon" type="button" id="nextLayer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+                <button class="at-button at-quiet at-icon" type="button" id="moreLayers" aria-controls="layerActions">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.2M12 12h.2M19 12h.2" stroke-width="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div popover="auto" class="at-popover" id="layerActions" role="group">
+              <button type="button" class="at-button" id="soloLayer" autofocus></button>
+              <button type="button" class="at-button" id="showLayers" data-copy="showLayers"></button>
+              <hr>
+              <button type="button" class="at-button" id="resetLayers" data-copy="resetLayers" aria-haspopup="dialog"></button>
+              <dialog class="at-dialog" id="layerDialog" aria-labelledby="resetTitle" aria-describedby="resetDetail">
+                <h2 id="resetTitle" data-copy="resetTitle"></h2>
+                <p id="resetDetail" data-copy="resetDetail"></p>
+                <form method="dialog" class="at-dialog-actions">
+                  <button class="at-button at-quiet" value="cancel" data-copy="cancelReset" autofocus></button>
+                  <button class="at-button at-primary" value="reset" data-copy="confirmReset"></button>
+                </form>
+              </dialog>
+            </div>
+            <label class="at-switch"><span data-copy="visible"></span><input id="layerVisible" type="checkbox" role="switch"></label>
           </section>
           <section data-page="colour" hidden>
             <div class="at-colour"></div>
