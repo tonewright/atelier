@@ -10,26 +10,20 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 [Design philosophy](DESIGN.md) · [Control guide](docs/controls.md) · [Research](docs/research/README.md) · [Roadmap](ROADMAP.md)
 
-![Lunaria in Studio, with the six scene choices to the left of the blue enamel moth and its properties on the right](docs/studies/lunaria.png)
+## Explore the showcase
 
-## Try an edit
-
-Clone the project and open an example in a desktop browser. There is no build step. To verify the checkout, run `node tools/check.mjs` with [Git and Node.js](CONTRIBUTING.md#check-a-change).
+Clone Atelier and open [showcase/index.html](showcase/index.html) in a desktop browser. There is no build step.
 
 ```sh
 git clone https://github.com/tonewright/atelier.git
 cd atelier
 ```
 
-| Open locally | Try this | Follow the interaction |
-| --- | --- | --- |
-| [examples/visuals/index.html](examples/visuals/index.html) | In Display, choose Editing pilot. In Parts, find **Right edge 10**, set its tilt to **38°** and inspect the finish. | [Find one mark among 180](docs/studies/pilot.md) |
-| [examples/finishes/index.html](examples/finishes/index.html) | Tint the dial and moon, compare with Original and apply both together. Undo once. | [Compare two editors](docs/studies/finishes.md) |
-| [examples/fold/index.html](examples/fold/index.html) | Reject the next fold edit. Check which value survives and retry. | [Recover a failed edit](docs/studies/continuity.md) |
+![The Atelier showcase comparing three button treatments beside a print of a mountain lake](docs/studies/showcase.png)
 
-![Meridian showing a pending tint on a watch dial, with parts on the left and precise values on the right](docs/studies/meridian.png)
+Start with [Buttons](showcase/index.html#buttons). Try the same command at three levels of emphasis. Hide the stars in [Switches](showcase/index.html#switches), change the zoom in [Precision input](showcase/index.html#precision) and return to Buttons. The print keeps your choices. Use **View markup** to inspect the active example. Switch between English, French and Arabic without leaving the page.
 
-Lunaria commits an angle when a gesture ends. Meridian lets an artist judge several colours before applying a look. The [same controls](docs/controls.md) support both tasks. Each application decides what Undo means.
+The [interaction guide](docs/studies/actions.md) describes the keyboard paths. See [Contributing](CONTRIBUTING.md#check-a-change) to verify a local checkout.
 
 ## Where to start
 

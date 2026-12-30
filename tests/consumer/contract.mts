@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { bindTooltip } from '@tonewright/atelier/actions'
 import { bindCollection, type CollectionMessages } from '@tonewright/atelier/collection'
 import { bindPrecisionField, bindPrecisionRange } from '@tonewright/atelier/precision'
 
@@ -29,6 +30,12 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   list.showSelected(true)
   entry.step(-1)
   return () => { entry.destroy(); slider.destroy() }
+}
+
+export function mountHint(button: HTMLButtonElement, hint: HTMLSpanElement) {
+  const binding = bindTooltip(button, hint)
+  binding.hide()
+  return () => binding.destroy()
 }
 
 // @ts-expect-error A read callback cannot add an ID to the fixed list.

@@ -58,7 +58,7 @@ footer { border-top: 1px solid var(--surface-line); }
   background: color-mix(in srgb, var(--gold) 14%, transparent);
   box-shadow: inset 0 -2px var(--gold);
 }
-#apply:enabled, dialog button { background: var(--gold); color: var(--text-inverse); font-weight: 550; }
+#apply:enabled { background: var(--gold); color: var(--text-inverse); font-weight: 550; }
 #apply:hover:enabled { background: var(--text-main); }
 #status, #colour, #hint { color: var(--text-quiet); font-size: var(--size-label); }
 main {
@@ -118,9 +118,10 @@ input::-webkit-inner-spin-button { appearance: none; }
 input[aria-invalid] { border-color: var(--state-failure); }
 #feedback { color: var(--state-failure); font-size: var(--size-label); margin: 0; min-height: 2.8em; }
 #reset { padding-inline: 0; font-size: .94rem; }
-dialog { border: 1px solid var(--surface-border); border-radius: 14px; padding: 30px; min-width: 290px; }
+dialog { border: 1px solid var(--surface-border); border-radius: 14px; padding: 30px; width: min(22rem, 94vw); }
 dialog::backdrop { background: #07081199; }
-dialog label { margin-block: 14px; }
+dialog h2 { margin: 0; }
+dialog .at-switch { display: flex; padding-block: 0; margin-top: 14px; }
 dialog form { margin-top: 22px; text-align: right; }
 @media (max-width: 1120px) {
   :root { --pad: 22px; }

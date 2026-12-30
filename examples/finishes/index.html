@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../../foundations/fonts.css">
   <link rel="stylesheet" href="../../controls/collection.css">
   <link rel="stylesheet" href="finishes.css">
+  <link rel="stylesheet" href="../../controls/actions.css">
+  <script defer src="../../controls/actions.js"></script>
   <script defer src="../../controls/collection.js"></script>
   <script defer src="../../controls/precision.js"></script>
   <script defer src="look.js"></script>
@@ -65,10 +67,16 @@
     </div>
   </footer>
   <dialog aria-labelledby="prefs">
-    <h2 id="prefs">Display</h2>
-    <label><input type="checkbox" id="compact"> Compact spacing</label>
-    <label><input type="checkbox" id="solid"> Solid inspectors</label>
-    <form method="dialog"><button>Done</button></form>
+    <div class="line">
+      <h2 id="prefs">Display</h2>
+      <button type="button" class="at-button at-icon at-quiet" id="close" aria-label="Close display settings" aria-describedby="closeHint">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <span id="closeHint" role="tooltip" class="at-tooltip" popover="manual">Your display settings stay active in this tab.</span>
+    </div>
+    <label class="at-switch">Compact spacing <input type="checkbox" role="switch" id="compact" autofocus></label>
+    <label class="at-switch">Solid inspectors <input type="checkbox" role="switch" id="solid"></label>
+    <form method="dialog"><button class="at-button at-primary">Done</button></form>
   </dialog>
 </body>
 </html>

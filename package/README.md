@@ -10,6 +10,35 @@ From the repository root, run `node tools/package.mjs`. Change into the printed 
 npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.0.0-preview.0.tgz
 ```
 
+## Choose an action
+
+Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/actions.css`. Native buttons and switches need no JavaScript binding. Use an outline by default, `at-quiet` for a subtle fill without a visible border, or `at-primary` for the main action. Add `at-icon` for a square icon button.
+
+```html
+<button class="at-button at-quiet" type="button">Fit print</button>
+<button class="at-button at-primary" type="button">Save SVG</button>
+<label class="at-switch">
+  Stars <input type="checkbox" role="switch" checked>
+</label>
+<button class="at-button at-icon" id="zoom" type="button"
+        aria-label="Zoom in" aria-describedby="hint">
+  <svg aria-hidden="true" viewBox="0 0 20 20">
+    <path d="M3 10H17M10 3V17" stroke="currentColor"/>
+  </svg>
+</button>
+<span id="hint" class="at-tooltip" role="tooltip" popover="manual">
+  Inspect the centre of the print more closely.
+</span>
+```
+
+```js
+import { bindTooltip } from '@tonewright/atelier/actions'
+
+const hint = bindTooltip(document.querySelector('#zoom'), document.querySelector('#hint'))
+```
+
+Translate all labels and descriptions in the host. Connect actions with native click and change handlers. Use `disabled` when unavailable. The tooltip requires a browser with manual popovers. It adds a supplementary description on hover or keyboard focus. Escape dismisses it without moving focus. Call `hint.hide()` when hiding its surface and `hint.destroy()` before removing either node.
+
 ## Adjust a reading
 
 Use a browser build that resolves package imports and CSS. Supply a native input and its accessible label.

@@ -123,6 +123,8 @@ one('#working').onclick = () => { original = false; render() }
 one('#fit').onclick = () => { detail = false; render() }
 one('#detail').onclick = () => { detail = true; render() }
 one('#display').onclick = () => one('dialog').showModal()
+one('#close').onclick = () => one('dialog').close()
+bindTooltip(one('#close'), one('#closeHint'))
 one('#compact').onchange = e => { document.documentElement.dataset.density = e.target.checked ? 'compact' : 'regular' }
 one('#solid').onchange = e => { document.documentElement.classList.toggle('solid', e.target.checked) }
 

@@ -18,6 +18,8 @@ test('the preview is unpublished and contains only the reviewed entry points', (
     assert.ok(!(key in manifest), key)
   }
   assert.deepEqual(manifest.exports, {
+    './actions': { types: './actions.d.ts', import: './actions.js' },
+    './actions.css': './actions.css',
     './collection': { types: './collection.d.ts', import: './collection.js' },
     './precision': { types: './precision.d.ts', import: './precision.js' },
     './collection.css': './collection.css',
@@ -45,11 +47,12 @@ test('the archive includes every stylesheet asset and both notices, with no unre
   assert.deepEqual(new Set(files.keys()), expected)
 })
 
-test('modules load without a document and expose only the three browser bindings', async t => {
+test('modules load without a document and expose only the documented browser bindings', async t => {
   const parent = mkdtempSync(join(tmpdir(), 'atelier-import-'))
   t.after(() => rmSync(parent, { recursive: true, force: true }))
   const folder = stagePackage(parent)
   for (const [name, keys] of [
+    ['actions', ['bindTooltip']],
     ['collection', ['bindCollection']],
     ['precision', ['bindPrecisionField', 'bindPrecisionRange']]
   ]) {

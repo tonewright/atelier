@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier · Design system</title>
+  <link rel="stylesheet" href="../foundations/roles.css">
+  <link rel="stylesheet" href="../foundations/fonts.css">
+  <link rel="stylesheet" href="../controls/actions.css">
+  <link rel="stylesheet" href="../controls/collection.css">
+  <link rel="stylesheet" href="proof.css">
+  <link rel="stylesheet" href="picker.css">
+  <script defer src="../controls/collection.js"></script>
+  <script defer src="../controls/precision.js"></script>
+  <script defer src="../controls/actions.js"></script>
+  <script defer src="print.js"></script>
+  <script defer src="words.js"></script>
+  <script defer src="proof.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 42" width="40" height="40" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="21" cy="21" r="16"/><path d="M1 21H41M21 1V41M7 32L21 6L35 32M11 28H31"/>
+      </svg>
+      Atelier <em data-copy="edition">Design system</em>
+    </div>
+    <label class="locale"><span data-copy="language">Language</span>
+      <select id="language">
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+    </label>
+  </header>
+  <div class="guide">
+    <nav>
+      <p class="label" data-copy="controls"></p>
+      <a href="#buttons" data-copy="buttons"></a>
+      <a href="#switches" data-copy="switches"></a>
+      <a href="#hints" data-copy="hints"></a>
+      <a href="#precision" data-copy="precision"></a>
+      <a href="#collection" data-copy="collection"></a>
+      <p class="label" data-copy="foundations"></p>
+      <a href="#colour" data-copy="colour"></a>
+      <a href="#type" data-copy="type"></a>
+    </nav>
+    <main>
+      <h1 tabindex="-1"></h1>
+      <p class="description"></p>
+      <div class="stage">
+        <figure>
+          <div id="paper"></div>
+          <figcaption>
+            <button class="at-button at-icon" id="out" type="button" aria-describedby="outHint">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/></svg>
+            </button>
+            <span class="at-tooltip" role="tooltip" popover="manual" id="outHint" data-copy="outHint"></span>
+            <output id="zoom" for="out in"></output>
+            <button class="at-button at-icon" id="in" type="button" aria-describedby="inHint">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M10 3V17"/></svg>
+            </button>
+            <span class="at-tooltip" role="tooltip" popover="manual" id="inHint" data-copy="inHint"></span>
+            <button class="at-button at-quiet" id="fit" type="button" data-copy="fit"></button>
+          </figcaption>
+        </figure>
+        <div class="panels">
+          <section data-page="buttons">
+            <h2 data-copy="emphasis"></h2>
+            <div class="row"><span id="quiet" data-copy="quiet"></span><button type="button" aria-describedby="quiet" class="at-button at-quiet" data-copy="save"></button></div>
+            <div class="row"><span id="outline" data-copy="outline"></span><button type="button" aria-describedby="outline" class="at-button" data-copy="save"></button></div>
+            <div class="row"><span id="primary" data-copy="primary"></span><button type="button" aria-describedby="primary" id="save" class="at-button at-primary" data-copy="save"></button></div>
+            <p class="note" data-copy="note"></p>
+          </section>
+          <section data-page="switches" hidden>
+            <h2 data-copy="layers"></h2>
+            <label class="at-switch"><span data-copy="stars"></span><input id="stars" type="checkbox" role="switch" checked></label>
+            <label class="at-switch"><span data-copy="birds"></span><input id="birds" type="checkbox" role="switch" checked></label>
+            <label class="at-switch"><span data-copy="guides"></span><input id="guides" type="checkbox" role="switch"></label>
+          </section>
+          <section data-page="hints" hidden>
+            <h2 data-copy="focus"></h2>
+            <p data-copy="tryHint"></p>
+            <button type="button" class="at-button" id="inspect" aria-describedby="hint" data-copy="inspect"></button>
+            <span class="at-tooltip" role="tooltip" popover="manual" id="hint" data-copy="inspectHint"></span>
+          </section>
+          <section data-page="precision" hidden>
+            <h2 data-copy="magnification"></h2>
+            <div class="row"><label for="number" data-copy="percent"></label>
+              <input id="number" type="number" min="100" max="200" step="25" required aria-describedby="bounds">
+            </div>
+            <input id="scale" type="range" min="100" max="200" step="25">
+            <p class="note" role="status" id="bounds" data-copy="bounds"></p>
+          </section>
+          <section data-page="collection" hidden>
+            <h2 data-copy="layers"></h2>
+            <div class="collection"></div>
+            <label class="at-switch"><span id="target"></span><input id="visible" type="checkbox" role="switch"></label>
+          </section>
+          <section data-page="colour" hidden>
+            <h2 data-copy="roles"></h2>
+            <div id="palette"></div>
+          </section>
+          <section data-page="type" hidden>
+            <h2 data-copy="pair"></h2>
+            <div class="typeSample" data-copy="title"></div>
+            <p class="note" dir="ltr">Newsreader · Italic</p>
+            <p data-copy="image"></p>
+            <p class="note" dir="ltr">IBM Plex Sans · Regular</p>
+          </section>
+        </div>
+      </div>
+      <details>
+        <summary data-copy="markup"></summary>
+        <pre dir="ltr"><code></code></pre>
+      </details>
+    </main>
+  </div>
+</body>
+</html>

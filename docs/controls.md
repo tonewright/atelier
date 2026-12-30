@@ -1,6 +1,21 @@
 # Control guide
 
-**Experimental.** Two controls are under evaluation. Each answers one question. The examples own the artwork, selected object, valid edits, history and persistence. See the [package guide](../package/README.md) for usage and the [architecture guide](architecture.md) for ownership.
+**Experimental.** Explore each control in the [interactive showcase](../showcase/index.html). The controls are under evaluation. The examples own the artwork, selected object, valid edits, history and persistence. See the [package guide](../package/README.md) for usage and the [architecture guide](architecture.md) for ownership.
+
+## From the first change
+
+Include these in the same change as each new control or behaviour.
+
+1. **Access.** Specify the name, role and state. Support keyboard and pointer input, visible focus, cancellation and a predictable next focus target. Check enlarged text and forced colours.
+2. **Language.** Give the host control of labels, descriptions, units and messages. Exercise long text, another language and right-to-left layout. Explain any content that stays fixed.
+3. **Documentation.** Show a working task in the shared showcase. Document a simpler alternative, supported states, ownership and recovery. Mention browser requirements and known limits.
+4. **Tests.** Exercise the interaction and a failure or interruption. Include localization and accessibility assertions. Record manual checks separately, including what remains untested.
+
+The later accessibility and localization phases test full editing workflows across devices, languages and platforms.
+
+## Run a command or change a setting
+
+Use a native button for a command and a labelled switch for an immediate binary setting. The [action study](studies/actions.md) covers quiet, outlined and primary buttons, icon labels, optional hints and returning focus when a control disappears or becomes unavailable.
 
 ## Find a named item
 

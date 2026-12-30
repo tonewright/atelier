@@ -7,6 +7,11 @@
   "repository": "github:tonewright/atelier",
   "type": "module",
   "exports": {
+    "./actions": {
+      "types": "./actions.d.ts",
+      "import": "./actions.js"
+    },
+    "./actions.css": "./actions.css",
     "./collection": {
       "types": "./collection.d.ts",
       "import": "./collection.js"

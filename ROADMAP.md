@@ -15,9 +15,9 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-[A7.1](docs/decisions/005-package.md) defines the experimental package and its TypeScript contracts. A local package lets us test the boundary before promising compatibility. No version has been released.
+[A7.2a](docs/studies/actions.md) is in review. It adds actions, switches and hints to the [experimental package](docs/decisions/005-package.md). The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
 
-The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Keep the two examples as independent test cases. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
+The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Retain these earlier studies for regression checks. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
 ## A7 · From studies to a supported release
 
@@ -25,15 +25,28 @@ Each phase names the evidence a reviewer needs. Revisit an earlier decision if a
 
 ### A7.1 · Architecture
 
-**In review.** Define the package boundary, explicit imports, TypeScript contracts and dependency policy. Keep application state, persistence, rendering and full-page layouts outside the package.
+Define the package boundary, explicit imports, TypeScript contracts and dependency policy. Keep application state, persistence, rendering and full-page layouts outside the package.
 
 **Exit evidence.** A clean consumer can import the declared entry points and type-check realistic usage. Tests reject accidental exports and check the package contents, including fonts and licences. Both studies still work offline.
 
 ### A7.2 · Purpose-built controls
 
-Start with selection and precise adjustment. Document when each control helps, when to use a simpler alternative and which state belongs to the host. Exercise empty, disabled, edited, invalid and interrupted states where they apply.
+Start with commands and state, then precision and selection. Each phase lists candidates. Extend the showcase for each control. Demonstrate two uses in that guide or an existing workflow. Drop it if a simpler native control already meets the need.
 
-**Exit evidence.** Each candidate solves a demonstrated task in two contexts. Interaction tests cover preview, commit, cancellation, focus return and teardown. New controls need their own evidence of need.
+**From the first change.** Every control ships with accessible semantics, keyboard and pointer behaviour, localized content, usage and recovery documentation, and tests for those promises. Cover focus return, text enlargement, right-to-left layout, disabled states and teardown where applicable. Name gaps in manual coverage. A7.3 and A7.4 verify whole workflows across platforms and languages. See the [control guide](docs/controls.md) for the review criteria.
+
+| Phase | Candidates | What to demonstrate |
+| --- | --- | --- |
+| [A7.2a · Actions and focus](docs/studies/actions.md) | Text and icon buttons with quiet, outline and primary emphasis, switches, tooltips and visible focus | Activate a command once, read and change a setting, dismiss a hint and keep keyboard focus. |
+| A7.2b · Precise values | Precision slider, number field and property row | Drag, step or type the same value with units. Preview, reject and cancel without losing the previous reading. |
+| A7.2c · Selection | Collection, item row, segmented control and select | Browse without changing selection. Recover a filtered target and operate row actions independently. |
+| A7.2d · Colour | Colour well, picker and swatch palette | Identify a colour by name and value, preview a replacement, then cancel or commit once. |
+| A7.2e · Workspace | Inspector, toolbar, popover and dialog | Keep the subject visible, reach each action and return focus after closing nested surfaces. |
+| A7.2f · Time and comparison | Timeline, transport and comparison patterns | Step to a frame, hold it through a comparison and resume without losing the reference or framing. |
+
+**Further candidates.** Assess scrubbing, vector fields, range sliders and angle dials against the value controls. Consider trees and preset pickers for larger collections, texture wells, gradients and material previews for appearance, and curve editors, keyframe tracks and bookmark strips for motion. Require a separate use case before expanding a phase.
+
+**Exit evidence.** Each candidate has a working section in the showcase, a documented simpler alternative and tests for its supported states, including interruption and recovery. The host owns the document and its history.
 
 ### A7.3 · Accessibility
 
@@ -49,7 +62,7 @@ Give hosts control over complete messages, plural forms, number formats and unit
 
 ### A7.5 · Documentation
 
-Create an interactive guide with live examples, source, usage guidance, alternatives, keyboard behaviour and integration recipes. Preserve a short path from the README to a working example.
+Expand the existing showcase with usage guidance, alternatives, keyboard behaviour and integration recipes alongside its live controls and markup. Preserve a short path from the README to a working example.
 
 **Exit evidence.** A newcomer can reproduce an edit, handle failure and integrate a control from the published instructions alone. Check links, example code, accessibility, asset rights and public wording.
 
