@@ -23,7 +23,7 @@ cd atelier
 
 Start with [Buttons](showcase/index.html#buttons). Try the same command at three levels of emphasis. Hide the stars in [Switches](showcase/index.html#switches), change the zoom in [Precision input](showcase/index.html#precision) and return to Buttons. The print keeps your choices. Use **View markup** to inspect the active example. Switch between English, French and Arabic without leaving the page.
 
-The [action guide](docs/studies/actions.md) explains keyboard focus. Try [precision input](docs/studies/precision.md) to compare a view change with an edit saved in the artwork. In [Collection](showcase/index.html#collection), [hide one layer while editing another](docs/studies/selection.md). See [Contributing](CONTRIBUTING.md#check-a-change) to verify a local checkout.
+The [action guide](docs/studies/actions.md) explains keyboard focus. Try [precision input](docs/studies/precision.md) to compare a view change with an edit saved in the artwork. In [Collection](showcase/index.html#collection), [hide one layer while editing another](docs/studies/selection.md). In [Colour](showcase/index.html#colour), [try a new ink](docs/studies/colour.md) and press Escape to restore the previous one. See [Contributing](CONTRIBUTING.md#check-a-change) to verify a local checkout.
 
 ## Where to start
 

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { bindColourPicker, type ColourMessages } from '@tonewright/atelier/colour'
 import { bindTooltip } from '@tonewright/atelier/actions'
 import { bindCollection, type CollectionMessages } from '@tonewright/atelier/collection'
 import { bindPrecisionField, bindPrecisionRange, bindPrecisionRow } from '@tonewright/atelier/precision'
@@ -37,6 +38,22 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   entry.step(-1)
   return () => { list.destroy(); entry.destroy(); slider.destroy() }
 }
+
+export function mountColour(root: HTMLElement, messages: ColourMessages<'paper' | 'ink'>) {
+  const values = { paper: '#FFFFFF', ink: '#000000' }
+  const picker = bindColourPicker(root, {
+    wells: ['paper', 'ink'] as const, palette: Object.values(values), messages,
+    read: id => values[id],
+    preview(id, hex) { root.dataset[id] = hex },
+    commit(id, hex) { values[id] = hex }
+  })
+  picker.translate(messages)
+  picker.cancel()
+  return () => picker.destroy()
+}
+
+// @ts-expect-error The picker requires localized names, errors and actions.
+bindColourPicker(document.body, { wells: ['ink'], palette: ['#FFFFFF'], read: () => '#000000', preview() {}, commit() {} })
 
 export function mountRow(root: HTMLElement) {
   let accepted = 0

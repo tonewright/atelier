@@ -8,6 +8,12 @@ An application owns the reference images for its supported views. Every existing
 
 A change intended to improve the design deserves a separate comparison. State the task it improves, show the cost elsewhere and obtain explicit design approval before replacing any reference. Keep the existing reference available throughout review.
 
+## Review a control redesign
+
+Show the proposed control in a working inspector at the intended width, using the distributed styles and behaviour. Name the problem and compare the same task before and after. Keep the existing type, spacing and framing unless one of them is the subject of the proposal.
+
+Capture the resting state, an active edit and recovery. Identify which regions should change in each state, then inspect the full images for differences elsewhere. Check focus separately after cancellation. A match with the original controls establishes the baseline. Only the run with the replacement in place exercises the proposal.
+
 ## Compare a change
 
 1. List the views and states the change can affect. Include a selected item, changing digits, a long label and a comparison with two versions of the same subject.

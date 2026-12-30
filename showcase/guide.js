@@ -7,6 +7,9 @@ let current
 function showPage(moveFocus = false) {
   const name = location.hash.slice(1)
   current = pages.find(node => node.dataset.page === name) || pages[0]
+  const colourPage = current.dataset.page === 'colour'
+  if (!colourPage) picker.cancel()
+  byId('roles').hidden = !colourPage
   for (const panel of pages) panel.hidden = panel !== current
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash.slice(1) === current.dataset.page) link.setAttribute('aria-current', 'page')

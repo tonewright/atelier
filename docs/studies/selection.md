@@ -12,7 +12,7 @@ Open [Collection](../../showcase/index.html#collection) from a checkout.
 2. Press Tab, then Space. The eye hides the birds. Stars should still be selected at 50%. Shift+Tab returns to the Birds label. Press Enter to select it. Opacity is unavailable while the layer is hidden.
 3. Show Birds and give it 25% opacity. Filter to **Print** and search for `grid`. The empty list keeps Birds as the target. Choose **Reveal selected**. The query clears, Print stays active and focus returns to Birds.
 4. Switch to French or Arabic. The selected ID and group survive translation. A search keeps the original text so a term in the previous language may yield no matches. Reveal selected can recover the target.
-5. In **Buttons**, save the SVG. Visible print layers retain their opacity. The viewing grid stays out of the file. In [Colour](../../showcase/index.html#colour), switch between Hex and RGB. Only the notation changes.
+5. In **Buttons**, save the SVG. Visible print layers retain their opacity. The viewing grid stays out of the file. In [Colour](../../showcase/index.html#colour), switch between Hex and RGB below the ink editor. Only the notation changes.
 
 ## Choose a control
 

@@ -9,14 +9,17 @@
   <link rel="stylesheet" href="../controls/actions.css">
   <link rel="stylesheet" href="../controls/collection.css">
   <link rel="stylesheet" href="../controls/precision.css">
+  <link rel="stylesheet" href="../controls/colour.css">
   <link rel="stylesheet" href="proof.css">
   <link rel="stylesheet" href="../controls/selection.css">
   <script defer src="../controls/collection.js"></script>
   <script defer src="../controls/precision.js"></script>
   <script defer src="../controls/actions.js"></script>
+  <script defer src="../controls/colour.js"></script>
   <script defer src="print.js"></script>
   <script defer src="words.js"></script>
   <script defer src="proof.js"></script>
+  <script defer src="inks.js"></script>
   <script defer src="guide.js"></script>
 </head>
 <body>
@@ -134,15 +137,7 @@
             <p id="layerNote" role="status"></p>
           </section>
           <section data-page="colour" hidden>
-            <h2 data-copy="roles"></h2>
-            <fieldset id="format">
-              <legend data-copy="notation"></legend>
-              <div class="at-segments">
-                <label><input type="radio" name="notation" value="hex" checked>Hex</label>
-                <label><input type="radio" name="notation" value="rgb">RGB</label>
-              </div>
-            </fieldset>
-            <div id="palette"></div>
+            <div class="at-colour"></div>
           </section>
           <section data-page="type" hidden>
             <h2 data-copy="pair"></h2>
@@ -157,6 +152,17 @@
         <summary data-copy="markup"></summary>
         <pre dir="ltr"><code></code></pre>
       </details>
+      <section id="roles" hidden>
+        <h2 data-copy="roles"></h2>
+        <fieldset id="format">
+          <legend data-copy="notation"></legend>
+          <div class="at-segments">
+            <label><input type="radio" name="notation" value="hex" checked>Hex</label>
+            <label><input type="radio" name="notation" value="rgb">RGB</label>
+          </div>
+        </fieldset>
+        <div id="palette"></div>
+      </section>
     </main>
   </div>
 </body>

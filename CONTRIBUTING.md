@@ -39,6 +39,7 @@ Use the [optional Chrome setup](docs/studies/visuals.md#reproduce-the-checks) fo
 | When changing | Run |
 | --- | --- |
 | [Actions, switches, tooltips and focus](docs/studies/actions.md) | `node tools/check-actions.mjs` |
+| [Colour wells and picker](docs/studies/colour.md) | `node tools/check-colour.mjs` |
 | [Selection and row actions](docs/studies/selection.md) | `node tools/check-selection.mjs` and `node tools/check-actions.mjs` |
 | [Desktop layouts](docs/studies/visuals.md) | `node tools/check-scenes.mjs` |
 | [Property rows in the showcase](docs/studies/precision.md) | `node tools/check-values.mjs` and `node tools/check-actions.mjs` |
@@ -61,7 +62,7 @@ npm test
 
 `npm ci` installs the pinned TypeScript compiler. The test packs the preview and installs the resulting archive in a temporary project offline. It verifies files, imports and type contracts. CI runs this check on Windows and Linux.
 
-For the optional [browser pass](tests/consumer/browser.mjs), install Playwright Core at the repository root using the [Chrome setup](docs/studies/visuals.md#reproduce-the-checks). Run `npm test -- --browser` in `tests/consumer`. This exercises the installed modules in a clean page. Linux CI runs this browser pass and the showcase checks for actions, precision input and selection. Run the study checks separately for the complete editing tasks.
+For the optional [browser pass](tests/consumer/browser.mjs), install Playwright Core at the repository root using the [Chrome setup](docs/studies/visuals.md#reproduce-the-checks). Run `npm test -- --browser` in `tests/consumer`. This exercises the installed modules in a clean page. Linux CI runs this browser pass and the showcase checks for actions, precision input, selection and colour. Run the study checks separately for the complete editing tasks.
 
 ## Open a pull request
 

@@ -38,12 +38,13 @@ export async function checkBrowser(folder) {
         <p id="message" role="status"></p>
       </fieldset>
     </body></html>`)
-    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css']) await page.addStyleTag({ content: read(style) })
-    await page.evaluate(async ([collection, precision, actions]) => {
+    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css', 'colour.css']) await page.addStyleTag({ content: read(style) })
+    await page.evaluate(async ([collection, precision, actions, colour]) => {
       async function load(source) {
         const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
         try { return await import(url) } finally { URL.revokeObjectURL(url) }
       }
+      window.bindColourPicker = (await load(colour)).bindColourPicker
       const { bindTooltip } = await load(actions)
       const trigger = document.querySelector('button')
       const hint = document.getElementById('hint')
@@ -87,7 +88,7 @@ export async function checkBrowser(folder) {
         format: n => n + '°',
         describe: (state, n) => state + ' ' + n
       })
-    }, [read('collection.js'), read('precision.js'), read('actions.js')])
+    }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js')])
     const search = page.getByRole('searchbox', { name: 'Find parts' })
     await search.fill('moon')
     await search.press('Enter')
@@ -179,9 +180,63 @@ export async function checkBrowser(folder) {
     await number.press('Enter')
     await angle.press('ArrowRight')
     assert.deepEqual(await page.evaluate(() => window.angle), { value: -0.75, calls: 3 })
+    await checkColour(page)
     assert.deepEqual(errors, [])
-    console.log('The installed collection, range, field, property row and tooltip passed in Chrome.')
+    console.log('The installed collection, range, field, property row, tooltip and colour picker passed in Chrome.')
   } finally {
     await browser.close()
   }
+}
+
+async function checkColour(page) {
+  await page.evaluate(() => {
+    const root = document.createElement('fieldset')
+    root.className = 'at-colour'
+    document.body.append(root)
+    let accepted = '#000000'
+    window.receipts = []
+    window.picker = window.bindColourPicker(root, {
+      wells: ['paper'], palette: ['#000000', '#FFFFFF', '#112233'],
+      messages: {
+        well: () => 'Paper', name: hex => hex === '#FFFFFF' ? 'White' : 'Ink',
+        palette: 'Colours', hex: 'Hex', hue: 'Hue', saturation: 'Saturation', brightness: 'Brightness',
+        apply: 'Apply', cancel: 'Cancel', invalidHex: 'Use six digits', invalidPercent: 'Use 0–100',
+        preview: value => 'Preview ' + value, rejected: value => 'Kept ' + value
+      },
+      read: () => accepted,
+      preview(id, value) { root.dataset[id] = value },
+      commit(id, value) {
+        window.receipts.push([id, value])
+        if (value !== '#112233') accepted = value
+      }
+    })
+  })
+  const root = page.locator('.at-colour')
+  const hex = root.getByRole('textbox')
+  const white = root.getByRole('button', { name: 'White #FFFFFF' })
+  const receipts = () => page.evaluate(() => window.receipts)
+  await root.evaluate(node => { node.disabled = true })
+  assert.ok(await white.isDisabled() && await hex.isDisabled())
+  await root.evaluate(node => { node.disabled = false })
+  await hex.fill('ffeedd')
+  await white.click()
+  assert.equal(await root.getAttribute('data-paper'), '#FFFFFF')
+  assert.deepEqual(await receipts(), [])
+  const apply = root.getByRole('button', { name: 'Apply' })
+  await apply.click()
+  assert.ok(await apply.isDisabled())
+  assert.deepEqual(await receipts(), [['paper', '#FFFFFF']])
+  await hex.fill('112233')
+  await hex.press('Enter')
+  assert.equal(await root.getByRole('status').textContent(), 'Kept White #FFFFFF')
+  assert.equal(await root.getAttribute('data-paper'), '#FFFFFF')
+  await hex.fill('#ABCDEF')
+  await page.evaluate(() => {
+    const button = document.querySelector('.at-swatches button')
+    window.picker.destroy()
+    button.click()
+  })
+  assert.equal(await root.getAttribute('data-paper'), '#FFFFFF')
+  assert.equal(await root.locator('> *').count(), 0)
+  assert.deepEqual(await receipts(), [['paper', '#FFFFFF'], ['paper', '#112233']])
 }

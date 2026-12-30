@@ -19,6 +19,7 @@ Each decision has an owner below. Change the owner document first. If a later de
 | Button emphasis, switch behaviour, tooltips and focus return | [Showcase](docs/studies/actions.md) | A7.2a study |
 | Inline property rows, steps, units and rollback | [Precision input](docs/studies/precision.md) | A7.2b study |
 | Browsing, row actions, segmented choices and selects | [Selection](docs/studies/selection.md) | A7.2c study |
+| Colour wells, swatches, exact entry and preview | [Colour](docs/studies/colour.md) | A7.2d study |
 | When to use each control and what remains unverified | [Control guide](docs/controls.md) | Experimental |
 | What evidence supports a shared component | [Systems study](docs/research/systems.md) | Proposed review criteria |
 | How to evaluate a design | [Evaluation protocol](docs/evaluation.md) | Planned tests |
