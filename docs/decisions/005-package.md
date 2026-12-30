@@ -10,7 +10,7 @@ Offer one package, `@tonewright/atelier`, with explicit entry points. A host sho
 | --- | --- | --- |
 | `/actions` | [Tooltip binding](../../package/actions.d.ts) | Supply localized text, a native trigger and a manual popover. Destroy the binding before removal. |
 | `/actions.css` | Button, switch, hint and focus styles | Choose emphasis, name each control and preserve the native activation path |
-| `/precision` | [Range, field and row bindings](../../package/precision.d.ts) | Label native inputs, set bounds and steps, validate edits, handle cancellation and destroy bindings |
+| `/precision` | [Gesture grouping, range, field and row bindings](../../package/precision.d.ts) | Label native inputs, set bounds and steps, validate edits, handle cancellation and destroy bindings |
 | `/precision.css` | Property row, reading, slider and feedback styles | Load roles and action styles first. Supply a labelled row and status. |
 | `/colour` | [Colour picker with wells and swatches](../../package/colour.d.ts) | Supply stable IDs, a palette, localized messages, previews and synchronous acceptance. Destroy before replacement. |
 | `/colour.css` | Colour field, wells, readings and swatches | Load roles and action styles first. Supply a dedicated container. |

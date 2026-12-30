@@ -65,7 +65,7 @@ test('modules load without a document and expose only the documented browser bin
     ['colour', ['bindColourPicker']],
     ['surfaces', ['bindSurface', 'bindToolbar']],
     ['time', ['bindComparison', 'bindTimeline']],
-    ['precision', ['bindPrecisionField', 'bindPrecisionRange', 'bindPrecisionRow']]
+    ['precision', ['bindPrecisionField', 'bindPrecisionRange', 'bindPrecisionRow', 'precisionGesture']]
   ]) {
     const api = await import(pathToFileURL(join(folder, name + '.js')))
     assert.deepEqual(Object.keys(api), keys)

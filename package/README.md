@@ -52,6 +52,33 @@ const hint = bindTooltip(document.querySelector('#zoom'), document.querySelector
 
 Translate all labels and descriptions in the host. Connect actions with native click and change handlers. Use `disabled` when unavailable. The tooltip requires a browser with manual popovers. It adds a supplementary description on hover or keyboard focus. Escape dismisses it without moving focus. Call `hint.hide()` when hiding its surface and `hint.destroy()` before removing either node.
 
+## Keep an existing slider
+
+Use `precisionGesture` when a widget already controls its accessible name, focus, localized reading, keyboard steps and pointer capture. A gesture groups finite previews into at most one ending. It owns no DOM, storage or units.
+
+```js
+import { precisionGesture } from '@tonewright/atelier/precision'
+
+let saved = 25
+let shown = saved
+const history = []
+const gesture = precisionGesture({
+  preview(value) { shown = value },
+  commit() {
+    if (shown !== saved) history.push(saved)
+    saved = shown
+  },
+  cancel() { shown = saved }
+})
+gesture.preview(40)
+gesture.preview(55)
+gesture.commit()
+gesture.preview(70)
+gesture.cancel()
+```
+
+Connect the widget’s change and end callbacks to `preview` and `commit`. Redraw on preview and cancel. While `active()` is true, handle Escape locally and cancel if the interaction is interrupted or the widget unmounts. Ignore further input from a cancelled drag until release. A second ending does nothing. This example leaves 55 on screen with one undo step back to 25.
+
 ## Adjust a reading
 
 Use a browser build that resolves package imports and CSS. Supply a native input and its accessible label.

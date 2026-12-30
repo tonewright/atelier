@@ -7,6 +7,17 @@ export interface PrecisionHost {
   cancel: () => void
 }
 
+/** Group previews from an existing widget into one commit or cancellation.
+ * The widget owns input, focus and suppression of stale events after cancel. */
+export function precisionGesture(host: PrecisionHost): {
+  /** Start or update a gesture. Reject non-finite values. */
+  preview(value: number): void
+  /** Finish an active gesture once. Idle calls have no effect. */
+  commit(): void
+  cancel(): void
+  active(): boolean
+}
+
 export interface RangeHost extends PrecisionHost {
   /** Read the value to restore after cancellation. */
   read: () => number

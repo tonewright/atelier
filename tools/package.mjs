@@ -30,7 +30,7 @@ export function packageFiles() {
     ['colour.d.ts', read('package/colour.d.ts')],
     ['colour.css', read('controls/colour.css')],
     ['collection.js', moduleSource('collection', 'indexChoices', ['bindCollection'])],
-    ['precision.js', moduleSource('precision', 'precisionGesture', ['bindPrecisionRange', 'bindPrecisionField', 'bindPrecisionRow'])],
+    ['precision.js', moduleSource('precision', 'precisionGesture', ['precisionGesture', 'bindPrecisionRange', 'bindPrecisionField', 'bindPrecisionRow'])],
     ['precision.css', read('controls/precision.css')],
     ['collection.d.ts', read('package/collection.d.ts')],
     ['precision.d.ts', read('package/precision.d.ts')],
