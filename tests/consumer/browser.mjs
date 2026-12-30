@@ -19,8 +19,19 @@ export async function checkBrowser(folder) {
       <output></output>
       <button type="button" class="at-button" aria-describedby="hint">Reset</button>
       <span class="at-tooltip" role="tooltip" popover="manual" id="hint">Restore the saved reading.</span>
+      <fieldset class="at-precision">
+        <label>Rotation <span class="at-reading">
+          <input type="number" min="-1" max="1" step="0.25" aria-describedby="message">°
+        </span></label>
+        <div class="at-adjust">
+          <button type="button" class="at-button" data-step="-1">Less</button>
+          <input type="range" aria-label="Rotation" aria-describedby="message">
+          <button type="button" class="at-button" data-step="1">More</button>
+        </div>
+        <p id="message" role="status"></p>
+      </fieldset>
     </body></html>`)
-    for (const style of ['roles.css', 'collection.css', 'actions.css']) await page.addStyleTag({ content: read(style) })
+    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css']) await page.addStyleTag({ content: read(style) })
     await page.evaluate(async ([collection, precision, actions]) => {
       async function load(source) {
         const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
@@ -31,7 +42,7 @@ export async function checkBrowser(folder) {
       const hint = document.getElementById('hint')
       window.binding = bindTooltip(trigger, hint)
       const { bindCollection } = await load(collection)
-      const { bindPrecisionRange, bindPrecisionField } = await load(precision)
+      const { bindPrecisionRange, bindPrecisionField, bindPrecisionRow } = await load(precision)
       let selected = 'a'
       bindCollection(document.querySelector('.collection'), {
         items: [{ id: 'a', label: 'Dial', group: 'Face' }, { id: 'b', label: 'Moon', group: 'Face' }],
@@ -49,19 +60,31 @@ export async function checkBrowser(folder) {
       }
       bindPrecisionRange(range, host)
       bindPrecisionField(field, { ...host, invalid: host.cancel, discard: host.cancel })
+      const row = document.querySelector('.at-precision')
+      window.angle = { value: 0, calls: 0 }
+      window.rotation = bindPrecisionRow(row, {
+        read: () => window.angle.value,
+        preview(n) { row.dataset.preview = String(n) },
+        commit(n) {
+          window.angle.calls++
+          if (n !== 1) window.angle.value = n
+        },
+        format: n => n + '°',
+        describe: (state, n) => state + ' ' + n
+      })
     }, [read('collection.js'), read('precision.js'), read('actions.js')])
     const search = page.getByRole('searchbox', { name: 'Find parts' })
     await search.fill('moon')
     await search.press('Enter')
     assert.equal(await page.locator('.choices [aria-pressed=true]').textContent(), 'Moon')
-    await page.getByRole('slider').focus()
+    await page.getByRole('slider', { name: 'Angle' }).focus()
     await page.keyboard.down('ArrowRight')
     const result = () => page.locator('output').textContent()
     assert.equal(await result(), '11')
     await page.keyboard.press('Escape')
     await page.keyboard.up('ArrowRight')
     assert.equal(await result(), '10')
-    const field = page.getByRole('spinbutton')
+    const field = page.getByRole('spinbutton', { name: 'Degrees' })
     await field.fill('25')
     await field.press('Enter')
     await field.fill('95')
@@ -75,8 +98,47 @@ export async function checkBrowser(folder) {
     await field.focus()
     await reset.focus()
     assert.ok(await page.getByRole('tooltip').isHidden())
+    const row = page.locator('.at-precision')
+    const angle = row.getByRole('slider')
+    const number = row.getByRole('spinbutton')
+    assert.equal(await number.getAttribute('step'), await angle.getAttribute('step'))
+    assert.equal(await angle.evaluate(node => node.offsetHeight), 44)
+    await row.evaluate(node => { node.disabled = true })
+    assert.ok(await angle.isDisabled() && await number.isDisabled() && await row.getByText('More').isDisabled())
+    await row.evaluate(node => { node.disabled = false })
+    await angle.focus()
+    await page.keyboard.down('ArrowLeft')
+    await page.keyboard.down('ArrowLeft')
+    assert.equal(await number.inputValue(), '-0.5')
+    assert.equal(await row.getAttribute('data-preview'), '-0.5')
+    assert.equal(await page.evaluate(() => window.angle.calls), 0)
+    await page.keyboard.up('ArrowLeft')
+    await number.fill('-0.5')
+    await number.press('Enter')
+    assert.deepEqual(await page.evaluate(() => window.angle), { value: -0.5, calls: 1 })
+    await number.fill('1')
+    await number.press('Enter')
+    assert.equal(await row.getByRole('status').textContent(), 'rejected -0.5')
+    assert.equal(await row.getAttribute('data-preview'), '-0.5')
+    assert.equal(await number.inputValue(), '-0.5')
+    await number.fill('0.25')
+    await page.evaluate(() => { window.angle.value = -1; window.rotation.refresh() })
+    assert.equal(await row.getAttribute('data-preview'), '-1')
+    assert.equal(await angle.getAttribute('aria-valuetext'), '-1°')
+    await row.getByText('Less').evaluate(button => button.click())
+    assert.equal(await number.inputValue(), '-1')
+    await row.getByText('More').click()
+    assert.equal(await number.inputValue(), '-0.75')
+    await number.fill('0.5')
+    await page.evaluate(() => window.rotation.destroy())
+    assert.equal(await row.getAttribute('data-preview'), '-0.75')
+    await row.getByText('More').click()
+    await number.fill('0')
+    await number.press('Enter')
+    await angle.press('ArrowRight')
+    assert.deepEqual(await page.evaluate(() => window.angle), { value: -0.75, calls: 3 })
     assert.deepEqual(errors, [])
-    console.log('The installed collection, range, field and tooltip passed in Chrome.')
+    console.log('The installed collection, range, field, property row and tooltip passed in Chrome.')
   } finally {
     await browser.close()
   }

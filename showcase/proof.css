@@ -55,7 +55,7 @@ nav a {
 nav a:hover { background: var(--surface-panel); color: var(--text-main); }
 nav a[aria-current] { color: var(--gold); background: color-mix(in srgb, var(--gold) 13%, transparent); }
 nav a[aria-current]::after { content: ''; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
-:is(a, summary, #scale, #number):focus-visible { outline: 2px solid var(--state-focus); outline-offset: 3px; }
+:is(a, summary):focus-visible { outline: 2px solid var(--state-focus); outline-offset: 3px; }
 main { min-height: calc(100dvh - 69px); padding: clamp(32px, 3vw, 56px) 5vw; }
 h1, h2 { font: 400 2.25rem/1.1 var(--face-title); margin: 0 0 18px; }
 h1 { font-size: clamp(3rem, 5vw, 5rem); font-style: italic; margin-bottom: 10px; outline: none; }
@@ -106,18 +106,13 @@ figure {
 figcaption { margin-top: 24px; justify-content: center; flex-wrap: wrap; }
 output { text-align: center; font-variant-numeric: tabular-nums; min-inline-size: 4em; }
 .at-button svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-#inspect, #scale { margin-top: 24px; }
-#scale { margin-inline: 0; width: 100%; accent-color: var(--gold); }
-#number {
-  font: inherit;
-  color: inherit;
-  padding: 6px;
-  width: 6em;
-  background: var(--surface-canvas);
-  border: 1px solid var(--surface-border);
-  border-radius: 6px;
+#inspect { margin-top: 24px; }
+.at-precision + .at-precision {
+  margin-top: var(--space-group);
+  padding-top: var(--space-group);
+  border-top: 1px solid var(--surface-line);
 }
-#number[aria-invalid] { border-color: var(--state-failure); }
+[data-page=precision] .note { margin-bottom: 0; }
 #palette .row { padding-block: 11px; }
 #palette i { width: 22px; height: 22px; border: 1px solid var(--surface-border); border-radius: 50%; }
 #palette code { margin-inline-start: auto; }

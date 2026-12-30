@@ -1,10 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 const pages = [...document.querySelectorAll('[data-page]')]
 const words = () => guideWords[language.value]
-const range = byId('scale')
-const field = byId('number')
 let selected = 'stars'
-let previousScale
 let current
 
 function showPage(moveFocus = false) {
@@ -42,38 +39,49 @@ function mountGuide() {
     byId(selected).checked = event.target.checked
     byId(selected).onchange()
   }
-  range.setAttribute('aria-label', words().magnification)
+  updateReadings()
   update()
   showPage()
 }
 
-function finishScale(cancel) {
-  if (cancel && previousScale !== undefined) frame(previousScale)
-  previousScale = undefined
-  field.value = scale * 100
-  byId('bounds').textContent = words().bounds
+function property(id, options) {
+  return bindPrecisionRow(byId(id + 'Row'), {
+    ...options,
+    describe(state, original) {
+      const reading = options.format(original)
+      const bounds = words()[id].bounds
+      if (state === 'invalid') return words().invalid(bounds, reading)
+      if (state === 'rejected') return words().rejected(reading)
+      if (state === 'preview') return words().preview(reading)
+      return bounds
+    }
+  })
 }
-const changes = {
-  read: () => scale * 100,
-  preview(value) {
-    previousScale ??= scale
-    frame(value / 100)
-    byId('bounds').textContent = words().bounds
-  },
-  cancel: () => finishScale(true),
-  commit: () => finishScale(false)
-}
-bindPrecisionRange(range, { ...changes, edit() { field.select(); field.focus() } })
-bindPrecisionField(field, {
-  ...changes, discard: changes.cancel,
-  invalid() {
-    if (previousScale !== undefined) frame(previousScale)
-    byId('bounds').textContent = words().invalid
-  }
+const zoomRow = property('scale', {
+  read: () => zoomPercent,
+  preview: value => frame(value / 100),
+  commit(value) { zoomPercent = value },
+  format: value => new Intl.NumberFormat(language.value, { style: 'percent' }).format(value / 100)
 })
+const sunRow = property('offset', {
+  read: () => sunOffset,
+  preview: moveSun,
+  commit(value) { sunOffset = value },
+  format: value => value.toLocaleString(language.value) + ' ' + words().pixel
+})
+function updateReadings() {
+  for (const id of ['scale', 'offset']) {
+    const root = byId(id + 'Row')
+    root.querySelector('[data-step="-1"]').setAttribute('aria-label', words()[id].decrease)
+    root.querySelector('[data-step="1"]').setAttribute('aria-label', words()[id].increase)
+  }
+  zoomRow.refresh()
+  sunRow.refresh()
+}
+
 const inspect = byId('inspect')
 const tip = bindTooltip(inspect, byId('hint'))
-inspect.onclick = () => frame(2)
+inspect.onclick = () => setZoom(2)
 window.addEventListener('hashchange', () => { tip.hide(); showPage(true) })
 for (const role of ['surface-canvas', 'surface-panel', 'text-main', 'text-quiet', 'state-selection', 'state-focus']) {
   const value = getComputedStyle(document.documentElement).getPropertyValue('--' + role).trim()
@@ -104,7 +112,7 @@ function showMarkup() {
   document.querySelector('pre code').textContent = markup
 }
 details.ontoggle = showMarkup
-for (const event of ['input', 'change', 'click', 'keydown']) {
+for (const event of ['input', 'change', 'click', 'keyup', 'focusout']) {
   document.querySelector('main').addEventListener(event, showMarkup)
 }
 translate()

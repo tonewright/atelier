@@ -17,6 +17,7 @@ Each decision has an owner below. Change the owner document first. If a later de
 | Filtering, target identity, material detail and undo | [Editing pilot](docs/studies/pilot.md) | A5 study |
 | What transfers between two applications and who owns history | [Meridian](docs/studies/finishes.md) | A6 study |
 | Button emphasis, switch behaviour, tooltips and focus return | [Showcase](docs/studies/actions.md) | A7.2a study |
+| Inline property rows, steps, units and rollback | [Precision input](docs/studies/precision.md) | A7.2b study |
 | When to use each control and what remains unverified | [Control guide](docs/controls.md) | Experimental |
 | What evidence supports a shared component | [Systems study](docs/research/systems.md) | Proposed review criteria |
 | How to evaluate a design | [Evaluation protocol](docs/evaluation.md) | Planned tests |

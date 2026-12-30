@@ -161,4 +161,88 @@ function bindPrecisionField(field, host, { explicit = false } = {}) {
   }
 }
 
+// Compose the native controls around one accepted reading. The host can
+// reject a commit by retaining its previous value. Async edits use the
+// individual bindings so the host can manage pending and stale results.
+function bindPrecisionRow(root, host) {
+  const field = root.querySelector('input[type=number]')
+  const range = root.querySelector('input[type=range]')
+  const down = root.querySelector('button[data-step="-1"]')
+  const up = root.querySelector('button[data-step="1"]')
+  const status = root.querySelector('[role=status]')
+  if (!field || !range || !down || !up || !status) throw TypeError('Incomplete precision row')
+
+  const min = Number(field.min)
+  const max = Number(field.max)
+  const step = Number(field.step)
+  if (!field.min || !field.max || ![min, max, step].every(Number.isFinite) || min >= max || step <= 0) {
+    throw RangeError('Expected finite ordered bounds and a positive step')
+  }
+  for (const key of ['min', 'max', 'step']) range[key] = field[key]
+  range.valueAsNumber = max
+  if (range.valueAsNumber !== max) throw RangeError('Maximum must fall on a step')
+  function accepted() {
+    const value = host.read()
+    if (!Number.isFinite(value)) throw RangeError('Expected a finite reading')
+    range.valueAsNumber = value
+    if (range.valueAsNumber !== value) throw RangeError('Reading outside the available steps')
+    return value
+  }
+  let original = accepted()
+  function render(value, state, keepDraft = false) {
+    if (!keepDraft) field.valueAsNumber = value
+    range.valueAsNumber = value
+    range.setAttribute('aria-valuetext', host.format(value))
+    range.style.setProperty('--at-progress', 100 * (value - min) / (max - min) + '%')
+    down.setAttribute('aria-disabled', String(value <= min))
+    up.setAttribute('aria-disabled', String(value >= max))
+    root.dataset.state = state
+    const text = host.describe(state, original)
+    if (status.textContent !== text) status.textContent = text
+  }
+  function restore(state) {
+    host.preview(original)
+    render(original, state, state === 'invalid')
+  }
+  function commit() {
+    const value = range.valueAsNumber
+    if (value !== original) host.commit(value)
+    original = accepted()
+    if (original !== value) restore('rejected')
+    else render(original, 'ready')
+  }
+  const cancel = () => restore('ready')
+  const entry = bindPrecisionField(field, {
+    preview(value) { host.preview(value); render(value, 'preview', true) },
+    invalid() { restore('invalid') },
+    discard: cancel, cancel, commit
+  })
+  const slider = bindPrecisionRange(range, {
+    read: () => original,
+    preview(value) { host.preview(value); render(value, 'preview') },
+    edit() { field.focus(); field.select() },
+    cancel, commit
+  })
+  function stepOnce(event) {
+    const button = event.currentTarget
+    if (button.getAttribute('aria-disabled') === 'true') return
+    entry.step(Number(button.dataset.step))
+  }
+  for (const button of [down, up]) button.addEventListener('click', stepOnce)
+  render(original, 'ready')
+  return {
+    refresh() {
+      original = accepted()
+      slider.cancel()
+      if (entry.editing()) entry.cancel()
+      render(original, 'ready')
+    },
+    destroy() {
+      for (const button of [down, up]) button.removeEventListener('click', stepOnce)
+      slider.destroy()
+      entry.destroy()
+    }
+  }
+}
+
 if (typeof module !== 'undefined') module.exports = { precisionGesture }

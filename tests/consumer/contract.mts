@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { bindTooltip } from '@tonewright/atelier/actions'
 import { bindCollection, type CollectionMessages } from '@tonewright/atelier/collection'
-import { bindPrecisionField, bindPrecisionRange } from '@tonewright/atelier/precision'
+import { bindPrecisionField, bindPrecisionRange, bindPrecisionRow } from '@tonewright/atelier/precision'
 
 const items = [
   { id: 'dial', label: 'Main dial', group: 'Face' },
@@ -31,6 +31,21 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   entry.step(-1)
   return () => { entry.destroy(); slider.destroy() }
 }
+
+export function mountRow(root: HTMLElement) {
+  let accepted = 0
+  const row = bindPrecisionRow(root, {
+    read: () => accepted, preview(n) { root.dataset.angle = String(n) },
+    commit(n) { accepted = n },
+    format: n => n + '°',
+    describe: (state, value) => state + ' ' + value
+  })
+  row.refresh()
+  return () => row.destroy()
+}
+
+// @ts-expect-error The host supplies localized status messages from the first render.
+bindPrecisionRow(document.body, { read: () => 0, preview() {}, commit() {}, format: String })
 
 export function mountHint(button: HTMLButtonElement, hint: HTMLSpanElement) {
   const binding = bindTooltip(button, hint)
