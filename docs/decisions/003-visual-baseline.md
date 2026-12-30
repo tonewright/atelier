@@ -29,6 +29,8 @@ The [checker](../../tools/check-views.mjs) compares the bytes of every PNG and S
 
 Use material cleared for publication in shared reports. The [fold example](../../examples/fold/index.html) provides a reproducible input for Edit and Compare. A fold comparison covers only those states. Each adopting application must check its own complete set of views.
 
+See the [automated comparison](../studies/quality.md) for the current scenes, reference and rendering settings.
+
 ## Scope of the evidence
 
 Image identity covers appearance in the captured state. Separately test interrupted input, keyboard access, delayed results, errors and recovery using the [evaluation protocol](../evaluation.md). Establish additional references for other display sizes, scripts and accessibility settings. Document missing coverage explicitly.

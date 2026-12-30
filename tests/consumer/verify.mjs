@@ -5,6 +5,7 @@ import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from '
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { inspectFiles } from '../../tools/inspection.mjs'
 import { packageFiles, stagePackage } from '../../tools/package.mjs'
 
 // Compile outside the checkout so relative imports and local dependencies
@@ -18,7 +19,7 @@ try {
   const folder = stagePackage(cwd)
   const [tar] = JSON.parse(npm('pack', folder, '--json'))
   const files = packageFiles()
-  assert.deepEqual(tar.files.map(file => file.path).sort(), [...files.keys()].sort())
+  inspectFiles(tar.files.map(file => file.path), files)
   writeFileSync(join(cwd, 'package.json'), '{"private":true}')
   npm('install', './' + tar.filename, '--no-audit', '--no-fund', '--no-save')
   for (const [name, data] of files) {

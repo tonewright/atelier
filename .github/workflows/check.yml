@@ -20,11 +20,12 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22.18.0'
@@ -39,6 +40,12 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund playwright-core@1.61.0
+          node tools/check-quality.mjs
+          node tools/check-scenes.mjs
+          node tools/check-input.mjs
+          node tools/check-pilot.mjs
+          node tools/check-finishes.mjs
+          node tools/check-workspace.mjs
           node tools/check-actions.mjs
           node tools/check-values.mjs
           node tools/check-selection.mjs
