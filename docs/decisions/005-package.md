@@ -12,6 +12,8 @@ Offer one package, `@tonewright/atelier`, with explicit entry points. A host sho
 | `/actions.css` | Button, switch, hint and focus styles | Choose emphasis, name each control and preserve the native activation path |
 | `/precision` | [Range, field and row bindings](../../package/precision.d.ts) | Label native inputs, set bounds and steps, validate edits, handle cancellation and destroy bindings |
 | `/precision.css` | Property row, reading, slider and feedback styles | Load roles and action styles first. Supply a labelled row and status. |
+| `/colour` | [Colour picker with wells and swatches](../../package/colour.d.ts) | Supply stable IDs, a palette, localized messages, previews and synchronous acceptance. Destroy before replacement. |
+| `/colour.css` | Colour field, wells, readings and swatches | Load roles and action styles first. Supply a dedicated container. |
 | `/collection` | [A searchable list](../../package/collection.d.ts) | Supply items, stable IDs, selection, filters, messages and optional row actions. Destroy before replacement. |
 | `/roles.css` | Visual roles on the document root | Decide where the global variables belong |
 | `/selection.css` | Segmented radio groups and native selects | Load the roles first. Supply a legend, labels, unique group names and change handlers. |

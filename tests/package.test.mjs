@@ -20,6 +20,8 @@ test('the preview is unpublished and contains only the reviewed entry points', (
   assert.deepEqual(manifest.exports, {
     './actions': { types: './actions.d.ts', import: './actions.js' },
     './actions.css': './actions.css',
+    './colour': { types: './colour.d.ts', import: './colour.js' },
+    './colour.css': './colour.css',
     './collection': { types: './collection.d.ts', import: './collection.js' },
     './precision': { types: './precision.d.ts', import: './precision.js' },
     './precision.css': './precision.css',
@@ -56,6 +58,7 @@ test('modules load without a document and expose only the documented browser bin
   for (const [name, keys] of [
     ['actions', ['bindTooltip']],
     ['collection', ['bindCollection']],
+    ['colour', ['bindColourPicker']],
     ['precision', ['bindPrecisionField', 'bindPrecisionRange', 'bindPrecisionRow']]
   ]) {
     const api = await import(pathToFileURL(join(folder, name + '.js')))

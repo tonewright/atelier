@@ -12,6 +12,11 @@
       "import": "./actions.js"
     },
     "./actions.css": "./actions.css",
+    "./colour": {
+      "types": "./colour.d.ts",
+      "import": "./colour.js"
+    },
+    "./colour.css": "./colour.css",
     "./collection": {
       "types": "./collection.d.ts",
       "import": "./collection.js"

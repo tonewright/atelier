@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A square print in five inks. Keep the artwork independent of the viewing scale.
+const printInks = { sun: '#FFCB79', lake: '#254661' }
 function landscape({ stars, birds }) {
   const repeat = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('')
-  const navy = '#111e33', blue = '#254661', green = '#46908e'
-  const gold = '#ffcb79', coral = '#ef8056'
+  const navy = '#111e33', blue = printInks.lake, green = '#46908e'
+  const gold = printInks.sun, coral = '#ef8056'
   const sky = repeat(105, i => {
     const x = 70 + (i * 127 + i*i*51) % 660
     const y = 60 + (i*i * 13 + i * 87) % 280

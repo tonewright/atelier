@@ -40,6 +40,12 @@ The range groups a held key or pointer drag into a single gesture. Escape or int
 
 Compare the [dialog and inline paths](studies/finishes.md#what-carried-over). The [precision study](decisions/004-precision-input.md) covers delayed previews and rejected edits. Applications own locale-specific parsing and formatting, including any conversion between stored and displayed units.
 
+## Preview a colour
+
+Use a labelled native colour input for a single immediate choice. Use the [colour picker](studies/colour.md) when an artist needs to compare a draft against a saved colour on the work. For a fixed list of named alternatives, use radio buttons.
+
+Keep the accepted colour visible in its well. Provide names and exact values for swatches. Offer a keyboard route to every colour through hex entry and number fields. Let the host decide whether to accept the draft and record one change.
+
 ## Before supporting a control
 
 Use the [review criteria](research/systems.md#require-evidence-for-each-promise) and record results beside the example. These controls remain experimental.

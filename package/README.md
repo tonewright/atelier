@@ -190,6 +190,49 @@ Listen for native `change` events. Arrow keys change the checked radio immediate
 
 The host owns selection, rendering, units and undo. See the [control guide](https://github.com/tonewright/atelier/blob/main/docs/controls.md) for the interaction studies and open evaluation work.
 
+## Preview a colour
+
+Load `@tonewright/atelier/roles.css`, `@tonewright/atelier/actions.css` and `@tonewright/atelier/colour.css` in order. Mount the picker in an empty container. This example lets an artist preview two inks on a flag.
+
+```html
+<svg viewBox="0 0 120 80" width="240" role="img" aria-label="Flag">
+  <rect id="cloth" width="120" height="80" fill="#254661"/>
+  <circle id="disc" cx="60" cy="40" r="22" fill="#FFCB79"/>
+</svg>
+<div class="at-colour" id="inks"></div>
+```
+
+```js
+import { bindColourPicker } from '@tonewright/atelier/colour'
+
+const inks = { cloth: '#254661', disc: '#FFCB79' }
+const names = { '#254661': 'Midnight', '#FFCB79': 'Apricot', '#BC97F2': 'Orchid' }
+const picker = bindColourPicker(document.querySelector('#inks'), {
+  wells: Object.keys(inks),
+  palette: Object.keys(names),
+  messages: {
+    well: id => id === 'cloth' ? 'Cloth' : 'Disc',
+    name: hex => names[hex] ?? 'Custom',
+    palette: 'Flag colours', hue: 'Hue', hex: 'Hex',
+    saturation: 'Saturation %', brightness: 'Brightness %',
+    apply: 'Apply', cancel: 'Cancel',
+    preview: reading => 'Preview · ' + reading,
+    rejected: reading => 'Kept ' + reading,
+    invalidHex: 'Use six hex digits, such as #254661.',
+    invalidPercent: 'Enter a whole number from 0 to 100.'
+  },
+  read: id => inks[id],
+  preview(id, hex) { document.getElementById(id).setAttribute('fill', hex) },
+  commit(id, hex) { inks[id] = hex }
+})
+```
+
+Supply at least one well and one swatch. Use unique, nonempty string IDs and distinct opaque sRGB swatches. The first well starts selected. Callbacks receive uppercase `#RRGGBB` values. Give each colour a name, including a fallback for custom values.
+
+Preview draws a temporary value or restores the saved one. Apply or Enter in a field requests one change. Update the value returned by `read` synchronously in `commit` to accept. Leave it unchanged to decline. Keep history and persistence in the host.
+
+Set the language and direction on an ancestor and call `picker.translate(messages)` to change labels during an edit. Call `picker.cancel()` before hiding the inspector. Call `picker.destroy()` to restore any pending preview and release the container. Remount when replacing the document or changing accepted values externally.
+
 ## Licence
 
 GPL-3.0-or-later. The archive includes LICENSE and the SIL Open Font License notices for IBM Plex Sans and Newsreader in the fonts directory.

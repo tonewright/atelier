@@ -67,6 +67,7 @@ function applyOpacity() {
 function draw() {
   paper.innerHTML = landscape({ stars: byId('stars').checked, birds: byId('birds').checked })
   paper.firstElementChild.setAttribute('aria-label', languages[language.value].image)
+  indexInks()
   applyOpacity()
   moveSun(sunOffset)
   frame(scale)
@@ -77,7 +78,11 @@ function translate() {
   document.documentElement.dir = language.value === 'ar' ? 'rtl' : 'ltr'
   for (const el of document.querySelectorAll('[data-copy]')) el.textContent = copy[el.dataset.copy]
   for (const id of ['in', 'out']) byId(id).setAttribute('aria-label', copy[id])
-  draw()
+  if (paper.firstElementChild) {
+    paper.firstElementChild.setAttribute('aria-label', copy.image)
+    frame(scale)
+  } else draw()
+  picker.translate(inkLabels())
   mountGuide()
 }
 for (const id of ['in', 'out']) bindTooltip(byId(id), byId(id + 'Hint'))
