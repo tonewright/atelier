@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.local/
+*.blend
+*.glb
+*.gltf
+*.dds
+*.zip
+*.mov
+*.mp4
