@@ -31,6 +31,8 @@ function fromHSV({ h, s, v }) {
   return '#' + channels.map(n => Math.round((peak - span + n) * 255).toString(16).padStart(2, '0')).join('').toUpperCase()
 }
 
+let nextColourStatus = 0
+
 function bindColourPicker(root, { wells, palette, messages, read, preview, commit }) {
   const doc = root.ownerDocument
   const colour = value => {
@@ -66,6 +68,9 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
   const fields = [...root.querySelectorAll('.at-channels input')]
   const [hex, saturation, brightness] = fields
   const status = one('[role=status]')
+  let statusId
+  do { statusId = 'at-colour-status-' + ++nextColourStatus } while (doc.getElementById(statusId))
+  status.id = statusId
   const [cancelButton, apply] = root.querySelectorAll('.at-colour-actions button')
   const buttons = new Map()
   const swatches = new Map()
@@ -127,8 +132,13 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
     const values = [draft, Math.round(hsv.s), Math.round(hsv.v)]
     fields.forEach((field, i) => {
       if (field !== editing) field.value = values[i]
-      if (field === invalid) field.setAttribute('aria-invalid', 'true')
-      else field.removeAttribute('aria-invalid')
+      if (field === invalid) {
+        field.setAttribute('aria-invalid', 'true')
+        field.setAttribute('aria-describedby', status.id)
+      } else {
+        field.removeAttribute('aria-invalid')
+        field.removeAttribute('aria-describedby')
+      }
     })
     apply.disabled = !!invalid || !pending()
     cancelButton.disabled = !pending()
@@ -249,6 +259,11 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
   listen(plane, 'pointercancel', interrupt)
   const dragging = () => pointer !== undefined || huePointer !== undefined
   listen(doc.defaultView, 'blur', () => { if (dragging()) cancel() })
+  function focusWell() {
+    const well = buttons.get(target)
+    well.focus({ preventScroll: true })
+    well.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+  }
   function finish() {
     if (invalid || !pending()) return
     release()
@@ -260,17 +275,17 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
       rejected = true
       render()
     } else reset()
-    buttons.get(target).focus()
+    focusWell()
   }
   listen(apply, 'click', finish)
-  listen(cancelButton, 'click', () => { cancel(); buttons.get(target).focus() })
+  listen(cancelButton, 'click', () => { cancel(); focusWell() })
   listen(root, 'keydown', event => {
     if (event.isComposing) return
     if (event.key === 'Escape' && (pending() || dragging())) {
       event.preventDefault()
       event.stopPropagation()
       cancel()
-      buttons.get(target).focus()
+      focusWell()
     } else if (event.key === 'Enter' && fields.includes(event.target)) {
       event.preventDefault()
       finish()

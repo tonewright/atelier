@@ -33,6 +33,7 @@
   direction: ltr;
   padding: 0;
   inline-size: 5ch;
+  min-block-size: 24px;
   min-inline-size: 0;
   border: 0;
   background: transparent;
@@ -104,5 +105,17 @@
   .at-reading:focus-within, .at-adjust input:focus-visible { outline-color: Highlight; }
   .at-adjust button[aria-disabled=true] { color: GrayText; }
   .at-adjust input::-webkit-slider-thumb { appearance: auto; }
+  .at-adjust input::-moz-range-track {
+    forced-color-adjust: none;
+    height: 4px;
+    background: ButtonText;
+  }
+  .at-adjust input::-moz-range-thumb {
+    forced-color-adjust: none;
+    background: ButtonText;
+    border: 2px solid Canvas;
+    border-radius: 50%;
+    box-shadow: none;
+  }
   .at-adjust input { appearance: auto; background: none; }
 }

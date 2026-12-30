@@ -13,6 +13,7 @@
   gap: var(--space-near);
 }
 .at-wells button {
+  scroll-margin: 4px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: .6em;
@@ -163,5 +164,17 @@
   .at-swatches button[aria-pressed=true]::after { border-color: ButtonText; }
   .at-swatches button:focus-visible { outline-color: Highlight; }
   .at-hue { appearance: auto; }
+  .at-hue::-moz-range-track {
+    forced-color-adjust: none;
+    height: 4px;
+    background: ButtonText;
+  }
+  .at-hue::-moz-range-thumb {
+    forced-color-adjust: none;
+    background: ButtonText;
+    border: 2px solid Canvas;
+    border-radius: 50%;
+    box-shadow: none;
+  }
   .at-hue::-webkit-slider-thumb { appearance: auto; margin: 0; }
 }
