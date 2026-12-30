@@ -4,13 +4,13 @@ An artist is trying to decide whether a fold settles too slowly. They zoom in, m
 
 **The artist should be able to look away from the controls and still understand the edit.**
 
-The [six desktop views](docs/decisions/003-visual-baseline.md) set the reference for Ensemble. Preserve the character, the light around it, the deliberate gaps and the control positions together. Use [the foundations](docs/foundations.md) to reproduce them. Evaluate an improvement on the same material before adopting it.
+When adapting an existing workspace, [compare each view](docs/decisions/003-visual-baseline.md) with its approved reference. Preserve the subject, the light around it, the deliberate gaps and the control positions together. Use [the foundations](docs/foundations.md) to reproduce them. Evaluate an improvement on the same material before adopting it.
 
 ## What should feel familiar
 
-An artist should recognise the work before reading the application name. The left side answers “where am I?” The right answers “what can I change?” The middle shows the consequence. Time gets space along the bottom when the work moves. Keep these landmarks recognisable through the six chapters, even as the scale of the subject changes.
+An artist should recognise the work before reading the application name. The left side answers “where am I?” The right answers “what can I change?” The middle shows the consequence. Time gets space along the bottom when the work moves. Keep these landmarks recognisable across tasks, even as the scale of the subject changes.
 
-Use an expressive gesture once, where it earns attention. In Studio that might be the sweep of the name beside a full silhouette. In Physics the line through five joints takes priority and the surrounding orbit recedes. In Review the orbit disappears so the eye can travel directly between two versions. These are deliberate differences within one composition.
+Use an expressive gesture once, where it earns attention. In an overview that might be the sweep of the name beside a full silhouette. When tuning motion, the line through the joints takes priority and the surrounding orbit recedes. During comparison the orbit disappears so the eye can travel directly between two versions. These are deliberate differences within one composition.
 
 ## 1. Keep the work in sight
 
@@ -68,6 +68,6 @@ Treat access, recovery and the approved appearance as simultaneous requirements.
 
 Start with the unmodified reference. Name the detail the artist is judging. Change one thing, interrupt it, return to the same detail and compare both versions. If the artist has to reconstruct the camera, guess which value survived or hunt for the affected object, the proposed interaction needs another pass.
 
-For visual changes, inspect every chapter at the reference size before reviewing the new state. Keep the existing views intact while exploring a different layout, script or display size. A change to a shared role has six consequences to check.
+For visual changes, inspect every chapter at the reference size before reviewing the new state. Keep the existing views intact while exploring a different layout, script or display size. Check every use of a shared role when it changes.
 
 The [workspace evidence](docs/research/workspaces.md) informs these choices. The [evaluation plan](docs/evaluation.md) describes what would change them.

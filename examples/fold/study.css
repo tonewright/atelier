@@ -1,6 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 :root {
   color-scheme:dark;
+  --art-ornament: #9c7951;
+  --art-start: #626fa1;
+  --art-middle: #98c6dc;
+  --art-end: #d9c08a;
+  --art-light: #f9f8f3;
   --start:var(--art-start);
   --middle:var(--art-middle);
   --end:var(--art-end);

@@ -2,7 +2,7 @@
 
 A character editor has two kinds of reading. At a distance the artist reads a silhouette. Up close they read the difference between 410 ms and 415 ms. The workspace has to let the eye travel between those tasks without losing either one.
 
-The [founding principles](../DESIGN.md) explain the trade-offs. [Decision 003](decisions/003-visual-baseline.md) fixes the appearance of the six desktop views. The rules below explain how to preserve it and where we can still experiment.
+The [founding principles](../DESIGN.md) explain the trade-offs. [Decision 003](decisions/003-visual-baseline.md) explains how to compare revisions. The measurements below describe the desktop layout in the [workspace pattern](../patterns/workspace/workspace.css).
 
 ## Compose around the subject
 
@@ -14,23 +14,23 @@ At 1440 × 906 the top and bottom bars are each 68 px tall. The central field ge
 | Chapter rail | 26% wide with navigation up to 212 px | Give the name room beyond the width of the active row |
 | Inspector | 21.2 vw, bounded by 265 and 383 px | Keep long sliders usable while protecting the silhouette |
 | Stage | 15% inset on each side, orbit centred at 50% across and 46% down | Centre the subject independently of label lengths |
-| Physics | Reserve 19 vh for the response plot, bounded by 146 and 213 px. Reduce orbit opacity from 0.5 to 0.17 | Let the joint guide and plot carry the evidence |
-| Review | 21% left and 26% right insets, 5 px gap, no orbit | Let two equal views read as a pair while the inspector lists differences |
+| Motion | Reserve 19 vh for the response plot, bounded by 146 and 213 px. Reduce orbit opacity from 0.5 to 0.17 | Let the joint guide and plot carry the evidence |
+| Comparison | 21% left and 26% right insets, 5 px gap, no orbit | Let two equal views read as a pair while the inspector lists differences |
 
-Keep fractional values through layout. The [stylesheet](../study/workspace.css) holds the exact clamps, tracking, margins and shorter-window exceptions. The 860 px minimum width describes the current study. Narrower workspaces still need a separate design.
+Keep fractional values through layout. The [stylesheet](../patterns/workspace/workspace.css) holds the exact clamps, tracking, margins and shorter-window exceptions. The 860 px minimum width describes the current study. Narrower workspaces still need a separate design.
 
 ## Assign type by reading task
 
 | Task | Reference treatment |
 | --- | --- |
-| Recognise the work | Newsreader italic 400, 5.04 vw bounded by 41 and 94 px, tracking −0.055 em. Review uses 3.65 vw bounded by 34 and 65 px. |
+| Recognise the work | Newsreader italic 400, 5.04 vw bounded by 41 and 94 px, tracking −0.055 em. Comparison uses 3.65 vw bounded by 34 and 65 px. |
 | Locate the active tool | Upright Newsreader 400, 3 vw bounded by 34 and 54 px, tracking −0.04 em. |
 | Read a prominent quantity | Upright Newsreader with tabular figures, a smaller unit and a shared baseline. Use 6.7 vw for the count and 3.8 vw for displacement, subject to the stylesheet bounds. |
 | Operate the editor | IBM Plex Sans, 16 px base, 18 px chapter names, 14–15 px supporting text. Reserve spaced 12 px capitals for short context labels. |
 
-Keep `face.workspace` distinct from `face.label`. Both start with IBM Plex Sans. The workspace inherits the browser's fallback for missing glyphs. Adding an explicit system fallback there changed the width of the arrows between old and new values in Review. Inputs have their own fallback stack. Test the actual string, including punctuation, before substituting a family.
+Keep `face.workspace` distinct from `face.label`. Both start with IBM Plex Sans. The workspace inherits the browser's fallback for missing glyphs. A fallback change can alter the width of a value pair such as “30° → 38°”. Inputs have their own fallback stack. Test the actual string, including punctuation, before substituting a family.
 
-The bundled WOFF2 assets are the Latin variable subsets from [Newsreader 6.0.2](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/6.0.2) and [IBM Plex Sans 6.0.1](https://www.npmjs.com/package/@fontsource-variable/ibm-plex-sans/v/6.0.1). Keep the [Newsreader](../study/fonts/Newsreader-OFL.txt) and [Plex](../study/fonts/Plex-OFL.txt) notices with them. Other scripts require separate coverage and shaping checks.
+The bundled WOFF2 assets are the Latin variable subsets from [Newsreader 6.0.2](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/6.0.2) and [IBM Plex Sans 6.0.1](https://www.npmjs.com/package/@fontsource-variable/ibm-plex-sans/v/6.0.1). Keep the [Newsreader](../foundations/fonts/Newsreader-OFL.txt) and [Plex](../foundations/fonts/Plex-OFL.txt) notices with them. Other scripts require separate coverage and shaping checks.
 
 ## Light, ink and interaction
 
@@ -55,13 +55,13 @@ These calculations cover solid pairs only. Check actual composited pixels around
 
 ## Change a role
 
-Edit [roles.tokens.json](../foundations/roles.tokens.json) and run `node tools/roles.mjs`. Inspect the resulting [CSS](../study/roles.css). Run `node tools/check.mjs` before review. The [exporter](../tools/roles.mjs) implements a small subset of the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) with two levels of names, explicit types and whole-value aliases. It accepts opaque sRGB, px or rem dimensions and font lists. It rejects missing references, cycles and type changes. Palette entries stay private to the exporter.
+Edit [roles.tokens.json](../foundations/roles.tokens.json) and run `node tools/roles.mjs`. Inspect the resulting [CSS](../foundations/roles.css). Run `node tools/check.mjs` before review. The [exporter](../tools/roles.mjs) implements a small subset of the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) with two levels of names, explicit types and whole-value aliases. It accepts opaque sRGB, px or rem dimensions and font lists. It rejects missing references, cycles and type changes. The exporter emits semantic roles only. The example owns the colours of the ribbon itself.
 
-Use semantic roles for decisions that can change independently. Leave the geometry of a specific chapter in its stylesheet. The ribbon's `size` and `space` groups are experimental. Applying them globally to the six views would change the reference.
+Use semantic roles for decisions that can change independently. Leave the geometry of a specific chapter in its stylesheet. The ribbon's `size` and `space` groups are experimental. Keep these experimental sizes separate from the desktop pattern’s own layout rules.
 
 ## Try the edit
 
-Open [study/index.html](../study/index.html) locally. All controls and fonts work offline. The reference is 30°. The working copy starts one accepted edit ahead at 38°.
+Open [examples/fold/index.html](../examples/fold/index.html) locally. All controls and fonts work offline. The reference is 30°. The working copy starts one accepted edit ahead at 38°.
 
 1. Choose Compare. Drag the lower-right part of the working ribbon or use the slider. Escape during a drag must preserve the prior angle even if the pointer keeps moving. Release a new drag and undo it once.
 2. Enter 59°, then increment to 60° with an arrow key. Choose **Reject next edit** and step once. The picture should return to 60°. Retry should apply 61°.

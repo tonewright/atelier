@@ -1,31 +1,4 @@
 {
-  "stage": {
-    "haze": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.639216, 0.705882, 0.847059]
-      }
-    },
-    "falloff": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.133333, 0.145098, 0.180392]
-      }
-    },
-    "raised": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.105882, 0.117647, 0.14902]
-      }
-    },
-    "orbit": {
-      "$type": "color",
-      "$value": "{palette.brass}"
-    }
-  },
   "palette": {
     "night": {
       "$type": "color",
@@ -76,13 +49,6 @@
         "components": [0.85098, 0.752941, 0.541176]
       }
     },
-    "glacier": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.596078, 0.776471, 0.862745]
-      }
-    },
     "sky": {
       "$type": "color",
       "$value": {
@@ -102,27 +68,6 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [0.031373, 0.035294, 0.047059]
-      }
-    },
-    "paper": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.976471, 0.972549, 0.952941]
-      }
-    },
-    "copper": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.611765, 0.47451, 0.317647]
-      }
-    },
-    "indigo": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.384314, 0.435294, 0.631373]
       }
     },
     "rule": {
@@ -187,36 +132,39 @@
       "$value": "{palette.black}"
     }
   },
-  "art": {
-    "ornament": {
+  "stage": {
+    "haze": {
       "$type": "color",
-      "$value": "{palette.copper}"
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.639216, 0.705882, 0.847059]
+      }
     },
-    "start": {
+    "falloff": {
       "$type": "color",
-      "$value": "{palette.indigo}"
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.133333, 0.145098, 0.180392]
+      }
     },
-    "middle": {
+    "raised": {
       "$type": "color",
-      "$value": "{palette.glacier}"
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.105882, 0.117647, 0.14902]
+      }
     },
-    "end": {
+    "orbit": {
       "$type": "color",
       "$value": "{palette.brass}"
-    },
-    "light": {
-      "$type": "color",
-      "$value": "{palette.paper}"
-    },
-    "dark": {
-      "$type": "color",
-      "$value": "{palette.slate}"
     }
   },
   "face": {
     "workspace": {
       "$type": "fontFamily",
-      "$value": ["IBM Plex Sans"]
+      "$value": [
+        "IBM Plex Sans"
+      ]
     },
     "title": {
       "$type": "fontFamily",

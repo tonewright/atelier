@@ -19,9 +19,13 @@ The display type gives the reading prominence. The names use a quieter sans. Gol
 3. Imagine the new image arrives late. Where could you say **Showing 30°, waiting for 38°** without covering the pivot?
 4. Imagine the second view has a different camera. Decide whether to restore a shared view or label the cameras as independent before comparing.
 
+## Try the interaction
+
+Open the [fold example](../../examples/fold/index.html) locally to edit, compare, cancel and retry. The [walkthrough](../foundations.md#try-the-edit) lists the expected results.
+
 ## The next experiment
 
-Build both a paired view and a single view with a hold action and a persistent toggle. Use identical input data. Ask someone to find the difference, explain the reference, return to editing and undo once. Record wrong-side edits and lost framing before asking which design they prefer.
+Compare the existing paired view with a single view that offers a hold action and a persistent toggle. Use identical input data. Ask someone to find the difference, explain the reference, return to editing and undo once. Record wrong-side edits and lost framing before asking which design they prefer.
 
 For a concrete alternative, try keeping the angle text fixed while removing the radial guide. If this improves recognition on a busy surface, the guide should be optional.
 
@@ -29,4 +33,4 @@ For a concrete alternative, try keeping the angle text fixed while removing the 
 
 Run `node tools/plates.mjs` from the repository root with Node.js 22.18 or later. The [drawing source](../../tools/plates.mjs) writes this study and the [cover](atelier.svg). SVG text uses local serif and sans fallbacks, so glyphs vary by platform. The geometry and text content are independent of installed fonts.
 
-See the [evaluation protocol](../evaluation.md) for the later interaction study.
+See the [evaluation protocol](../evaluation.md) for the broader trials.

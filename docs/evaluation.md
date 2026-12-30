@@ -1,6 +1,6 @@
 # How to challenge the design
 
-The [fold study](../study/index.html) supports a first pass at value entry and interruption. Full workspace trials require a host. Apply the [visual comparison](decisions/003-visual-baseline.md) separately. The A0 plates support a design critique. They cannot establish usability, timing or accessibility. No participants or outcomes are claimed.
+The [fold study](../examples/fold/index.html) supports a first pass at value entry and interruption. Full workspace trials require a host. Apply the [visual comparison](decisions/003-visual-baseline.md) separately. The A0 plates support a design critique. They cannot establish usability, timing or accessibility. No participants or outcomes are claimed.
 
 ## Setup
 
@@ -36,9 +36,9 @@ Alternate which design is seen first. Record the order, task completion, request
 
 ## Trial D. Carry the pattern into a second product
 
-Use an Ensemble-style motion inspector and a Timbre-style appearance preview. In each, select a part, change one setting, compare to a fixed reference and restore it. Use neutral public examples and record differences in units, commit rules, available actions and focus order.
+Use a motion inspector in one application and an appearance preview in another. In each, select a part, change one setting, compare to a fixed reference and restore it. Use neutral public examples and record differences in units, commit rules, available actions and focus order.
 
-If the shared component must know about joints, inventory or a game's data model, keep that part in the host. A common arrangement alone is insufficient evidence for a shared behavioural API.
+If the shared component must know about joint limits, catalogues or document formats, keep that part in the host. A common arrangement alone is insufficient evidence for a shared behavioural API.
 
 ## Conditions to record
 

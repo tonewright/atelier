@@ -70,9 +70,9 @@ export function contrast(a, b) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const path = file('study/roles.css')
+  const path = file('foundations/roles.css')
   const css = stylesheet(source)
   if (process.argv.includes('--check')) {
-    if (readFileSync(path, 'utf8') !== css) throw Error('Regenerate study/roles.css with node tools/roles.mjs')
+    if (readFileSync(path, 'utf8') !== css) throw Error('Regenerate foundations/roles.css with node tools/roles.mjs')
   } else writeFileSync(path, css)
 }

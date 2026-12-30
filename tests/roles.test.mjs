@@ -53,6 +53,5 @@ test('contrast uses relative luminance and evaluates the actual pairs', () => {
   check('surface.border','surface.canvas',4.5)
   check('text.inverse','state.selection',4.5)
   check('state.edge','state.focus',3)
-  check('state.edge','art.light',3)
-  check('state.focus','art.dark',3)
+  check('state.edge','text.main',3)
 })

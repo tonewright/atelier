@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve, source } from '../tools/roles.mjs'
 
-const asset = path => readFileSync(new URL('../study/' + path, import.meta.url))
+const workspace = new URL('../patterns/workspace/', import.meta.url)
+const foundations = new URL('../foundations/', import.meta.url)
+const asset = (path, base = workspace) => readFileSync(new URL(path, base))
 
 test('workspace CSS loads local styles with defined custom properties', () => {
   const bundle = asset('workspace.css').toString().replace(/@import "([^"]+)";/g,
@@ -20,8 +22,8 @@ test('workspace CSS loads local styles with defined custom properties', () => {
 })
 
 test('the three workspace font sources match the original variable fonts', () => {
-  const files = [...asset('fonts.css').toString().matchAll(/url\(([^)]+)\)/g)].map(match => match[1])
-  const hashes = files.map(file => createHash('sha256').update(asset(file)).digest('hex'))
+  const files = [...asset('fonts.css', foundations).toString().matchAll(/url\(([^)]+)\)/g)].map(match => match[1])
+  const hashes = files.map(file => createHash('sha256').update(asset(file, foundations)).digest('hex'))
   assert.deepEqual(hashes.sort(), [
     '54195c9aabdb9df6d5a8ab052290cefc4bb5374982399ef0eebeaa0d67396f80',
     'd04b5b6a934494e5edf6cc6a4fcf32bb2bdd62d7fe9d0c798e09c0184fcb8f29',
@@ -29,7 +31,7 @@ test('the three workspace font sources match the original variable fonts', () =>
   ])
 })
 
-test('preserve the workspace palette and Review glyph fallback', () => {
+test('preserve the workspace palette and comparison glyph fallback', () => {
   const values = resolve(source)
   for (const [name, colour] of Object.entries({
     'surface.canvas': '#0a0b0f', 'surface.panel': '#15171e', 'text.main': '#eceef2',

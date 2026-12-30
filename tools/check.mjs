@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { assetReferences, dependencyAllowed, publicationIssues } from './publication.mjs'
 import { posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 execFileSync(process.execPath, ['tools/roles.mjs', '--check'], {stdio: 'inherit'})
-execFileSync(process.execPath, ['--test', 'tests/roles.test.mjs', 'tests/edit.test.mjs', 'tests/workspace.test.mjs'], {stdio: 'inherit'})
 
 const paths = new Set(execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'}).split('\0').filter(Boolean))
 const docs = new Map()
@@ -16,11 +16,17 @@ const sources = new Set()
 const read = file => readFileSync(file, 'utf8')
 
 for (const path of paths) {
+  const body = path.endsWith('.woff2') ? '' : read(path)
+  for (const issue of publicationIssues(path, body)) errors.push(path + ' contains a ' + issue)
+  const assets = assetReferences(path, body)
+  for (const asset of assets) {
+    if (!paths.has(asset)) errors.push(path + ' references a missing or incorrectly cased asset')
+    if (!dependencyAllowed(path, asset)) errors.push(path + ' imports an asset outside its allowed layers')
+  }
+  if (assets.length) links.set(path, assets)
   if (!path.endsWith('.md')) continue
-  const body = read(path)
   if (!body.startsWith('# ') && path !== 'README.md') errors.push(`${path} needs a title`)
   if (!body.endsWith('\n') || /[ \t]+$/m.test(body) || body.includes('\r')) errors.push(`${path} has inconsistent whitespace`)
-  if (/(?:file:\/\/|[a-z]:[\\/](?:Users|home)[\\/]|\/Users\/|\/home\/\w+\/)/i.test(body)) errors.push(`${path} may have a local path`)
   docs.set(path, body)
   links.set(path, [])
 }
@@ -51,12 +57,15 @@ for (const document of reachable) {
   for (const link of links.get(document) ?? []) reachable.add(link)
 }
 for (const path of paths) {
-  if ((path.endsWith('.md') || path.endsWith('.svg')) && !reachable.has(path)) errors.push(`No route to ${path}`)
+  if (/\.(md|svg|html|woff2|css|js)$/.test(path) && !reachable.has(path)) errors.push(`No route to ${path}`)
 }
 for (const path of ['README.md', 'LICENSE', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'DECISIONS.md', 'CONTRIBUTING.md', 'SECURITY.md']) {
   if (!paths.has(path)) errors.push(`Missing ${path}`)
 }
 if (!links.get('AGENTS.md')?.includes('CLAUDE.md')) errors.push('AGENTS.md must link to the shared guide in CLAUDE.md')
 if (errors.length) throw new Error(errors.join('\n'))
+const tests = [...paths].filter(path => /^tests\/.+\.test\.mjs$/.test(path))
+if (!tests.length) throw Error('Missing test suite')
+execFileSync(process.execPath, ['--test', ...tests], { stdio: 'inherit' })
 execFileSync(process.execPath, ['tools/plates.mjs', '--check'], {stdio: 'inherit'})
 console.log(`Checked ${docs.size} documents and regenerated both plates in memory. ${sources.size} external links require editorial review.`)

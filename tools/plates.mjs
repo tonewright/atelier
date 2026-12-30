@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Draw the A0 research plates. All dimensions below are SVG user units.
-import geometry from '../study/geometry.js'
+import geometry from '../examples/fold/geometry.js'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const ground = '#0a0b0f'

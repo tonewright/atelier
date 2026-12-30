@@ -10,6 +10,8 @@ For research, link a primary source beside the observation. Pin code links to a 
 
 For a design change, show the same task before and after. Keep other variables fixed. Include a difficult state such as a long label, an empty selection or a rejected edit. Update the [decision index](DECISIONS.md) when a decision changes.
 
+See the [architecture guide](docs/architecture.md) for directory ownership and dependency rules.
+
 ## Check a change
 
 Clone the public repository and use Node.js 22.18 or later. No dependency installation, private checkout or account is needed for local checks.
@@ -20,19 +22,21 @@ cd atelier
 node tools/check.mjs
 ```
 
-The check validates local Markdown links and images, document reachability, text hygiene, SVG reproduction, exported roles, font files, contrast pairs and the edit model. It runs offline. It cannot verify external sources, usability, image rights or visual quality.
+Stage new files before running the check. It uses Git’s tracked paths to validate local links, document and asset reachability, stylesheet dependencies, text hygiene, SVG reproduction, exported roles, font files, contrast pairs and the edit model.
+
+The [publication checks](tools/publication.mjs) flag common machine paths, local network links and accidentally tracked environment files. They run offline. Review the full diff, rendered examples, metadata, commit messages and pull request text yourself. Automation cannot determine whether a plan is public, verify a source or establish permission to redistribute an asset.
 
 After editing the drawing source, run `node tools/plates.mjs` and inspect the resulting SVGs in a browser at full width and at a narrow reading width. Check labels, contrast, clipping and the text alternative. Commit the source and regenerated plates together.
 
-For a foundation change, edit [the token source](foundations/roles.tokens.json), run `node tools/roles.mjs` and review the generated CSS. Open [the study](study/index.html) locally and try the [input and recovery sequence](docs/foundations.md#try-the-edit). Record browser, scale, changed behaviour and missing coverage.
+For a foundation change, edit [the token source](foundations/roles.tokens.json), run `node tools/roles.mjs` and review the generated CSS. Open [the study](examples/fold/index.html) locally and try the [input and recovery sequence](docs/foundations.md#try-the-edit). Record browser, scale, changed behaviour and missing coverage.
 
-Changes affecting the desktop workspace also require [the six-view comparison](docs/decisions/003-visual-baseline.md). A maintainer can run it privately against a proposed change. Public CI cannot certify the visual match. Leave the references intact.
+For a workspace refactor, [compare all affected views](docs/decisions/003-visual-baseline.md) with the same inputs before and after the change. Use a reproducible public example in the pull request. Document the environments you checked and any missing coverage.
 
 ## Open a pull request
 
 - Use a short descriptive branch such as `docs/compare-views`. Keep one reviewable change together.
 - Explain the problem, the trade-off, verification and anything still untested. Link the affected decision or study.
-- Use original examples or material you have permission to publish under the project license. Link to third-party references. Leave private projects, game assets, captures, recordings and machine paths out of the repository.
+- Use original examples or material you have permission to publish under the project license. Link to third-party references. Remove customer data, machine paths, unpublished plans and identifying metadata. Review the rendered result as well as the source.
 - Submit contributions under [GPL-3.0-or-later](LICENSE). Keep applicable notices intact.
 
 For sensitive reports, follow [security reporting](SECURITY.md).

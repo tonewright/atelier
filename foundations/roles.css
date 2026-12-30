@@ -1,9 +1,5 @@
 /* Generated from foundations/roles.tokens.json by tools/roles.mjs. */
 :root {
-  --stage-haze: #a3b4d8;
-  --stage-falloff: #22252e;
-  --stage-raised: #1b1e26;
-  --stage-orbit: #d9c08a;
   --surface-canvas: #0a0b0f;
   --surface-panel: #15171e;
   --surface-hover: #222631;
@@ -16,12 +12,10 @@
   --state-focus: #9bdcff;
   --state-failure: #ff9b9d;
   --state-edge: #08090c;
-  --art-ornament: #9c7951;
-  --art-start: #626fa1;
-  --art-middle: #98c6dc;
-  --art-end: #d9c08a;
-  --art-light: #f9f8f3;
-  --art-dark: #15171e;
+  --stage-haze: #a3b4d8;
+  --stage-falloff: #22252e;
+  --stage-raised: #1b1e26;
+  --stage-orbit: #d9c08a;
   --face-workspace: "IBM Plex Sans";
   --face-title: "Newsreader", "Georgia", serif;
   --face-label: "IBM Plex Sans", system-ui, sans-serif;
