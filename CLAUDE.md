@@ -40,6 +40,8 @@ Atelier is Tonewright's public design system for creative tools. Read the [desig
 
 ### Screens and interaction
 
+Include [accessibility, localization, documentation and tests](docs/controls.md#from-the-first-change) with the first implementation of every control. Record untested conditions alongside the example.
+
 Start with the artist's task. Name the selection, what should remain visible, the intended action and how to recover. Compare alternatives on the same work at the same scale.
 
 - Give the subject priority. Keep deliberate framing, time and selection understandable across tool changes. For an exception, describe what changes and how the artist returns.

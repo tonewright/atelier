@@ -23,6 +23,7 @@ cd atelier
 
 | Open locally | Try this | Follow the interaction |
 | --- | --- | --- |
+| [examples/actions/index.html](examples/actions/index.html) | Zoom into **Solstice**, hide the stars and save the full print. Try the same task in Arabic. | [Choose button emphasis and test focus](docs/studies/actions.md) |
 | [examples/visuals/index.html](examples/visuals/index.html) | In Display, choose Editing pilot. In Parts, find **Right edge 10**, set its tilt to **38°** and inspect the finish. | [Find one mark among 180](docs/studies/pilot.md) |
 | [examples/finishes/index.html](examples/finishes/index.html) | Tint the dial and moon, compare with Original and apply both together. Undo once. | [Compare two editors](docs/studies/finishes.md) |
 | [examples/fold/index.html](examples/fold/index.html) | Reject the next fold edit. Check which value survives and retry. | [Recover a failed edit](docs/studies/continuity.md) |

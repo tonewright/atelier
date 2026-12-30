@@ -10,7 +10,7 @@ For research, link a primary source beside the observation. Pin code links to a 
 
 For a design change, show the same task before and after. Keep other variables fixed. Include a difficult state such as a long label, an empty selection or a rejected edit. Update the [decision index](DECISIONS.md) when a decision changes.
 
-For a control, follow the [control guide](docs/controls.md). State what belongs to the host and include a recovery path. Record which languages, devices and access settings you tried.
+For every control, include [accessibility, localization, documentation and tests](docs/controls.md#from-the-first-change) in the first change. State what belongs to the host and include a recovery path. Record which languages, devices and access settings you tried.
 
 See the [architecture guide](docs/architecture.md) for directory ownership and dependency rules.
 
@@ -38,6 +38,7 @@ Use the [optional Chrome setup](docs/studies/visuals.md#reproduce-the-checks) fo
 
 | When changing | Run |
 | --- | --- |
+| [Actions, switches, tooltips and focus](docs/studies/actions.md) | `node tools/check-actions.mjs` |
 | [Desktop layouts](docs/studies/visuals.md) | `node tools/check-scenes.mjs` |
 | [Precision input](docs/decisions/004-precision-input.md) | `node tools/check-input.mjs` |
 | [Playback and comparison](docs/studies/workspace.md) | `node tools/check-workspace.mjs` |
@@ -58,7 +59,7 @@ npm test
 
 `npm ci` installs the pinned TypeScript compiler. The test packs the preview and installs the resulting archive in a temporary project offline. It verifies files, imports and type contracts. CI runs this check on Windows and Linux.
 
-For the optional [browser pass](tests/consumer/browser.mjs), install Playwright Core at the repository root using the [Chrome setup](docs/studies/visuals.md#reproduce-the-checks). Run `npm test -- --browser` in `tests/consumer`. This exercises the installed modules in a clean page. Run the study checks separately for the complete editing tasks.
+For the optional [browser pass](tests/consumer/browser.mjs), install Playwright Core at the repository root using the [Chrome setup](docs/studies/visuals.md#reproduce-the-checks). Run `npm test -- --browser` in `tests/consumer`. This exercises the installed modules in a clean page. Linux CI runs this browser pass and the action check. Run the study checks separately for the complete editing tasks.
 
 ## Open a pull request
 

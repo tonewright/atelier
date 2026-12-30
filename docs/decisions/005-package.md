@@ -8,6 +8,8 @@ Offer one package, `@tonewright/atelier`, with explicit entry points. A host sho
 
 | Import after the package name | What it provides | Host responsibility |
 | --- | --- | --- |
+| `/actions` | [Tooltip binding](../../package/actions.d.ts) | Supply localized text, a native trigger and a manual popover. Destroy the binding before removal. |
+| `/actions.css` | Button, switch, hint and focus styles | Choose emphasis, name each control and preserve the native activation path |
 | `/precision` | [Range and field bindings](../../package/precision.d.ts) | Label native inputs, set bounds and steps, validate edits, handle cancellation and destroy bindings |
 | `/collection` | [A searchable list](../../package/collection.d.ts) | Supply items, stable IDs, selection, filter state and translated messages |
 | `/roles.css` | Visual roles on the document root | Decide where the global variables belong |

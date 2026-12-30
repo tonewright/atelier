@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solstice · Atelier</title>
+  <link rel="stylesheet" href="../../foundations/roles.css">
+  <link rel="stylesheet" href="../../foundations/fonts.css">
+  <link rel="stylesheet" href="../../controls/actions.css">
+  <link rel="stylesheet" href="proof.css">
+  <script defer src="../../controls/actions.js"></script>
+  <script defer src="print.js"></script>
+  <script defer src="proof.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 42" width="40" height="40" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="21" cy="21" r="16"/><path d="M1 21H41M21 1V41M7 32L21 6L35 32M11 28H31"/>
+      </svg>
+      Atelier <em data-copy="edition">Prints</em>
+    </div>
+    <label class="locale"><span data-copy="language">Language</span>
+      <select id="language">
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+    </label>
+  </header>
+  <main>
+    <section>
+      <p class="label" data-copy="series"></p>
+      <h1 data-copy="title"></h1>
+      <p class="description" data-copy="description"></p>
+    </section>
+    <figure>
+      <div id="paper"></div>
+      <figcaption>
+        <button class="at-button at-icon" id="out" type="button" aria-describedby="outHint">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/></svg>
+        </button>
+        <span class="at-tooltip" role="tooltip" popover="manual" id="outHint" data-copy="outHint"></span>
+        <output id="zoom" for="out in"></output>
+        <button class="at-button at-icon" id="in" type="button" aria-describedby="inHint">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M10 3V17"/></svg>
+        </button>
+        <span class="at-tooltip" role="tooltip" popover="manual" id="inHint" data-copy="inHint"></span>
+        <button class="at-button at-quiet" id="fit" type="button" data-copy="fit"></button>
+      </figcaption>
+    </figure>
+    <aside>
+      <p class="label" data-copy="proof"></p>
+      <h2 data-copy="layers"></h2>
+      <label class="at-switch"><span data-copy="stars"></span><input id="stars" type="checkbox" role="switch" checked></label>
+      <label class="at-switch"><span data-copy="birds"></span><input id="birds" type="checkbox" role="switch" checked></label>
+      <label class="at-switch"><span data-copy="guides"></span><input id="guides" type="checkbox" role="switch"></label>
+      <p class="note" data-copy="note"></p>
+      <button class="at-button at-primary" id="save" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V13M5 8L10 13L15 8M3 13V17H17V13"/></svg>
+        <span data-copy="save"></span>
+      </button>
+    </aside>
+  </main>
+</body>
+</html>
