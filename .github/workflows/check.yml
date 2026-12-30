@@ -43,5 +43,6 @@ jobs:
           node tools/check-values.mjs
           node tools/check-selection.mjs
           node tools/check-colour.mjs
+          node tools/check-surfaces.mjs
           cd tests/consumer
           npm test -- --browser

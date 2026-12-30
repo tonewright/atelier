@@ -20,6 +20,7 @@ Each decision has an owner below. Change the owner document first. If a later de
 | Inline property rows, steps, units and rollback | [Precision input](docs/studies/precision.md) | A7.2b study |
 | Browsing, row actions, segmented choices and selects | [Selection](docs/studies/selection.md) | A7.2c study |
 | Colour wells, swatches, exact entry and preview | [Colour](docs/studies/colour.md) | A7.2d study |
+| Inspectors, toolbars, nested surfaces and focus return | [Workspace controls](docs/studies/surfaces.md) | A7.2e study |
 | When to use each control and what remains unverified | [Control guide](docs/controls.md) | Experimental |
 | What evidence supports a shared component | [Systems study](docs/research/systems.md) | Proposed review criteria |
 | How to evaluate a design | [Evaluation protocol](docs/evaluation.md) | Planned tests |
