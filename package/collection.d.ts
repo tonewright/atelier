@@ -30,6 +30,8 @@ export interface CollectionOptions<Id extends string> {
   read: () => NoInfer<Id>
   /** Update the selected ID synchronously, before the next read. */
   select: (id: NoInfer<Id>) => void
+  /** Supply a new, labelled sibling button for each item. Its action is independent of selection. */
+  action?: (id: NoInfer<Id>, signal: AbortSignal) => HTMLButtonElement
 }
 
 export interface CollectionBinding {
@@ -37,6 +39,8 @@ export interface CollectionBinding {
   showSelected(focus?: boolean): void
   /** Focus the search field. */
   focus(): void
+  /** Release listeners and remove the children owned by this binding. */
+  destroy(): void
 }
 
 /** Owns the root's children. Use a dedicated element with class="collection". */

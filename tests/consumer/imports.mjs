@@ -8,7 +8,7 @@ import { bindPrecisionRange, bindPrecisionField, bindPrecisionRow } from '@tonew
 for (const bind of [bindTooltip, bindCollection, bindPrecisionRange, bindPrecisionField, bindPrecisionRow]) {
   assert.equal(typeof bind, 'function')
 }
-for (const css of ['roles', 'fonts', 'collection', 'actions', 'precision']) {
+for (const css of ['roles', 'fonts', 'collection', 'actions', 'precision', 'selection']) {
   accessSync(new URL(import.meta.resolve('@tonewright/atelier/' + css + '.css')))
 }
 for (const path of ['', '/collection.js', '/examples', '/package.json']) {

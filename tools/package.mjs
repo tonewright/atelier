@@ -29,6 +29,7 @@ export function packageFiles() {
     ['precision.css', read('controls/precision.css')],
     ['collection.d.ts', read('package/collection.d.ts')],
     ['precision.d.ts', read('package/precision.d.ts')],
+    ['selection.css', read('controls/selection.css')],
     ['collection.css', read('controls/collection.css')],
     ['roles.css', read('foundations/roles.css')],
     ['fonts.css', read('foundations/fonts.css')]

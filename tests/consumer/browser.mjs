@@ -14,6 +14,13 @@ export async function checkBrowser(folder) {
     page.on('pageerror', e => errors.push(e.message))
     await page.setContent(`<html lang="en"><body>
       <div class="collection"></div>
+      <fieldset><legend>View</legend>
+        <div class="at-segments">
+          <label><input type="radio" name="view" checked>Fit</label>
+          <label><input type="radio" name="view">Detail</label>
+          <label><input type="radio" name="view" disabled>Compare</label>
+        </div>
+      </fieldset>
       <label>Angle <input type="range" min="0" max="90" value="10"></label>
       <label>Degrees <input type="number" min="0" max="90" value="10"></label>
       <output></output>
@@ -31,7 +38,7 @@ export async function checkBrowser(folder) {
         <p id="message" role="status"></p>
       </fieldset>
     </body></html>`)
-    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css']) await page.addStyleTag({ content: read(style) })
+    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css']) await page.addStyleTag({ content: read(style) })
     await page.evaluate(async ([collection, precision, actions]) => {
       async function load(source) {
         const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
@@ -44,9 +51,17 @@ export async function checkBrowser(folder) {
       const { bindCollection } = await load(collection)
       const { bindPrecisionRange, bindPrecisionField, bindPrecisionRow } = await load(precision)
       let selected = 'a'
-      bindCollection(document.querySelector('.collection'), {
+      window.parts = bindCollection(document.querySelector('.collection'), {
         items: [{ id: 'a', label: 'Dial', group: 'Face' }, { id: 'b', label: 'Moon', group: 'Face' }],
-        name: 'parts', state: {}, read: () => selected, select(id) { selected = id }
+        name: 'parts', state: {}, read: () => selected, select(id) { selected = id },
+        action(id, signal) {
+          const pin = document.createElement('button')
+          pin.className = 'at-button at-quiet'
+          pin.textContent = id === 'a' ? 'Pin dial' : 'Pin moon'
+          pin.disabled = id === 'b'
+          pin.addEventListener('click', () => { window.pinned = id }, { signal })
+          return pin
+        }
       })
       const range = document.querySelector('[type=range]')
       const field = document.querySelector('[type=number]')
@@ -77,6 +92,33 @@ export async function checkBrowser(folder) {
     await search.fill('moon')
     await search.press('Enter')
     assert.equal(await page.locator('.choices [aria-pressed=true]').textContent(), 'Moon')
+    await search.fill('')
+    const pin = page.getByRole('button', { name: 'Pin dial' })
+    await pin.click()
+    assert.equal(await page.evaluate(() => window.pinned), 'a')
+    assert.equal(await page.locator('.at-choice[aria-pressed=true]').textContent(), 'Moon')
+    await pin.press('ArrowDown')
+    assert.ok(await page.getByRole('button', { name: 'Moon', exact: true }).evaluate(n => n === document.activeElement))
+    await page.keyboard.press('Tab')
+    assert.ok(await page.getByRole('radio', { name: 'Fit' }).evaluate(n => n === document.activeElement))
+    await page.keyboard.press('ArrowRight')
+    assert.ok(await page.getByRole('radio', { name: 'Detail' }).isChecked())
+    assert.equal(await page.locator('.at-segments label').first().evaluate(n => n.offsetHeight), 44)
+    const filter = page.getByRole('combobox', { name: 'Filter by group' })
+    assert.ok(await filter.evaluate(n => {
+      const expected = CSS.supports('appearance: base-select') && CSS.supports('selector(::picker(select))')
+      return !expected || getComputedStyle(n).appearance === 'base-select'
+    }))
+    await filter.evaluate(node => { node.disabled = true })
+    assert.ok(await filter.isDisabled())
+    assert.equal(await page.evaluate(() => {
+      const button = document.querySelector('.at-row-action')
+      window.pinned = null
+      window.parts.destroy()
+      button.click()
+      return window.pinned
+    }), null)
+    assert.equal(await page.locator('.collection > *').count(), 0)
     await page.getByRole('slider', { name: 'Angle' }).focus()
     await page.keyboard.down('ArrowRight')
     const result = () => page.locator('output').textContent()

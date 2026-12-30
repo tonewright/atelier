@@ -21,6 +21,7 @@
       "import": "./precision.js"
     },
     "./precision.css": "./precision.css",
+    "./selection.css": "./selection.css",
     "./collection.css": "./collection.css",
     "./roles.css": "./roles.css",
     "./fonts.css": "./fonts.css"

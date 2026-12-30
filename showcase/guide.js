@@ -20,24 +20,55 @@ function showPage(moveFocus = false) {
   if (moveFocus) heading.focus()
 }
 
+const filters = {}
+let layers
+let previousWords
 function mountGuide() {
   const copy = languages[language.value]
-  const items = ['stars', 'birds', 'guides'].map(id => ({
-    id, label: copy[id], group: id === 'guides' ? words().view : words().art
+  const labels = words()
+  const items = Object.keys(opacity).map(id => ({
+    id, label: copy[id], group: id === 'guides' ? labels.view : labels.art
   }))
-  const update = () => {
+  const buttons = new Map()
+  const settings = byId('opacity')
+  function update() {
     byId('target').textContent = copy[selected]
-    byId('visible').checked = byId(selected).checked
+    for (const [id, button] of buttons) button.setAttribute('aria-pressed', byId(id).checked)
+    settings.disabled = !byId(selected).checked
+    const inclusion = selected === 'guides' ? labels.viewOnly : labels.inPrint
+    byId('layerNote').textContent = settings.disabled ? labels.hidden(copy[selected]) : inclusion
+    for (const radio of settings.elements) radio.checked = Number(radio.value) === opacity[selected]
   }
-  bindCollection(document.querySelector('.collection'), {
-    items, messages: words(), name: copy.layers, state: {},
+  if (previousWords && filters.group) {
+    filters.group = filters.group === previousWords.art ? labels.art : labels.view
+  }
+  previousWords = labels
+  layers?.destroy()
+  layers = bindCollection(document.querySelector('.collection'), {
+    items, messages: labels, name: copy.layers, state: filters,
     read: () => selected,
-    select(id) { selected = id; update() }
+    select(id) { selected = id; update() },
+    action(id, signal) {
+      const button = document.createElement('button')
+      button.className = 'at-button at-quiet at-icon'
+      button.setAttribute('aria-label', labels.visibility(copy[id]))
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.1"/>
+        <path class="slash" d="M3 3L21 21"/>
+      </svg>`
+      button.addEventListener('click', () => byId(id).click(), { signal })
+      buttons.set(id, button)
+      return button
+    }
   })
   for (const { id } of items) byId(id).oninput = update
-  byId('visible').onchange = event => {
-    byId(selected).checked = event.target.checked
-    byId(selected).onchange()
+  const percent = new Intl.NumberFormat(language.value, { style: 'percent' })
+  for (const radio of settings.elements) {
+    radio.nextElementSibling.textContent = percent.format(Number(radio.value) / 100)
+  }
+  settings.onchange = event => {
+    opacity[selected] = Number(event.target.value)
+    applyOpacity()
   }
   updateReadings()
   update()
@@ -91,8 +122,17 @@ for (const role of ['surface-canvas', 'surface-panel', 'text-main', 'text-quiet'
   row.innerHTML = '<i aria-hidden="true"></i><span></span><code></code>'
   row.querySelector('i').style.background = value
   row.querySelector('span').textContent = role
-  row.querySelector('code').textContent = value
+  const code = row.querySelector('code')
+  code.textContent = value
+  code.dataset.hex = value
   byId('palette').append(row)
+}
+
+byId('format').onchange = event => {
+  for (const row of byId('palette').children) {
+    const code = row.querySelector('code')
+    code.textContent = event.target.value === 'rgb' ? row.querySelector('i').style.backgroundColor : code.dataset.hex
+  }
 }
 
 const details = document.querySelector('details')
@@ -101,7 +141,7 @@ function showMarkup() {
   const sample = current.cloneNode(true)
   for (const node of sample.querySelectorAll('[data-copy]')) node.removeAttribute('data-copy')
   for (const input of sample.querySelectorAll('input')) {
-    if (input.type === 'checkbox') input.toggleAttribute('checked', input.checked)
+    if (input.type === 'checkbox' || input.type === 'radio') input.toggleAttribute('checked', input.checked)
     else input.setAttribute('value', input.value)
   }
   const filter = current.querySelector('select')
