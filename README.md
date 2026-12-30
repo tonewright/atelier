@@ -6,7 +6,7 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 **Keep the work in sight. Make every edit easy to question.** An artist should be able to inspect a seam, change how it moves and compare the result without losing the seam, the frame or the original.
 
-**Status** · Interactive studies. The public examples work offline. The controls are experimental and have no installable release yet.
+**Status** · Interactive studies and an [experimental local package](docs/decisions/005-package.md). The examples work offline. No version has been released.
 
 [Design philosophy](DESIGN.md) · [Control guide](docs/controls.md) · [Research](docs/research/README.md) · [Roadmap](ROADMAP.md)
 
@@ -35,6 +35,7 @@ Lunaria commits an angle when a gesture ends. Meridian lets an artist judge seve
 
 | If you want to… | Read |
 | --- | --- |
+| Try a typed control in a clean project | [Package guide](package/README.md) and [verification](CONTRIBUTING.md#check-the-package) |
 | Play a response and compare two poses at one frame | [Lunaria workspace](docs/studies/workspace.md) |
 | Try precise entry and recover an interrupted edit | [Precision input](docs/decisions/004-precision-input.md) |
 | Find the source of a colour, typeface or layout | [Foundations](docs/foundations.md) |
