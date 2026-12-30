@@ -1,6 +1,6 @@
 # Contributing to Atelier
 
-The most useful A0 contribution is a creative task that exposes a weakness in the [design philosophy](DESIGN.md). A short description is enough to start. Please follow the [Tonewright code of conduct](https://github.com/tonewright/.github/blob/main/CODE_OF_CONDUCT.md).
+The most useful contribution is a creative task that exposes a weakness in the [design philosophy](DESIGN.md). A short description is enough to start. Please follow the [Tonewright code of conduct](https://github.com/tonewright/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Propose a study
 
@@ -20,9 +20,13 @@ cd atelier
 node tools/check.mjs
 ```
 
-The check validates local Markdown links and images, document reachability, text hygiene and reproducibility of the SVG plates. It runs offline. It cannot verify external sources, usability, image rights or visual quality.
+The check validates local Markdown links and images, document reachability, text hygiene, SVG reproduction, exported roles, font files, contrast pairs and the edit model. It runs offline. It cannot verify external sources, usability, image rights or visual quality.
 
 After editing the drawing source, run `node tools/plates.mjs` and inspect the resulting SVGs in a browser at full width and at a narrow reading width. Check labels, contrast, clipping and the text alternative. Commit the source and regenerated plates together.
+
+For a foundation change, edit [the token source](foundations/roles.tokens.json), run `node tools/roles.mjs` and review the generated CSS. Open [the study](study/index.html) locally and try the [input and recovery sequence](docs/foundations.md#try-the-edit). Record browser, scale, changed behaviour and missing coverage.
+
+Changes affecting the desktop workspace also require [the six-view comparison](docs/decisions/003-visual-baseline.md). A maintainer can run it privately against a proposed change. Public CI cannot certify the visual match. Leave the references intact.
 
 ## Open a pull request
 

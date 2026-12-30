@@ -1,6 +1,6 @@
 # How to challenge the design
 
-This protocol is ready to run when interactive alternatives exist. The A0 plates support a design critique. They cannot establish usability, timing or accessibility. No participants or outcomes are claimed.
+The [fold study](../study/index.html) supports a first pass at value entry and interruption. Full workspace trials require a host. Apply the [visual comparison](decisions/003-visual-baseline.md) separately. The A0 plates support a design critique. They cannot establish usability, timing or accessibility. No participants or outcomes are claimed.
 
 ## Setup
 

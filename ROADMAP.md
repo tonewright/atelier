@@ -15,13 +15,13 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-A0 is open for critique. Start with the [design brief](DESIGN.md), [research](docs/research/README.md) and [first study](docs/studies/continuity.md). Pilot applications, packages and production changes are future work.
+A1 is in progress. Start with the [founding principles](DESIGN.md), [foundations](docs/foundations.md) and [interactive study](study/index.html). The [six desktop views](docs/decisions/003-visual-baseline.md) fix the visual reference for Ensemble. The interaction study exercises one value and a simulated host. It does not complete the input milestone or either application pilot.
 
-## First questions for A1
+## Questions before expanding the system
 
-1. Can keyboard focus, active selection and ornament change independently while preserving the family resemblance?
-2. Which reading tasks justify a display face? Try a long translated title, aligned negative values and a warning at 200% text size.
-3. Can the proposed roles survive a bright white subject and a near-black one, with all translucent surfaces replaced by opaque ones?
-4. Can one source of role definitions survive export, alias resolution and a deliberate invalid reference without silently changing meaning?
+1. Can the six views retain their appearance when the host changes how it supplies controls? Record any font substitution, frame movement or compositing difference.
+2. Can the selected state, focus ring and ornament remain distinct against highly detailed or near-white subjects? Check the actual composite with solid surfaces and forced colours.
+3. Can the layout preserve signed values and units at 200% text size, with longer labels and scripts outside the Latin font subsets?
+4. Which behaviours transfer to a second application without bringing in document or renderer assumptions?
 
-Start with the smallest set of values needed for the fold comparison. Keep competing answers visible until the [evaluation criteria](docs/evaluation.md) distinguish them.
+Keep [evaluation results](docs/evaluation.md) separate from design intent. A successful screenshot comparison proves appearance in the recorded state. Input, recovery and accessibility each need their own evidence.

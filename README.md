@@ -6,13 +6,15 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 **Keep the work in sight. Make every edit easy to question.** An artist should be able to inspect a seam, change how it moves and compare the result without losing the seam, the frame or the original.
 
-Atelier is at **A0, research and design direction**. This repository contains the design brief, source studies, original visual experiments and an evaluation plan. There is no installable library yet.
+**A1 · Foundations in progress.** Explore the [workspace layout and typography](docs/foundations.md) or open [the interactive fold study](study/index.html) from a local checkout. The study runs offline with no build step. There is no installable library yet.
 
 [Design philosophy](DESIGN.md) · [Research](docs/research/README.md) · [Decisions](DECISIONS.md) · [Roadmap](ROADMAP.md)
 
-## A first study
+## Try an edit
 
 ![Two views of the same ribbon, showing how an edit keeps the framing and selection](docs/studies/continuity.svg)
+
+In the interactive study, change the fold angle, compare it with the original and undo the gesture. Try rejecting the next edit to see which value survives. The [six workspace references](docs/decisions/003-visual-baseline.md) govern visual fidelity in Ensemble.
 
 In this [worked example](docs/studies/continuity.md), a fold changes and the camera stays put. The question is whether someone can identify the difference, explain its cause and undo it in one step. The drawings are proposals, with an original geometric subject anyone can reproduce.
 
@@ -32,4 +34,4 @@ Atelier is independent of [Lumen](https://github.com/tonewright/lumen). Ensemble
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). References are links to their respective publishers. The original drawings and the scripts that produce them are included here.
+[GPL-3.0-or-later](LICENSE). References are links to their respective publishers. The original drawings and the scripts that produce them are included here. Bundled fonts retain the SIL Open Font License 1.1. See the [Newsreader](study/fonts/Newsreader-OFL.txt) and [IBM Plex Sans](study/fonts/Plex-OFL.txt) notices.

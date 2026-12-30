@@ -1,10 +1,16 @@
-# How Atelier should feel
+# Founding principles
 
 An artist is trying to decide whether a fold settles too slowly. They zoom in, move to the frame where it catches and lower a value. A beautiful interface can still ruin that decision by moving the camera, hiding the previous value or showing a stale result.
 
 **The artist should be able to look away from the controls and still understand the edit.**
 
-This is Atelier's design brief. The principles guide reviews now. Specific colours, fonts, sizes and control shapes remain candidates for [A1](ROADMAP.md).
+The [six desktop views](docs/decisions/003-visual-baseline.md) set the reference for Ensemble. Preserve the character, the light around it, the deliberate gaps and the control positions together. Use [the foundations](docs/foundations.md) to reproduce them. Evaluate an improvement on the same material before adopting it.
+
+## What should feel familiar
+
+An artist should recognise the work before reading the application name. The left side answers “where am I?” The right answers “what can I change?” The middle shows the consequence. Time gets space along the bottom when the work moves. Keep these landmarks recognisable through the six chapters, even as the scale of the subject changes.
+
+Use an expressive gesture once, where it earns attention. In Studio that might be the sweep of the name beside a full silhouette. In Physics the line through five joints takes priority and the surrounding orbit recedes. In Review the orbit disappears so the eye can travel directly between two versions. These are deliberate differences within one composition.
 
 ## 1. Keep the work in sight
 
@@ -18,7 +24,7 @@ In a narrow window, move secondary controls into a reachable panel before coveri
 
 Use a distinctive display face for the name of the work and occasional large readings. Give controls a quiet, highly legible face. Keep units close to their numbers. Align changing digits so that a small change is easy to spot.
 
-Our first direction pairs an italic serif with a humanist sans. Newsreader and IBM Plex Sans are candidates. A long translated title may wrap or yield space. The selected part, control label, sign and unit must stay legible. Test substitute fonts and scripts before treating type as identity.
+Newsreader carries names and prominent readings. IBM Plex Sans carries controls and supporting text. Preserve the distinction between an italic name and upright numbers. A long translated title may wrap or yield space. The selected part, control label, sign and unit must stay legible. Test substitute fonts and scripts before treating type as identity.
 
 **Failure signal.** A title wins the first glance every time the artist checks a value.
 
@@ -48,7 +54,7 @@ Separate ornament, selection and keyboard focus by shape and meaning. An amber o
 
 ## When principles compete
 
-Prioritise access and recovery, then continuity of the task, then speed, then visual character. A persistent error message may take canvas space. A visible numeric input may interrupt a sparse layout. Both earn their place if they prevent a costly mistake.
+Treat access, recovery and the approved appearance as simultaneous requirements. If they conflict, isolate the problem state, compare an alternative and record the cost before changing the reference. A persistent error message may take canvas space. A visible numeric input may interrupt a sparse layout. Both earn their place if they prevent a costly mistake.
 
 | Situation | First choice | Cost to examine |
 | --- | --- | --- |
@@ -57,5 +63,11 @@ Prioritise access and recovery, then continuity of the task, then speed, then vi
 | Artist compares revisions | Name the reference and the editable side. Link the camera by default for the same object. | Independent inspection must still be possible. |
 | A collection grows from eight items to hundreds | Add search and an accessible path to the selected item. | The extra navigation can crowd a small project. |
 | An expensive preview falls behind | Keep the last confirmed picture labelled until the current result arrives. | A delayed image needs a clear explanation. |
+
+## Review the whole edit
+
+Start with the unmodified reference. Name the detail the artist is judging. Change one thing, interrupt it, return to the same detail and compare both versions. If the artist has to reconstruct the camera, guess which value survived or hunt for the affected object, the proposed interaction needs another pass.
+
+For visual changes, inspect every chapter at the reference size before reviewing the new state. Keep the existing views intact while exploring a different layout, script or display size. A change to a shared role has six consequences to check.
 
 The [workspace evidence](docs/research/workspaces.md) informs these choices. The [evaluation plan](docs/evaluation.md) describes what would change them.

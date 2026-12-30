@@ -5,6 +5,9 @@ import { posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
+execFileSync(process.execPath, ['tools/roles.mjs', '--check'], {stdio: 'inherit'})
+execFileSync(process.execPath, ['--test', 'tests/roles.test.mjs', 'tests/edit.test.mjs', 'tests/workspace.test.mjs'], {stdio: 'inherit'})
+
 const paths = new Set(execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'}).split('\0').filter(Boolean))
 const docs = new Map()
 const links = new Map()
