@@ -15,15 +15,20 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-The [A5 editing pilot](docs/studies/pilot.md) is ready for review. It adds 180 individually adjustable gold inlays and a magnified material view to the [Lunaria workspace](docs/studies/workspace.md). The [visual study](docs/studies/visuals.md) remains the default layout.
+The [A6 appearance preview](docs/studies/finishes.md) is ready for review alongside the [A5 editing pilot](docs/studies/pilot.md). Both use the same search and precision controls. Their different undo rules stay in the examples. The [visual study](docs/studies/visuals.md) remains the default Lunaria layout.
 
-Observe whether artists can distinguish similar targets and recover an edit when a filter hides the original selection. Physical device and assistive technology trials remain open. Before promoting a control, check its behaviour in a second application and follow the [comparison protocol](docs/decisions/003-visual-baseline.md).
+## A7 release criteria
+
+1. **Define the supported surface.** List the foundations and controls a consumer can import, their ownership rules and the experimental examples excluded from the package.
+2. **Prove installation and upgrade.** Install a packed build in a clean consumer, exercise both editing paths and document versioning, migration and rollback. Inspect the distributed files, licences and notices.
+3. **Verify access and fidelity.** Record keyboard, screen reader, physical pointer, text scaling and contrast findings against the [evaluation protocol](docs/evaluation.md). Compare every affected view under the [visual baseline protocol](docs/decisions/003-visual-baseline.md).
+4. **Rehearse release.** Run the checks from a clean checkout and verify the resulting package before publishing a version.
 
 ## Questions before expanding the system
 
 1. Can all views retain their appearance when the host changes how it supplies controls? Record any font substitution, frame movement or compositing difference.
 2. Can the selected state, focus ring and ornament remain distinct against highly detailed or near-white subjects? Check the actual composite with solid surfaces and forced colours.
 3. Can the layout preserve signed values and units at 200% text size, with longer labels and scripts outside the Latin font subsets?
-4. Which behaviours transfer to a second application without bringing in document or renderer assumptions?
+4. Can an artist tell which parts a pending look will change after filtering the list?
 
 Keep [evaluation criteria](docs/evaluation.md) separate from design intent. A successful screenshot comparison proves appearance in the recorded state. Input, recovery and accessibility each need their own evidence.

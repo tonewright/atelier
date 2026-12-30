@@ -38,6 +38,8 @@ Alternate which design is seen first. Record the order, task completion, request
 
 Use a motion inspector in one application and an appearance preview in another. In each, select a part, change one setting, compare to a fixed reference and restore it. Use neutral public examples and record differences in units, commit rules, available actions and focus order.
 
+The [Meridian study](studies/finishes.md) records the first comparison with Lunaria and the untested conditions.
+
 If the shared component must know about joint limits, catalogues or document formats, keep that part in the host. A common arrangement alone is insufficient evidence for a shared behavioural API.
 
 ## Conditions to record

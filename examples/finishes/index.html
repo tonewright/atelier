@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian · Atelier</title>
+  <link rel="stylesheet" href="../../foundations/roles.css">
+  <link rel="stylesheet" href="../../foundations/fonts.css">
+  <link rel="stylesheet" href="../../controls/collection.css">
+  <link rel="stylesheet" href="finishes.css">
+  <script defer src="../../controls/collection.js"></script>
+  <script defer src="../../controls/precision.js"></script>
+  <script defer src="look.js"></script>
+  <script defer src="watch.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <noscript>Enable JavaScript to preview finishes.</noscript>
+  <header>
+    <div class="brand">
+      <svg viewBox="-25 -25 50 50" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor">
+        <ellipse rx="9" ry="23" transform="rotate(45)"/><ellipse rx="9" ry="23" transform="rotate(-45)"/>
+        <path d="M0 -23Q0 0 23 0Q0 0 0 23Q0 0 -23 0Q0 0 0 -23Z"/>
+      </svg>
+      Atelier <em>Finishes</em>
+    </div>
+    <div class="switch" aria-label="Comparison" role="group">
+      <button id="original" aria-pressed="false" title="Hold B for a temporary comparison">Original</button>
+      <button id="working" aria-pressed="true">Working</button>
+    </div>
+    <div class="tools">
+      <button id="clean" title="Hide tools (H)">Clean view</button>
+      <button id="display" aria-haspopup="dialog">Display</button>
+    </div>
+  </header>
+  <main>
+    <section aria-label="Parts">
+      <div class="label">Timepiece 01</div>
+      <h1>Meridian</h1>
+      <div class="collection"></div>
+    </section>
+    <figure aria-label="Appearance preview"></figure>
+    <aside aria-label="Finish">
+      <div class="label">Finish</div>
+      <h2></h2>
+      <div class="line">Tint <span id="colour"></span></div>
+      <div class="swatches" role="group" aria-label="Tint"></div>
+      <div id="sliders"></div>
+      <div class="line"><button id="reset">Restore original</button><span id="hint"></span></div>
+      <p role="status" id="feedback"></p>
+    </aside>
+  </main>
+  <footer>
+    <div class="tools">
+      <button id="undo">Undo</button>
+      <span id="status" role="status"></span>
+    </div>
+    <div class="switch" role="group" aria-label="Framing">
+      <button id="fit" aria-pressed="true">Fit</button>
+      <button id="detail" aria-pressed="false">Detail</button>
+    </div>
+    <div class="tools">
+      <button id="discard">Discard</button>
+      <button id="apply">Apply look</button>
+    </div>
+  </footer>
+  <dialog aria-labelledby="prefs">
+    <h2 id="prefs">Display</h2>
+    <label><input type="checkbox" id="compact"> Compact spacing</label>
+    <label><input type="checkbox" id="solid"> Solid inspectors</label>
+    <form method="dialog"><button>Done</button></form>
+  </dialog>
+</body>
+</html>

@@ -14,6 +14,8 @@ Each decision has an owner below. Change the owner document first. If a later de
 | Desktop visual trials, settings and measured coverage | [Lunaria](docs/studies/visuals.md) | A2 study |
 | Playback, comparison, bookmarks and focus recovery | [Lunaria workspace](docs/studies/workspace.md) | A4 study |
 | Filtering, target identity, material detail and undo | [Editing pilot](docs/studies/pilot.md) | A5 study |
+| What transfers between two applications and who owns history | [Meridian](docs/studies/finishes.md) | A6 study |
+| When to use each control and what remains unverified | [Control guide](docs/controls.md) | Experimental |
 | What evidence supports a shared component | [Systems study](docs/research/systems.md) | Proposed review criteria |
 | How to evaluate a design | [Evaluation protocol](docs/evaluation.md) | Planned tests |
 | What each milestone delivers | [Roadmap](ROADMAP.md) | Plan |
