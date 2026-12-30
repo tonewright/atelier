@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Rows keep their identity when a query changes which choices are visible.
-function indexChoices(items) {
-  const clean = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+function indexChoices(items, locale = 'en') {
+  // Fold Latin accents only. Removing every mark conflates kana such as は and ば.
+  const clean = text => text.toLocaleLowerCase(locale).normalize('NFKD')
+    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC')
   const labels = new Map()
   for (const { id, label, group } of items) {
     if (!id || labels.has(id)) throw RangeError('Expected distinct choice IDs')
@@ -14,21 +16,28 @@ function indexChoices(items) {
   }
 }
 
-function bindCollection(root, { items, name, read, select, state }) {
-  const find = indexChoices(items)
+function bindCollection(root, { items, name, read, select, state, messages }) {
+  const find = indexChoices(items, root.closest('[lang]')?.lang || 'en')
+  const labels = messages ?? {
+    search: 'Find ' + name, filter: 'Filter by group', all: 'All',
+    show: 'Show selected', reveal: 'Reveal selected',
+    count: (shown, total) => shown ? shown + ' of ' + total : 'No matches'
+  }
   const rows = new Map()
   root.innerHTML = `<div class="filters">
     <input type="search" autocomplete="off" spellcheck="false">
-    <select aria-label="Filter by group"><option value="">All</option></select>
+    <select></select>
   </div>
-  <div class="filters results"><span role="status"></span><button type="button">Reveal selected</button></div>
+  <div class="filters results"><span role="status"></span><button type="button"></button></div>
   <div class="choices" role="group"></div>`
   const field = root.querySelector('input')
   const groups = root.querySelector('select')
   const status = root.querySelector('[role=status]')
   const reveal = root.querySelector('button')
   const list = root.querySelector('.choices')
-  field.placeholder = 'Find ' + name
+  groups.setAttribute('aria-label', labels.filter)
+  groups.add(new Option(labels.all, ''))
+  field.placeholder = labels.search
   field.setAttribute('aria-label', field.placeholder)
   list.setAttribute('aria-label', name)
   for (const group of new Set(items.map(item => item.group))) groups.add(new Option(group, group))
@@ -62,16 +71,17 @@ function bindCollection(root, { items, name, read, select, state }) {
       row.hidden = !shown.has(id)
       row.setAttribute('aria-pressed', id === selected)
     }
-    status.textContent = visible.length ? visible.length + ' of ' + items.length : 'No matches'
-    reveal.textContent = shown.has(selected) ? 'Show selected' : 'Reveal selected'
+    status.textContent = labels.count(visible.length, items.length)
+    reveal.textContent = shown.has(selected) ? labels.show : labels.reveal
     if (scroll && first) rows.get(first).scrollIntoView({ block: 'nearest' })
     else list.scrollTop = 0
   }
   function showSelected(focus = false) {
     if (!visible.includes(read())) field.value = groups.value = ''
     refresh(true)
-    if (focus) rows.get(read()).focus()
+    if (focus) rows.get(read())?.focus()
   }
+  reveal.disabled = !rows.size
   reveal.onclick = () => showSelected(true)
   field.oninput = groups.onchange = () => refresh()
   field.onkeydown = e => {

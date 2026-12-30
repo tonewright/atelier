@@ -10,6 +10,8 @@ For research, link a primary source beside the observation. Pin code links to a 
 
 For a design change, show the same task before and after. Keep other variables fixed. Include a difficult state such as a long label, an empty selection or a rejected edit. Update the [decision index](DECISIONS.md) when a decision changes.
 
+For a control, follow the [control guide](docs/controls.md). State what belongs to the host and include a recovery path. Record which languages, devices and access settings you tried.
+
 See the [architecture guide](docs/architecture.md) for directory ownership and dependency rules.
 
 ## Check a change
@@ -32,7 +34,15 @@ For a foundation change, edit [the token source](foundations/roles.tokens.json),
 
 For a workspace refactor, [compare all affected views](docs/decisions/003-visual-baseline.md) with the same inputs before and after the change. Use a reproducible public example in the pull request. Document the environments you checked and any missing coverage.
 
-For changes to the visual study, use the [scene matrix](docs/studies/visuals.md) and record the viewport and display settings. The optional [Chrome setup](docs/studies/visuals.md#reproduce-the-checks) supports the browser checks. Run `node tools/check-scenes.mjs` for all three layouts, `node tools/check-input.mjs` for [precision input](docs/decisions/004-precision-input.md), `node tools/check-workspace.mjs` for [playback and comparison](docs/studies/workspace.md) and `node tools/check-pilot.mjs` for [filtering and recovery](docs/studies/pilot.md). Exercise the affected controls by hand as well. Report which devices and browsers you used.
+Use the [optional Chrome setup](docs/studies/visuals.md#reproduce-the-checks) for browser checks. Exercise the affected controls by hand as well. Report the browser, device, viewport and display settings.
+
+| When changing | Run |
+| --- | --- |
+| [Desktop layouts](docs/studies/visuals.md) | `node tools/check-scenes.mjs` |
+| [Precision input](docs/decisions/004-precision-input.md) | `node tools/check-input.mjs` |
+| [Playback and comparison](docs/studies/workspace.md) | `node tools/check-workspace.mjs` |
+| [Filtering and recovery](docs/studies/pilot.md) | `node tools/check-pilot.mjs` |
+| [Both editing paths and translated labels](docs/studies/finishes.md) | `node tools/check-finishes.mjs` |
 
 ## Open a pull request
 

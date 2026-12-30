@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+.collection { container-type: inline-size; }
 .collection .filters { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .collection :is(input, select) {
-  font: 15px var(--face-workspace);
+  font: .9375rem var(--face-workspace);
   color: var(--text-main);
   background: var(--surface-panel);
   border: 1px solid var(--surface-border);
@@ -13,7 +14,7 @@
 }
 .collection input { cursor: text; flex: 1; width: 100%; }
 .collection select { width: 36%; }
-.collection .results { color: var(--text-quiet); font-size: 13px; margin-block: 4px; }
+.collection .results { color: var(--text-quiet); font-size: .8125rem; margin-block: 4px; }
 .collection button {
   background: transparent;
   cursor: pointer;
@@ -21,9 +22,9 @@
   border-radius: 6px;
   padding-inline: 8px;
   color: var(--text-quiet);
-  font: 450 15px/1.35 var(--face-workspace);
+  font: 450 .9375rem/1.35 var(--face-workspace);
 }
-.collection .results button { padding: 0; min-height: 30px; color: var(--state-selection); font-size: 13px; }
+.collection .results button { padding: 0; min-height: 30px; color: var(--state-selection); font-size: .8125rem; }
 .collection .choices {
   --choice-height: 36px;
   --row-count: 6;
@@ -44,14 +45,19 @@
   align-items: center;
   justify-content: space-between;
   overflow-wrap: anywhere;
-  text-align: left;
+  text-align: start;
 }
 .collection .choices button[hidden] { display: none; }
 .collection .choices button[aria-pressed=true] { color: var(--state-selection); background: color-mix(in srgb, var(--state-selection) 15%, transparent); }
-.collection .choices button[aria-pressed=true]::after { content: '✓'; margin-left: 6px; }
+.collection .choices button[aria-pressed=true]::after { content: '✓'; margin-inline-start: 6px; }
 .collection button:hover { color: var(--text-main); background: var(--surface-hover); }
 .collection :focus-visible { outline: 2px solid var(--state-focus); outline-offset: 1px; }
 :root[data-density=compact] .collection .choices { --choice-height: 30px; }
+@container (max-width: 11rem) {
+  .collection .filters { flex-direction: column; align-items: stretch; }
+  .collection select { width: 100%; }
+  .collection input { flex: auto; }
+}
 @media (max-height: 800px) {
   .collection .choices { --row-count: 4; }
 }

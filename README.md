@@ -6,21 +6,30 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 **Keep the work in sight. Make every edit easy to question.** An artist should be able to inspect a seam, change how it moves and compare the result without losing the seam, the frame or the original.
 
-**A5 · Editing pilot.** Open [Lunaria](examples/visuals/index.html#scene=Parts&mode=pilot) from a local checkout. Search for **Right edge 10**, set its tilt to **38°** and choose **Inspect material**. Follow the [pilot guide](docs/studies/pilot.md) to compare the motion and recover an edit after switching targets.
+**Status** · Interactive studies. The public examples work offline. The controls are experimental and have no installable release yet.
 
-The [visual study](docs/studies/visuals.md) covers six desktop scenes. Open **Display** to try compact spacing or a solid inspector independently. Both examples work offline without a build step. There is no installable library yet.
-
-[Design philosophy](DESIGN.md) · [Research](docs/research/README.md) · [Decisions](DECISIONS.md) · [Roadmap](ROADMAP.md)
+[Design philosophy](DESIGN.md) · [Control guide](docs/controls.md) · [Research](docs/research/README.md) · [Roadmap](ROADMAP.md)
 
 ![Lunaria in Studio, with the six scene choices to the left of the blue enamel moth and its properties on the right](docs/studies/lunaria.png)
 
 ## Try an edit
 
-![Two views of the same ribbon, showing how an edit keeps the framing and selection](docs/studies/continuity.svg)
+Clone the project and open an example in a desktop browser. There is no build step. To verify the checkout, run `node tools/check.mjs` with [Git and Node.js](CONTRIBUTING.md#check-a-change).
 
-In the [interactive fold study](examples/fold/index.html), change the fold angle, compare it with the original and undo the gesture. Try rejecting the next edit to see which value survives. The [visual comparison protocol](docs/decisions/003-visual-baseline.md) explains how to check for regressions.
+```sh
+git clone https://github.com/tonewright/atelier.git
+cd atelier
+```
 
-In this [worked example](docs/studies/continuity.md), a fold changes and the camera stays put. The question is whether someone can identify the difference, explain its cause and undo it in one step. The drawings are proposals, with an original geometric subject anyone can reproduce.
+| Open locally | Try this | Follow the interaction |
+| --- | --- | --- |
+| [examples/visuals/index.html](examples/visuals/index.html) | In Display, choose Editing pilot. In Parts, find **Right edge 10**, set its tilt to **38°** and inspect the finish. | [Find one mark among 180](docs/studies/pilot.md) |
+| [examples/finishes/index.html](examples/finishes/index.html) | Tint the dial and moon, compare with Original and apply both together. Undo once. | [Compare two editors](docs/studies/finishes.md) |
+| [examples/fold/index.html](examples/fold/index.html) | Reject the next fold edit. Check which value survives and retry. | [Recover a failed edit](docs/studies/continuity.md) |
+
+![Meridian showing a pending tint on a watch dial, with parts on the left and precise values on the right](docs/studies/meridian.png)
+
+Lunaria commits an angle when a gesture ends. Meridian lets an artist judge several colours before applying a look. The [same controls](docs/controls.md) support both tasks. Each application decides what Undo means.
 
 ## Where to start
 

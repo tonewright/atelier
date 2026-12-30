@@ -1,0 +1,36 @@
+# Control guide
+
+**Experimental.** Two controls are under evaluation. Each answers one question. The examples own the artwork, selected object, valid edits, history and persistence. See the [architecture guide](architecture.md) for the dependency boundaries.
+
+## Find a named item
+
+Use a [collection](../controls/collection.js) when people need to search or filter a list and return to an existing selection. For a few visible options such as Fit and Detail, use ordinary labelled buttons.
+
+In the [editing pilot](studies/pilot.md), search for `right edge`, press Down, then End. The focus ring moves to Right edge 10. The check mark and inspector still identify Right edge 01 until you press Enter. Tab leaves the list. A query with no results preserves the edit target. Reveal selected clears conflicting filters and focuses that target.
+
+- Supply a fixed list with unique, nonempty string IDs, a label and a group for each item. Keep the current ID valid. The host reads and updates the selection. Search and group filters live in the supplied state.
+- Set the language and direction on the container or an ancestor. For translated copy, supply complete labels for search, group filter, all groups and both reveal states. The count formatter owns the entire result message, including zero and plural forms. See the [right-to-left example in the browser check](../tools/check-finishes.mjs).
+- Search matches all words in any order across the group and label, with locale-aware lowercase and Latin accent folding. It does not provide transliteration or linguistic word segmentation. Display labels keep their original spelling.
+
+## Adjust a number
+
+Use [precision input](../controls/precision.js) for a bounded value with a known step. Pair a native range with a labelled number field when typing an exact reading matters. Use a choice for discrete, named alternatives.
+
+The range groups a held key or pointer drag into a single gesture. Escape or interruption cancels the gesture. The field validates native bounds and steps. Its host chooses whether a valid blur accepts the entry or an explicit action is required. Keep units, invalid input feedback and the previous reading available throughout the edit.
+
+Compare the [dialog and inline paths](studies/finishes.md#what-carried-over). The [precision study](decisions/004-precision-input.md) covers delayed previews and rejected edits. Applications own locale-specific parsing and formatting, including any conversion between stored and displayed units.
+
+## Before supporting a control
+
+Use the [review criteria](research/systems.md#require-evidence-for-each-promise) and record results beside the example. Both controls remain studies.
+
+| Evidence | What a reviewer should be able to do |
+| --- | --- |
+| Purpose | Reproduce the task, name a simpler alternative and see why it falls short. Identify a case where this control is the wrong choice. |
+| Ownership | Follow a value through two independent hosts. Identify who validates it, draws the result, handles rejection and owns undo. |
+| Access | Complete the task with a keyboard, a single pointer without dragging and a screen reader. Verify names, roles, state announcements, focus return and recovery. Record platform and device. |
+| Language and display | Try long labels, right-to-left input, alternate scripts, signed readings, translated errors and plural forms where relevant. Check enlarged text, forced colours and motion preferences. |
+| Visual fidelity | Compare all affected views with their [references](decisions/003-visual-baseline.md). Review intended differences separately. |
+| Distribution | Install from the packed artifact. Verify documented imports, notices, upgrade and rollback. Review source, examples, screenshots and package contents for public use. |
+
+[Automated checks](../CONTRIBUTING.md#check-a-change) cover specific interactions. Physical devices, screen readers and observed use in both tasks are still open. Record a missing check as untested.
