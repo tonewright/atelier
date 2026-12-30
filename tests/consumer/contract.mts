@@ -31,6 +31,8 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   return () => { entry.destroy(); slider.destroy() }
 }
 
+// @ts-expect-error A read callback cannot add an ID to the fixed list.
+bindCollection(document.body, { items, name: 'parts', state: {}, read: () => 'case' as const, select() {} })
 // @ts-expect-error An inline field needs a recovery path for invalid blur.
 bindPrecisionField(document.createElement('input'), { preview() {}, commit() {}, cancel() {}, invalid() {} })
 // @ts-expect-error Test hooks stay outside the package.

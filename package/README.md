@@ -60,6 +60,8 @@ const list = bindCollection(document.querySelector('.collection'), {
 })
 ```
 
+For a fixed list in TypeScript, preserve literal IDs with `as const` and type the selection as `typeof items[number]['id']`. The item list determines the accepted IDs. Check dynamic data in the host. The declarations use `NoInfer` and are tested with TypeScript 5.9.3.
+
 Set the container’s language and direction before binding. Pass translated `messages` when needed. Use `list.showSelected(true)` after restoring a target. Release the binding and remove the root when the editor closes.
 
 The host owns selection, rendering, units and undo. See the [control guide](https://github.com/tonewright/atelier/blob/main/docs/controls.md) for the interaction studies and open evaluation work.

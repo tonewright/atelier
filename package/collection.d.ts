@@ -26,9 +26,10 @@ export interface CollectionOptions<Id extends string> {
   name: string
   state: CollectionState
   messages?: CollectionMessages
-  read: () => Id
+  /** Infer valid IDs from items alone. */
+  read: () => NoInfer<Id>
   /** Update the selected ID synchronously, before the next read. */
-  select: (id: Id) => void
+  select: (id: NoInfer<Id>) => void
 }
 
 export interface CollectionBinding {
