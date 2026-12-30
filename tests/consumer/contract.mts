@@ -16,7 +16,13 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   const list = bindCollection(root, {
     items, name: 'parts', state: {}, messages,
     read: () => selected,
-    select(id) { selected = id }
+    select(id) { selected = id },
+    action(id, signal) {
+      const pin = document.createElement('button')
+      pin.textContent = 'Pin ' + id
+      pin.addEventListener('click', () => { root.dataset.pinned = id }, { signal })
+      return pin
+    }
   })
   const host = {
     read: () => value,
@@ -29,7 +35,7 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   const entry = bindPrecisionField(field, host, { explicit: true })
   list.showSelected(true)
   entry.step(-1)
-  return () => { entry.destroy(); slider.destroy() }
+  return () => { list.destroy(); entry.destroy(); slider.destroy() }
 }
 
 export function mountRow(root: HTMLElement) {
@@ -55,6 +61,8 @@ export function mountHint(button: HTMLButtonElement, hint: HTMLSpanElement) {
 
 // @ts-expect-error A read callback cannot add an ID to the fixed list.
 bindCollection(document.body, { items, name: 'parts', state: {}, read: () => 'case' as const, select() {} })
+// @ts-expect-error Row actions must be native buttons.
+bindCollection(document.body, { items, name: 'parts', state: {}, read: () => 'dial' as const, select() {}, action: () => document.createElement('div') })
 // @ts-expect-error An inline field needs a recovery path for invalid blur.
 bindPrecisionField(document.createElement('input'), { preview() {}, commit() {}, cancel() {}, invalid() {} })
 // @ts-expect-error Test hooks stay outside the package.

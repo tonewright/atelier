@@ -28,7 +28,7 @@ function landscape({ stars, birds }) {
     </defs>
     <rect width="800" height="800" fill="${navy}"/>
     <g clip-path="url(#window)">
-      <g fill="${gold}">
+      <g data-layer="stars" fill="${gold}">
         ${stars ? sky : ''}
       </g>
       <g data-sun="">
@@ -59,7 +59,7 @@ function landscape({ stars, birds }) {
         ${repeat(25, i => pine(756-i*10, 440+i*2.7, (26-i)*(2+i%4)))}
         ${repeat(17, i => pine(53+i*15, 588+i*7, (18-i)*(5+i%5*2)))}
         ${repeat(17, i => pine(745-i*14, 577+i*9, (18-i)*(4+i%4*3)))}
-        ${birds ? repeat(4, i => `<path transform="translate(${311+i*41} ${249-i*17+i*i*4}) scale(${.62+i*.15})" d="M-21 -10Q-4 -9 0 -2Q7 -10 23 -6Q8 -4 0 5Q-4 -3 -21 -10Z"/>`) : ''}
+        <g data-layer="birds">${birds ? repeat(4, i => `<path transform="translate(${311+i*41} ${249-i*17+i*i*4}) scale(${.62+i*.15})" d="M-21 -10Q-4 -9 0 -2Q7 -10 23 -6Q8 -4 0 5Q-4 -3 -21 -10Z"/>`) : ''}</g>
       </g>
       <path fill="${navy}" d="M0 690H800V800H0Z"/>
     </g>

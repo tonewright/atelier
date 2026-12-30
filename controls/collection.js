@@ -16,17 +16,19 @@ function indexChoices(items, locale = 'en') {
   }
 }
 
-function bindCollection(root, { items, name, read, select, state, messages }) {
+function bindCollection(root, { items, name, read, select, state, messages, action }) {
   const find = indexChoices(items, root.closest('[lang]')?.lang || 'en')
   const labels = messages ?? {
     search: 'Find ' + name, filter: 'Filter by group', all: 'All',
     show: 'Show selected', reveal: 'Reveal selected',
     count: (shown, total) => shown ? shown + ' of ' + total : 'No matches'
   }
+  const lifetime = new AbortController()
+  const { signal } = lifetime
   const rows = new Map()
   root.innerHTML = `<div class="filters">
     <input type="search" autocomplete="off" spellcheck="false">
-    <select></select>
+    <select class="at-select"></select>
   </div>
   <div class="filters results"><span role="status"></span><button type="button"></button></div>
   <div class="choices" role="group"></div>`
@@ -41,20 +43,39 @@ function bindCollection(root, { items, name, read, select, state, messages }) {
   field.setAttribute('aria-label', field.placeholder)
   list.setAttribute('aria-label', name)
   for (const group of new Set(items.map(item => item.group))) groups.add(new Option(group, group))
+  // Only the row being browsed and its optional action are in the Tab order.
   let tabStop
   function moveStop(row) {
-    if (tabStop) tabStop.tabIndex = -1
+    for (const button of tabStop?.buttons ?? []) button.tabIndex = -1
     tabStop = row
-    if (row) row.tabIndex = 0
+    for (const button of row?.buttons ?? []) button.tabIndex = 0
   }
   for (const item of items) {
-    const row = document.createElement('button')
-    row.type = 'button'
-    row.textContent = item.label
-    row.tabIndex = -1
-    row.onfocus = () => moveStop(row)
-    row.onclick = () => { select(item.id); refresh(true) }
-    list.append(row)
+    const choice = document.createElement('button')
+    choice.type = 'button'
+    choice.className = 'at-choice'
+    choice.textContent = item.label
+    const buttons = [choice]
+    let container = choice
+    if (action) {
+      const extra = action(item.id, signal)
+      if (extra?.localName !== 'button' || extra.parentNode) {
+        throw TypeError('Expected a separate button for each row action')
+      }
+      extra.type = 'button'
+      extra.classList.add('at-row-action')
+      buttons.push(extra)
+      container = document.createElement('div')
+      container.className = 'at-item'
+      container.append(...buttons)
+    }
+    const row = { choice, buttons, container }
+    for (const button of buttons) {
+      button.tabIndex = -1
+      button.addEventListener('focus', () => moveStop(row), { signal })
+    }
+    choice.addEventListener('click', () => { select(item.id); refresh(true) }, { signal })
+    list.append(container)
     rows.set(item.id, row)
   }
 
@@ -65,44 +86,61 @@ function bindCollection(root, { items, name, read, select, state, messages }) {
     visible = find(state.query, state.group).map(item => item.id)
     const shown = new Set(visible)
     const selected = read()
-    const first = shown.has(selected) ? selected : visible[0]
-    moveStop(rows.get(first))
+    const first = rows.get(shown.has(selected) ? selected : visible[0])
+    moveStop(first)
     for (const [id, row] of rows) {
-      row.hidden = !shown.has(id)
-      row.setAttribute('aria-pressed', id === selected)
+      row.container.hidden = !shown.has(id)
+      row.choice.setAttribute('aria-pressed', id === selected)
     }
     status.textContent = labels.count(visible.length, items.length)
     reveal.textContent = shown.has(selected) ? labels.show : labels.reveal
-    if (scroll && first) rows.get(first).scrollIntoView({ block: 'nearest' })
+    if (scroll && first) first.container.scrollIntoView({ block: 'nearest' })
     else list.scrollTop = 0
   }
   function showSelected(focus = false) {
-    if (!visible.includes(read())) field.value = groups.value = ''
+    const selected = read()
+    if (!visible.includes(selected)) {
+      if (!find(field.value).some(item => item.id === selected)) field.value = ''
+      if (!find('', groups.value).some(item => item.id === selected)) groups.value = ''
+    }
     refresh(true)
-    if (focus) rows.get(read())?.focus()
+    if (focus) rows.get(selected)?.choice.focus()
   }
   reveal.disabled = !rows.size
-  reveal.onclick = () => showSelected(true)
-  field.oninput = groups.onchange = () => refresh()
-  field.onkeydown = e => {
+  reveal.addEventListener('click', () => showSelected(true), { signal })
+  field.addEventListener('input', () => refresh(), { signal })
+  groups.addEventListener('change', () => refresh(), { signal })
+  field.addEventListener('keydown', e => {
     if (e.isComposing || !visible.length || !['ArrowDown', 'Enter'].includes(e.key)) return
     e.preventDefault()
-    const row = rows.get(visible[0])
-    row.focus()
-    if (e.key === 'Enter') row.click()
-  }
-  list.onkeydown = e => {
-    const index = visible.findIndex(id => rows.get(id) === e.target)
+    const choice = rows.get(visible[0]).choice
+    choice.focus()
+    if (e.key === 'Enter') choice.click()
+  }, { signal })
+  list.addEventListener('keydown', e => {
+    const index = visible.findIndex(id => rows.get(id) === tabStop)
     if (index === -1) return
     const to = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: visible.length - 1 }[e.key]
     if (!Number.isInteger(to)) return
     e.preventDefault()
-    rows.get(visible[Math.max(0, Math.min(visible.length - 1, to))]).focus()
-  }
+    const next = rows.get(visible[Math.max(0, Math.min(visible.length - 1, to))])
+    const button = next.buttons[tabStop.buttons.indexOf(e.target)]
+    if (button && !button.matches(':disabled')) button.focus()
+    else next.choice.focus()
+  }, { signal })
   field.value = state.query || ''
   groups.value = state.group || ''
   refresh(true)
-  return { showSelected, focus: () => field.focus() }
+  return {
+    showSelected,
+    focus: () => field.focus(),
+    destroy() {
+      lifetime.abort()
+      if (list.parentNode === root) root.replaceChildren()
+      rows.clear()
+      tabStop = undefined
+    }
+  }
 }
 
 if (typeof module !== 'undefined') module.exports = { indexChoices }

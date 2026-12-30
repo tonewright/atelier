@@ -118,7 +118,7 @@ Call `row.refresh()` after updating the host and its picture externally. It ends
 
 ## Find a part
 
-Mount on an empty `<div class="collection"></div>`. Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/collection.css`. Load `@tonewright/atelier/fonts.css` to use the bundled Latin fonts. The roles apply to the document root. The host supplies the surrounding surface and visible keyboard focus for native controls.
+Mount on an empty `<div class="collection"></div>`. Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/collection.css`. Add `@tonewright/atelier/selection.css` for the styled group filter and `@tonewright/atelier/fonts.css` for the bundled Latin fonts. The roles apply to the document root. The host supplies the surrounding surface.
 
 ```js
 import { bindCollection } from '@tonewright/atelier/collection'
@@ -137,7 +137,56 @@ const list = bindCollection(document.querySelector('.collection'), {
 
 For a fixed list in TypeScript, preserve literal IDs with `as const` and type the selection as `typeof items[number]['id']`. The item list determines the accepted IDs. Check dynamic data in the host. The declarations use `NoInfer` and are tested with TypeScript 5.9.3.
 
-Set the container’s language and direction before binding. Pass translated `messages` when needed. Use `list.showSelected(true)` after restoring a target. Release the binding and remove the root when the editor closes.
+Set the container’s language and direction before binding. Pass translated `messages` when needed. Use `list.showSelected(true)` after restoring a target. Call `list.destroy()` before replacing the list. It clears the owned children and aborts the binding’s listeners.
+
+## Add an independent row action
+
+Pass an `action` factory to `bindCollection` when an item needs a separate command. For example, add `action: makePin` to the options above and load `@tonewright/atelier/actions.css`. Return a fresh button for each ID. The binding sets its type and manages the Tab order. Use the supplied signal to release host listeners on teardown.
+
+```js
+const pinned = new Set()
+function makePin(id, signal) {
+  const part = items.find(item => item.id === id)
+  const button = document.createElement('button')
+  button.className = 'at-button at-quiet'
+  button.setAttribute('aria-label', 'Pin ' + part.label)
+  function update() {
+    button.textContent = pinned.has(id) ? 'Pin ✓' : 'Pin'
+    button.setAttribute('aria-pressed', pinned.has(id))
+  }
+  update()
+  button.addEventListener('click', () => {
+    if (pinned.has(id)) pinned.delete(id)
+    else pinned.add(id)
+    update()
+  }, { signal })
+  return button
+}
+```
+
+Define the factory and its state before calling `bindCollection`. Translate the visible label and accessible name together. Keep the name stable across presses. The host owns the effect and the pressed state. Use `disabled` to make a command unavailable. Browsing and invoking the command leave the selected ID alone.
+
+## Offer mutually exclusive choices
+
+Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/selection.css`. For a few short choices, group native radio inputs under a legend. Give each group its own name. Use a labelled select when space is limited. The same stylesheet applies to the collection filter.
+
+```html
+<fieldset>
+  <legend>Framing</legend>
+  <div class="at-segments">
+    <label><input type="radio" name="framing" value="fit" checked>Fit</label>
+    <label><input type="radio" name="framing" value="detail">Detail</label>
+  </div>
+</fieldset>
+<label>Lighting
+  <select class="at-select">
+    <option value="day">Daylight</option>
+    <option value="studio">Studio</option>
+  </select>
+</label>
+```
+
+Listen for native `change` events. Arrow keys change the checked radio immediately. Use `disabled` on an option, radio, fieldset or select as appropriate. The styled menu requires customizable selects. Other browsers keep their system menus. No additional binding is needed.
 
 The host owns selection, rendering, units and undo. See the [control guide](https://github.com/tonewright/atelier/blob/main/docs/controls.md) for the interaction studies and open evaluation work.
 

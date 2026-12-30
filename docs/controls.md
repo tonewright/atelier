@@ -17,12 +17,17 @@ The later accessibility and localization phases test full editing workflows acro
 
 Use a native button for a command and a labelled switch for an immediate binary setting. The [action study](studies/actions.md) covers quiet, outlined and primary buttons, icon labels, optional hints and returning focus when a control disappears or becomes unavailable.
 
+## Choose one value
+
+Use a [segmented radio group](studies/selection.md) to compare a few short choices. Use a labelled select if showing every option makes the surface crowded. Both use native input and [selection styles](../controls/selection.css). A switch changes a single independent setting.
+
 ## Find a named item
 
 Use a [collection](../controls/collection.js) when people need to search or filter a list and return to an existing selection. For a few visible options such as Fit and Detail, use ordinary labelled buttons.
 
 In the [editing pilot](studies/pilot.md), search for `right edge`, press Down, then End. The focus ring moves to Right edge 10. The check mark and inspector still identify Right edge 01 until you press Enter. Tab leaves the list. A query with no results preserves the edit target. Reveal selected clears conflicting filters and focuses that target.
 
+- If a row has an [independent action](../package/README.md#add-an-independent-row-action), Tab reaches it from the label. Give the button its own accessible name and state. Call `destroy()` before replacement to remove the owned children and abort listeners.
 - Supply a fixed list with unique, nonempty string IDs, a label and a group for each item. Keep the current ID valid. The host reads and updates the selection. Search and group filters live in the supplied state.
 - Set the language and direction on the container or an ancestor. For translated copy, supply complete labels for search, group filter, all groups and both reveal states. The count formatter owns the entire result message, including zero and plural forms. See the [right-to-left example in the browser check](../tools/check-finishes.mjs).
 - Search matches all words in any order across the group and label, with locale-aware lowercase and Latin accent folding. It does not provide transliteration or linguistic word segmentation. Display labels keep their original spelling.

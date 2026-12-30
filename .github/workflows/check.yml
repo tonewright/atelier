@@ -41,5 +41,6 @@ jobs:
           npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund playwright-core@1.61.0
           node tools/check-actions.mjs
           node tools/check-values.mjs
+          node tools/check-selection.mjs
           cd tests/consumer
           npm test -- --browser

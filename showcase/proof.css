@@ -22,15 +22,6 @@ header {
   padding-inline-start: 16px;
   font: italic 1.5rem/1 var(--face-title);
 }
-select {
-  color: var(--text-main);
-  background: var(--surface-panel);
-  border: 1px solid var(--surface-border);
-  border-radius: 6px;
-  padding: 6px;
-  font: inherit;
-}
-select:focus-visible { outline: 2px solid var(--state-focus); outline-offset: 3px; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .guide {
@@ -96,6 +87,7 @@ figure {
 #paper svg { display: block; width: 100%; }
 #paper.guides { position: relative; }
 #paper.guides::after {
+  opacity: var(--grid-opacity);
   content: "";
   position: absolute;
   inset: 0;
@@ -113,6 +105,21 @@ output { text-align: center; font-variant-numeric: tabular-nums; min-inline-size
   border-top: 1px solid var(--surface-line);
 }
 [data-page=precision] .note { margin-bottom: 0; }
+fieldset { min-inline-size: 0; border: 0; margin: 0; padding: 0; }
+legend { padding: 0; margin-block-end: 10px; }
+#opacity { margin-top: 20px; }
+#layerNote { font-size: var(--size-label); color: var(--text-quiet); margin-top: 8px; }
+#format { margin-bottom: 12px; }
+.at-row-action svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+}
+.at-row-action[aria-pressed=true] .slash { display: none; }
+.collection .at-row-action[aria-pressed=false] { color: var(--text-quiet); }
 #palette .row { padding-block: 11px; }
 #palette i { width: 22px; height: 22px; border: 1px solid var(--surface-border); border-radius: 50%; }
 #palette code { margin-inline-start: auto; }

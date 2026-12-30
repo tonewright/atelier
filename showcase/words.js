@@ -16,13 +16,16 @@ const guideWords = {
     art: 'Print', view: 'View',
     search: 'Find layers', filter: 'Layer group', all: 'All', show: 'Show selected', reveal: 'Reveal selected',
     count: (n, total) => n ? n + ' of ' + total : 'No matches',
+    opacity: 'Opacity', notation: 'Colour format', visibility: name => name + ' visibility',
+    inPrint: 'Included in the saved print.', viewOnly: 'The grid stays out of the saved print.',
+    hidden: name => 'Show ' + name + ' to adjust opacity.',
     roles: 'Visual roles', pair: 'Type pairing',
     about: {
       buttons: 'Compare three ways to present the same command. Use the strongest emphasis for the main action.',
       switches: 'Change one setting immediately. The label stays the same as the switch moves.',
       hints: 'Add a short description to a control that already has a clear name.',
       precision: 'Drag, step or type a value. Escape cancels an edit in progress.',
-      collection: 'Find a layer, then change its visibility. Filtering preserves the selection.',
+      collection: 'Choose a layer to adjust its opacity. Use the eye to show or hide any layer without changing the selection.',
       colour: 'Each role names a purpose. The warm selection and cool focus colours remain independent.',
       type: 'Use expressive titles and quiet control labels. The bundled fonts cover Latin text. Other scripts use local fallbacks.'
     }
@@ -43,13 +46,16 @@ const guideWords = {
     art: 'Estampe', view: 'Vue',
     search: 'Rechercher', filter: 'Groupe de calques', all: 'Tous', show: 'Voir la sélection', reveal: 'Révéler la sélection',
     count: (n, total) => n ? n + ' sur ' + total : 'Aucun résultat',
+    opacity: 'Opacité', notation: 'Format de couleur', visibility: name => 'Visibilité du calque ' + name,
+    inPrint: 'Visible dans l’estampe enregistrée.', viewOnly: 'La grille reste hors de l’estampe.',
+    hidden: name => 'Affichez le calque ' + name + ' pour régler son opacité.',
     roles: 'Rôles visuels', pair: 'Polices',
     about: {
       buttons: 'Comparez trois façons de présenter la même commande. Réservez le bouton le plus visible à l’action principale.',
       switches: 'Modifiez un réglage immédiatement. Son libellé reste le même.',
       hints: 'Ajoutez une courte description à une commande qui porte déjà un nom clair.',
       precision: 'Déplacez le curseur, avancez par pas ou saisissez une valeur. Échap rétablit la valeur précédente.',
-      collection: 'Trouvez un calque et modifiez sa visibilité. Le filtre conserve la sélection.',
+      collection: 'Sélectionnez un calque pour régler son opacité. Cliquez sur l’œil pour afficher ou masquer un calque sans changer la sélection.',
       colour: 'Chaque rôle a un usage. La sélection et le focus utilisent des couleurs distinctes.',
       type: 'Associez des titres expressifs à des libellés discrets. Les polices fournies couvrent le latin. Les autres écritures utilisent les polices locales.'
     }
@@ -70,13 +76,16 @@ const guideWords = {
     art: 'اللوحة', view: 'العرض',
     search: 'بحث في الطبقات', filter: 'مجموعة الطبقات', all: 'الكل', show: 'عرض المحدد', reveal: 'إظهار المحدد',
     count: (n, total) => n ? n.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG') : 'لا توجد نتائج',
+    opacity: 'العتامة', notation: 'تنسيق اللون', visibility: name => 'إظهار طبقة ' + name,
+    inPrint: 'تظهر الطبقة في اللوحة المحفوظة.', viewOnly: 'لا تظهر الشبكة في اللوحة المحفوظة.',
+    hidden: name => 'أظهر طبقة ' + name + ' لضبط العتامة.',
     roles: 'أدوار الألوان', pair: 'تنسيق الخطوط',
     about: {
       buttons: 'قارن بين ثلاث طرق لعرض الأمر نفسه. استخدم الزر الأبرز للإجراء الرئيسي.',
       switches: 'تتغير الإعدادات فورًا ويبقى اسم المفتاح ثابتًا.',
       hints: 'أضف وصفًا موجزًا إلى عنصر تحكم يحمل اسمًا واضحًا.',
       precision: 'اسحب المؤشر أو غيّر القيمة بخطوات أو اكتبها. اضغط Escape أثناء التعديل لاستعادة القيمة السابقة.',
-      collection: 'ابحث عن طبقة ثم غيّر ظهورها. لا يغيّر البحث الطبقة المحددة.',
+      collection: 'حدّد طبقة لضبط عتامتها. استخدم رمز العين لإظهار أي طبقة أو إخفائها مع إبقاء التحديد.',
       colour: 'لكل لون غرض. يختلف لون التحديد عن لون التركيز.',
       type: 'استخدم عناوين بارزة وتسميات بسيطة. تدعم الخطوط المرفقة النص اللاتيني وتستخدم النصوص الأخرى خطوط النظام.'
     }

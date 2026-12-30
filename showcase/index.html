@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../controls/collection.css">
   <link rel="stylesheet" href="../controls/precision.css">
   <link rel="stylesheet" href="proof.css">
-  <link rel="stylesheet" href="picker.css">
+  <link rel="stylesheet" href="../controls/selection.css">
   <script defer src="../controls/collection.js"></script>
   <script defer src="../controls/precision.js"></script>
   <script defer src="../controls/actions.js"></script>
@@ -28,7 +28,7 @@
       Atelier <em data-copy="edition">Design system</em>
     </div>
     <label class="locale"><span data-copy="language">Language</span>
-      <select id="language">
+      <select class="at-select" id="language">
         <option value="en" lang="en">English</option>
         <option value="fr" lang="fr">Français</option>
         <option value="ar" lang="ar">العربية</option>
@@ -123,10 +123,25 @@
           <section data-page="collection" hidden>
             <h2 data-copy="layers"></h2>
             <div class="collection"></div>
-            <label class="at-switch"><span id="target"></span><input id="visible" type="checkbox" role="switch"></label>
+            <fieldset id="opacity">
+              <legend><span id="target"></span> · <span data-copy="opacity"></span></legend>
+              <div class="at-segments">
+                <label><input type="radio" name="opacity" value="25"><span></span></label>
+                <label><input type="radio" name="opacity" value="50"><span></span></label>
+                <label><input type="radio" name="opacity" value="100" checked><span></span></label>
+              </div>
+            </fieldset>
+            <p id="layerNote" role="status"></p>
           </section>
           <section data-page="colour" hidden>
             <h2 data-copy="roles"></h2>
+            <fieldset id="format">
+              <legend data-copy="notation"></legend>
+              <div class="at-segments">
+                <label><input type="radio" name="notation" value="hex" checked>Hex</label>
+                <label><input type="radio" name="notation" value="rgb">RGB</label>
+              </div>
+            </fieldset>
             <div id="palette"></div>
           </section>
           <section data-page="type" hidden>

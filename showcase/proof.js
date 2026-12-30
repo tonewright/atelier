@@ -32,6 +32,7 @@ const paper = byId('paper')
 let scale = 1
 let zoomPercent = 100
 let sunOffset = 0
+const opacity = { stars: 100, birds: 100, guides: 100 }
 
 function frame(next) {
   scale = next
@@ -57,9 +58,16 @@ function setZoom(next) {
   frame(next)
 }
 
+function applyOpacity() {
+  for (const layer of paper.querySelectorAll('[data-layer]')) {
+    layer.setAttribute('opacity', opacity[layer.dataset.layer] / 100)
+  }
+  paper.style.setProperty('--grid-opacity', opacity.guides / 100)
+}
 function draw() {
   paper.innerHTML = landscape({ stars: byId('stars').checked, birds: byId('birds').checked })
   paper.firstElementChild.setAttribute('aria-label', languages[language.value].image)
+  applyOpacity()
   moveSun(sunOffset)
   frame(scale)
 }

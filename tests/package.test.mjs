@@ -23,6 +23,7 @@ test('the preview is unpublished and contains only the reviewed entry points', (
     './collection': { types: './collection.d.ts', import: './collection.js' },
     './precision': { types: './precision.d.ts', import: './precision.js' },
     './precision.css': './precision.css',
+    './selection.css': './selection.css',
     './collection.css': './collection.css',
     './roles.css': './roles.css',
     './fonts.css': './fonts.css'
