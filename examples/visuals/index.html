@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunaria · Atelier</title>
+  <link rel="stylesheet" href="../../patterns/workspace/workspace.css">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="trials.css">
+  <script defer src="specimen.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <noscript>Enable JavaScript to explore the visual study.</noscript>
+  <main>
+    <header class="space">
+      <div class="brand">
+        <svg class="hairpin" viewBox="0 0 64 34" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M32 29Q27 11 8 6Q10 19 24 18Q14 27 22 29Q29 28 32 14Q35 28 42 29Q50 27 40 18Q54 19 56 6Q37 11 32 29ZM26 3L32 14L38 3"/>
+        </svg><b>Atelier</b><i></i><span>Visual studies</span>
+      </div>
+      <div class="row centre"><span class="diamond">✧</span><span id="chapter"></span><span class="diamond">✧</span></div>
+      <div class="row topTools">
+        <button id="review"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M10 3V17"/></svg><span>Compare</span></button>
+        <i></i>
+        <button id="options" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6H5M9 6H18M2 14H11M15 14H18"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Display</button>
+      </div>
+    </header>
+    <div class="floor">
+      <div class="backdrop"></div>
+      <svg class="halo" viewBox="-360 -360 720 720" aria-hidden="true"></svg>
+      <div class="left">
+        <div class="eyebrow">Specimen 01</div>
+        <h1>Lunaria</h1>
+        <nav aria-label="Scenes"></nav>
+      </div>
+      <div class="stage">
+        <div class="model reference" hidden>
+          <svg class="drawing" viewBox="-320 -264 640 554" role="img" aria-label="Reference moth"></svg>
+          <div class="tag">Reference</div>
+        </div>
+        <div class="model current">
+          <svg class="drawing" viewBox="-320 -264 640 554" role="img" aria-label="Working moth"></svg>
+          <div class="tag" hidden>Working copy</div>
+        </div>
+      </div>
+      <aside aria-label="Inspector"></aside>
+    </div>
+    <div class="scope" hidden>
+      <div class="transport">
+        <div class="eyebrow">Wing beat</div>
+        <div class="row"><button id="peak">First peak</button></div>
+        <p id="frame"></p>
+      </div>
+      <div class="chartBox">
+        <div class="space chartTitle">Deflection <span>Illustrative response</span></div>
+        <div class="chart">
+          <svg viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" fill="none" stroke="var(--gold)" stroke-width="2"/></svg>
+          <b></b><i></i>
+          <input id="scrub" aria-label="Sample frame" type="range" min="0" max="120" value="8">
+        </div>
+        <div class="space scale"><span>0.0 s</span><span>0.5 s</span><span>1.0 s</span><span>1.5 s</span><span>2.0 s</span></div>
+      </div>
+      <div class="distance"><output for="scrub"></output></div>
+    </div>
+    <footer>
+      <button id="reset">Reset study</button>
+      <div class="row centerTools" role="group" aria-label="Artwork lightness">
+        <button data-tone="natural">Original</button><button data-tone="light">Light</button><button data-tone="dark">Dark</button>
+      </div>
+      <div class="row rightTools"><button id="baseline" aria-pressed="false" disabled>Show baseline</button></div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="dialogTitle">
+    <form method="dialog">
+      <div class="space"><div class="eyebrow">Display</div><button value="close" aria-label="Close display settings">✕</button></div>
+      <h2 id="dialogTitle">Test a variation</h2>
+      <label>Typeface <select id="type"><option value="pair">Newsreader + Plex</option><option value="single">Plex only</option><option value="fallback">System fallback</option></select></label>
+      <label>Spacing <select id="density"><option value="regular">Regular</option><option value="compact">Compact</option></select></label>
+      <label>Labels <select id="labels"><option value="regular">Regular</option><option value="long">Long</option></select></label>
+      <label>Overlay <select id="surface"><option value="auto">Follow system</option><option value="solid">Solid</option></select></label>
+      <label>UI motion <select id="motion"><option value="auto">Follow system</option><option value="reduced">Reduced</option></select></label>
+      <p class="note">Show baseline switches off the trial settings, keeping the scene and artwork fixed.</p>
+      <div class="space thin"><button type="button" id="defaults">Restore display</button><button class="done" value="done">Done</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

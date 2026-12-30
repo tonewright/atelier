@@ -28,7 +28,7 @@ Atelier is Tonewright's public design system for creative tools. Read the [desig
 
 - **One subject, one implementation.** Keep a rule with the code that owns it. Derive examples and generated files from that source. Review a replacement for old callers and remove obsolete copies in the same change.
 - **Keep modules small.** Split a source file by responsibility before it exceeds 500 lines of code, excluding blanks and comments. Include tests and styles. Generated files belong with their generator. Avoid cycles and catch-all modules named `common`, `util`, `helpers` or `misc`.
-- **Keep dependencies deliberate.** Use the toolchain documented in [Contributing](CONTRIBUTING.md). Check an existing dependency before adding another. Explain its purpose, licence, public cost and alternative. Local checks need only Git and Node.js.
+- **Keep dependencies deliberate.** Use the toolchain documented in [Contributing](CONTRIBUTING.md). Check an existing dependency before adding another. Explain its purpose, licence, public cost and alternative. The default checks need only Git and Node.js. See the [visual study](docs/studies/visuals.md#reproduce-the-checks) for the optional browser check.
 - **Licence.** Project contributions use [GPL-3.0-or-later](LICENSE). Keep applicable notices. Link to third-party examples. Publish only original material or assets cleared for the proposed use.
 
 ### Code
@@ -76,7 +76,7 @@ Write for designers, engineers and artists who have never seen another Tonewrigh
 | [Design brief](DESIGN.md) | Principles, trade-offs and signals that a design failed |
 | [Research](docs/research/README.md) | Source, observation, interpretation, limits and a question to test |
 | [Decisions](DECISIONS.md) | Current owner, standing, alternatives and consequences |
-| [Studies](docs/studies/continuity.md) | Reproducible inputs, what varies, what stays fixed and what remains unknown |
+| [Fold](docs/studies/continuity.md) and [desktop studies](docs/studies/visuals.md) | Reproducible inputs, what varies, what stays fixed and what remains unknown |
 | [Evaluation](docs/evaluation.md) | Task, conditions, observable outcomes and missing coverage |
 | [Roadmap](ROADMAP.md) | Future scope and evidence needed to proceed |
 

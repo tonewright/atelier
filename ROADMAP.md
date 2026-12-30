@@ -15,7 +15,9 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-A1 is in progress. Start with the [founding principles](DESIGN.md), [foundations](docs/foundations.md) and [interactive study](examples/fold/index.html). The [comparison protocol](docs/decisions/003-visual-baseline.md) defines how to preserve an existing workspace during a change. The interaction study exercises one value and a simulated host. It does not complete the input milestone or either application pilot.
+A2 is ready for visual review. The [desktop study](docs/studies/visuals.md) applies the [foundations](docs/foundations.md) to six scenes at five sizes. Its display alternatives remain local to the example. Follow the [comparison protocol](docs/decisions/003-visual-baseline.md) for a workspace change.
+
+A3 will examine input and recovery. The [fold example](examples/fold/index.html) already exercises one value against a simulated host. Focus transfer, device coverage and control ownership still need evaluation.
 
 ## Questions before expanding the system
 
