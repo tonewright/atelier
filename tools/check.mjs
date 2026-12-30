@@ -16,7 +16,7 @@ const sources = new Set()
 const read = file => readFileSync(file, 'utf8')
 
 for (const path of paths) {
-  const body = path.endsWith('.woff2') ? '' : read(path)
+  const body = /\.(woff2|png)$/.test(path) ? '' : read(path)
   for (const issue of publicationIssues(path, body)) errors.push(path + ' contains a ' + issue)
   const assets = assetReferences(path, body)
   for (const asset of assets) {
@@ -57,7 +57,7 @@ for (const document of reachable) {
   for (const link of links.get(document) ?? []) reachable.add(link)
 }
 for (const path of paths) {
-  if (/\.(md|svg|html|woff2|css|js)$/.test(path) && !reachable.has(path)) errors.push(`No route to ${path}`)
+  if (/\.(md|svg|png|html|woff2|css|js)$/.test(path) && !reachable.has(path)) errors.push(`No route to ${path}`)
 }
 for (const path of ['README.md', 'LICENSE', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'DECISIONS.md', 'CONTRIBUTING.md', 'SECURITY.md']) {
   if (!paths.has(path)) errors.push(`Missing ${path}`)

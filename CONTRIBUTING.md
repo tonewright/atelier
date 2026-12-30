@@ -32,6 +32,8 @@ For a foundation change, edit [the token source](foundations/roles.tokens.json),
 
 For a workspace refactor, [compare all affected views](docs/decisions/003-visual-baseline.md) with the same inputs before and after the change. Use a reproducible public example in the pull request. Document the environments you checked and any missing coverage.
 
+For changes to the visual study, use the [scene matrix](docs/studies/visuals.md) and record the viewport and display settings. An optional [browser check](docs/studies/visuals.md#reproduce-the-checks) exercises the matrix with Chrome.
+
 ## Open a pull request
 
 - Use a short descriptive branch such as `docs/compare-views`. Keep one reviewable change together.
