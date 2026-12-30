@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { checkRecipes } from './recipes.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -9,6 +10,7 @@ export async function checkBrowser(folder) {
   const read = name => readFileSync(join(folder, name), 'utf8')
   const browser = await chromium.launch({ channel: 'chrome' })
   try {
+    await checkRecipes(browser, folder)
     const page = await browser.newPage({ offline: true })
     const errors = []
     page.on('pageerror', e => errors.push(e.message))

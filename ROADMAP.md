@@ -62,7 +62,7 @@ Use the [localization study](docs/studies/localization.md) to give hosts control
 
 ### A7.5 · Documentation
 
-Expand the existing showcase with usage guidance, alternatives, keyboard behaviour and integration recipes alongside its live controls and markup. Preserve a short path from the README to a working example.
+Maintain [usage guidance, keyboard exercises and tested recipes](docs/studies/guide.md) alongside the live controls and markup. Preserve a short path from the README to a working example.
 
 **Exit evidence.** A newcomer can reproduce an edit, handle failure and integrate a control from the published instructions alone. Check links, example code, accessibility, asset rights and public wording.
 

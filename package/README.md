@@ -10,6 +10,19 @@ From the repository root, run `node tools/package.mjs`. Change into the printed 
 npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.0.0-preview.0.tgz
 ```
 
+For the examples below, use a browser project with a bundler that handles CSS imports. Place the HTML in the body and load the JavaScript from a module after it. Use one example per page. The [showcase](https://github.com/tonewright/atelier/tree/main/showcase) includes the style imports with each example.
+
+## Pair typefaces
+
+Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/fonts.css`. Reserve the display face for a short title. Use the label face for controls and readings.
+
+```html
+<article style="background:var(--surface-panel);color:var(--text-main);padding:2rem">
+  <h2 style="font:italic 400 2.25rem var(--face-title)">Moonrise</h2>
+  <p style="font:1rem var(--face-label)">Ink on paper · 24 × 30 cm</p>
+</article>
+```
+
 ## Choose an action
 
 Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/actions.css`. Native buttons and switches need no JavaScript binding. Use an outline by default, `at-quiet` for a subtle fill without a visible border, or `at-primary` for the main action. Add `at-icon` for a square icon button.
@@ -132,7 +145,11 @@ Match the formatter’s precision to the available steps. While bound, the input
 
 ## Find a part
 
-Mount on an empty `<div class="collection"></div>`. Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/collection.css`. Add `@tonewright/atelier/selection.css` for the styled group filter and `@tonewright/atelier/fonts.css` for the bundled Latin fonts. The roles apply to the document root. The host supplies the surrounding surface.
+Mount on an empty container. Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/collection.css`. Add `@tonewright/atelier/selection.css` for the styled group filter and `@tonewright/atelier/fonts.css` for the bundled Latin fonts. The roles apply to the document root. The host supplies the surrounding surface.
+
+```html
+<div class="collection"></div>
+```
 
 ```js
 import { bindCollection } from '@tonewright/atelier/collection'
@@ -273,6 +290,7 @@ Load `@tonewright/atelier/roles.css`, `@tonewright/atelier/actions.css` and `@to
       </form>
     </dialog>
   </div>
+  <output id="result">Guide 1</output>
 </section>
 ```
 
@@ -301,6 +319,13 @@ function mountGuides(root, { previous, next, clear }) {
     toolbar.destroy()
   }
 }
+
+const result = document.querySelector('#result')
+const unmount = mountGuides(document.querySelector('.at-inspector'), {
+  previous() { result.value = 'Guide 1' },
+  next() { result.value = 'Guide 2' },
+  clear() { result.value = 'Guides cleared' }
+})
 ```
 
 Call `mountGuides` with the section and your command handlers. Call the returned function before removing it. Use a fixed set of direct button children for the horizontal toolbar. Disable or hide unavailable buttons with native attributes. Left and Right follow the document direction. Home and End reach the first and last available actions.
@@ -318,6 +343,7 @@ Load `@tonewright/atelier/roles.css`, `@tonewright/atelier/actions.css` and `@to
   <button type="button" class="at-button at-compare" aria-describedby="ref">Compare</button>
   <span id="ref">Reference · Even</span>
   <div class="at-timeline"></div>
+  <output id="distance"></output>
 </section>
 ```
 
@@ -353,6 +379,10 @@ function mountMotion(scope, draw) {
   draw(samples[frame])
   return () => { comparison.destroy(); timeline.destroy() }
 }
+
+const unmount = mountMotion(document.querySelector('section'), fraction => {
+  document.querySelector('#distance').value = Math.round(fraction * 100) + '%'
+})
 ```
 
 Pass the section and a function that draws the subject at a fraction of its travel. Call the returned function before removing the section. A timeline can also stand alone.

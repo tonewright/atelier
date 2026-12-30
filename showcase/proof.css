@@ -168,6 +168,27 @@ legend { padding: 0; margin-block-end: 10px; }
   .collection .filters select { width: 100%; }
   .collection .filters input { flex: auto; }
 }
+#notes { margin-top: 1.5rem; border-top: 1px solid var(--surface-line); padding-top: 2rem; }
+#notes .columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+#liveCode { margin-top: 2rem; }
+#liveCode, #notes h2 { font-size: 1.75rem; margin-bottom: .6rem; }
+#notes p { max-width: 60ch; color: var(--text-quiet); line-height: 1.6; }
+#recipe p, #recipe [role=region] { margin-top: 1rem; }
+#recipe [role=region] {
+  background: var(--surface-panel);
+  border-radius: 12px;
+  padding: 1rem;
+  white-space: pre;
+  overflow: auto;
+  line-height: 1.6;
+}
+#recipe [role=region]:focus-visible { outline: 2px solid var(--state-focus); outline-offset: 3px; }
+
 summary { color: var(--gold); cursor: pointer; width: fit-content; }
 pre { overflow: auto; padding: 24px; border-radius: 12px; background: var(--surface-panel); }
 :lang(ar) { letter-spacing: normal; }
