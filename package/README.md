@@ -1,16 +1,16 @@
-# Atelier · Local preview
+# Atelier · 0.1.0-rc.1
 
-Experimental controls for creative editors. The package is for local evaluation. It has no runtime dependencies or compatibility guarantee.
+Experimental controls for creative editors. This prerelease has no runtime dependencies. Pin the exact archive while evaluating it. See [release and migration guidance](https://github.com/tonewright/atelier/blob/v0.1.0-rc.1/docs/releases.md).
 
 ## Try the preview
 
-From the repository root, run `node tools/package.mjs`. Change into the printed directory and run `npm pack --ignore-scripts --offline --pack-destination ..`. Copy the resulting archive from `dist/` into a disposable browser project and install it there.
+Use the package asset from the matching GitHub prerelease or build it from source. From the repository root, run `node tools/package.mjs`. Change into the printed directory and run `npm pack --ignore-scripts --offline --pack-destination ..`. Copy the resulting archive from `dist/` into a disposable browser project and install it there.
 
 ```sh
-npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.0.0-preview.0.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.1.0-rc.1.tgz
 ```
 
-For the examples below, use a browser project with a bundler that handles CSS imports. Place the HTML in the body and load the JavaScript from a module after it. Use one example per page. The [showcase](https://github.com/tonewright/atelier/tree/main/showcase) includes the style imports with each example.
+For the examples below, use a browser project with a bundler that handles CSS imports. Place the HTML in the body and load the JavaScript from a module after it. Use one example per page. The [showcase](https://github.com/tonewright/atelier/tree/v0.1.0-rc.1/showcase) includes the style imports with each example.
 
 ## Pair typefaces
 
@@ -172,7 +172,7 @@ Match the formatter’s precision to the available steps. While bound, the input
 
 ## Find a part
 
-Mount on an empty container. Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/collection.css`. Add `@tonewright/atelier/selection.css` for the styled group filter and `@tonewright/atelier/fonts.css` for the bundled Latin fonts. The roles apply to the document root. The host supplies the surrounding surface.
+Mount on an empty container. The binding scopes its styles with `data-at-collection` and releases it on destroy. Use a class of your choice to find the container. Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/collection.css`. Add `@tonewright/atelier/selection.css` for the styled group filter and `@tonewright/atelier/fonts.css` for the bundled Latin fonts. The roles apply to the document root. The host supplies the surrounding surface.
 
 ```html
 <div class="collection"></div>

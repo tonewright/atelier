@@ -63,7 +63,7 @@ try {
 
   await filter.selectOption('Print')
   await search.fill('nothing')
-  assert.equal(await el('.choices button:visible').count(), 0)
+  assert.equal(await el('.at-choices button:visible').count(), 0)
   assert.equal(await target(), 'Birds')
   await button('Reveal selected').click()
   assert.equal(await search.inputValue(), '')

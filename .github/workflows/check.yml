@@ -36,6 +36,9 @@ jobs:
       - name: Verify the packed preview in a clean consumer
         working-directory: tests/consumer
         run: npm test
+      - name: Rehearse upgrade and rollback
+        working-directory: tests/consumer
+        run: npm run rehearse
       - name: Check controls in Chrome
         if: runner.os == 'Linux'
         run: |

@@ -2,7 +2,8 @@
   "name": "atelier-consumer-check",
   "private": true,
   "scripts": {
-    "test": "node verify.mjs"
+    "test": "node verify.mjs",
+    "rehearse": "node rehearse.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3"

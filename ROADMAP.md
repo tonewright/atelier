@@ -15,7 +15,7 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) added inspectors, toolbars, popovers and dialogs. [A7.2f](docs/studies/time.md) added timelines, playback and comparison. [A7.3](docs/studies/accessibility.md) checked editing and recovery in two engines. Screen reader and physical device trials remain open. [A7.4](docs/studies/localization.md) covers regional entry and recovery. The [A7.5 showcase](docs/studies/guide.md) includes tested recipes. [A7.6 checks](docs/studies/quality.md) compare full captures and time a preview. [A7.7](docs/studies/integration.md) adds an adapter path for existing widgets. No version has been released.
+[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) added inspectors, toolbars, popovers and dialogs. [A7.2f](docs/studies/time.md) added timelines, playback and comparison. [A7.3](docs/studies/accessibility.md) checked editing and recovery in two engines. Screen reader and physical device trials remain open. [A7.4](docs/studies/localization.md) covers regional entry and recovery. The [A7.5 showcase](docs/studies/guide.md) includes tested recipes. [A7.6 checks](docs/studies/quality.md) compare full captures and time a preview. [A7.7](docs/studies/integration.md) adds an adapter path for existing widgets. [A7.8](docs/releases.md) defines the release process for the [first candidate](CHANGELOG.md).
 
 The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Retain these earlier studies for regression checks. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
@@ -80,7 +80,7 @@ Use the [gesture integration](docs/studies/integration.md) to adopt the package 
 
 ### A7.8 · Release
 
-Define versioning, compatibility, deprecation and migration policy. Rehearse the release from a clean checkout. Review the exact archive, source revision, licence notices, changelog, known limitations and recovery procedure.
+Apply the [versioning, compatibility, deprecation and migration policy](docs/releases.md). Rehearse the release from a clean checkout. Review the exact archive, source revision, licence notices, changelog, known limitations and recovery procedure.
 
 **Exit evidence.** Install, upgrade and roll back the packed candidate in a clean consumer. Verify release checks and review the publication contents before tagging. Confirm the distributed files match the tested artifact after publication.
 

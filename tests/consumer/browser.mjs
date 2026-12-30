@@ -99,10 +99,20 @@ export async function checkBrowser(folder) {
         describe: (state, n) => state + ' ' + n
       })
     }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js'), read('surfaces.js'), read('time.js'), read('numbers.js')])
+    assert.deepEqual(await page.evaluate(() => {
+      const other = document.createElement('div')
+      other.className = 'collection'
+      other.innerHTML = '<div class="filters"></div>'
+      document.body.append(other)
+      const actual = [getComputedStyle(other).containerType, getComputedStyle(other.firstChild).display,
+        getComputedStyle(document.querySelector('[data-at-collection]')).containerType]
+      other.remove()
+      return actual
+    }), ['normal', 'block', 'inline-size'])
     const search = page.getByRole('searchbox', { name: 'Find parts' })
     await search.fill('moon')
     await search.press('Enter')
-    assert.equal(await page.locator('.choices [aria-pressed=true]').textContent(), 'Moon')
+    assert.equal(await page.locator('.at-choices [aria-pressed=true]').textContent(), 'Moon')
     await search.fill('')
     const pin = page.getByRole('button', { name: 'Pin dial' })
     await pin.click()
@@ -130,6 +140,7 @@ export async function checkBrowser(folder) {
       return window.pinned
     }), null)
     assert.equal(await page.locator('.collection > *').count(), 0)
+    assert.equal(await page.locator('[data-at-collection]').count(), 0)
     await page.getByRole('slider', { name: 'Angle' }).focus()
     await page.keyboard.down('ArrowRight')
     const result = () => page.locator('output').textContent()
@@ -140,6 +151,17 @@ export async function checkBrowser(folder) {
     const field = page.getByRole('spinbutton', { name: 'Degrees' })
     await field.fill('25')
     await field.press('Enter')
+    await page.evaluate(() => {
+      window.dismissals = 0
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !e.defaultPrevented) window.dismissals++
+      })
+    })
+    await field.fill('30')
+    await field.press('Escape')
+    assert.equal(await page.evaluate(() => window.dismissals), 0)
+    await field.press('Escape')
+    assert.equal(await page.evaluate(() => window.dismissals), 1)
     await field.fill('95')
     assert.equal(await field.getAttribute('aria-invalid'), 'true')
     assert.equal(await result(), '25')

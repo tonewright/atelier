@@ -134,7 +134,9 @@ function bindPrecisionField(field, host, { explicit = false, numbers } = {}) {
   listen('input', e => { if (!e.isComposing) preview() })
   listen('compositionend', preview)
   listen('keydown', e => {
-    if (e.isComposing || (e.key !== 'Escape' && e.key !== 'Enter')) return
+    if (e.defaultPrevented || e.isComposing || (e.key !== 'Escape' && e.key !== 'Enter')) return
+    // A surrounding dialog owns Escape when there is no inline draft.
+    if (!explicit && !dirty && e.key === 'Escape') return
     e.preventDefault()
     e.stopPropagation()
     if (e.key === 'Escape') cancel()
