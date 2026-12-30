@@ -6,23 +6,8 @@
   --face-workspace: system-ui, sans-serif;
   --face-title: Georgia, serif;
 }
-:root[data-density=compact] nav { gap: 2px; margin-top: 24px; }
-:root[data-density=compact] nav .chapter { height: 34px; font-size: 16px; }
-:root[data-density=compact] aside .group:not(.compact) { gap: 10px; }
-:root[data-density=compact] aside .stat { min-height: 30px; }
-:root[data-density=compact] aside .group .room { height: 34px; min-height: 34px; }
 :root[data-labels=long] h1 { font-size: clamp(32px, 3.65vw, 64px); }
-:root[data-surface=solid] {
-  --floating: var(--surface-panel);
-  --media: var(--surface-canvas);
-  --marker: #33302b;
-}
-:root[data-surface=solid] .floor aside { background: var(--surface-panel); border-radius: 8px; box-shadow: 0 0 0 8px var(--surface-panel); }
 :root[data-motion=reduced] * { transition: none; animation: none; }
 @media (prefers-reduced-motion: reduce) {
   :root :is(main, dialog) * { transition: none; animation: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root { --floating: var(--surface-panel); --media: var(--surface-canvas); --marker: #33302b; }
-  .floor aside { background: var(--surface-panel); border-radius: 8px; box-shadow: 0 0 0 8px var(--surface-panel); }
 }

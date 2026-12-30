@@ -23,7 +23,7 @@ const display = async settings => {
   for (const [name, value] of Object.entries(settings)) {
     await page.locator('#' + name).selectOption(value)
   }
-  await page.locator('.done').click()
+  await page.locator('#display .done').click()
 }
 
 async function checkFit(label) {
@@ -57,6 +57,19 @@ try {
     await page.mouse.move(0, 0)
     await page.screenshot({ path: '.local/lunaria.png', animations: 'disabled' })
   }
+  const chapterHeight = () => page.locator('nav .chapter').first().evaluate(el => el.offsetHeight)
+  const surface = () => page.locator('aside').evaluate(el => getComputedStyle(el).backgroundColor)
+  const regular = await chapterHeight()
+  const automatic = await surface()
+  assert.match(await page.locator('h1').evaluate(el => getComputedStyle(el).fontFamily), /Newsreader/)
+  assert.equal(await page.locator('html').getAttribute('data-density'), 'regular')
+  assert.equal(await page.locator('html').getAttribute('data-surface'), 'auto')
+  await display({ density: 'compact' })
+  assert.ok(await chapterHeight() < regular)
+  assert.equal(await surface(), automatic)
+  await display({ density: 'regular', surface: 'solid' })
+  assert.equal(await chapterHeight(), regular)
+  assert.equal(await surface(), 'rgb(21, 23, 30)')
   const trials = { type: 'fallback', labels: 'long', surface: 'solid', motion: 'reduced', density: 'compact' }
   for (const [width, height] of [[860,700],[1000,700],[1280,800],[1440,906],[1920,1080]]) {
     await page.setViewportSize({ width, height })

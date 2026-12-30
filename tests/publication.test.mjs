@@ -31,6 +31,9 @@ test('resolve nested document assets and reject network imports', () => {
 })
 
 test('keep foundations independent and examples downstream of patterns', () => {
+  assert.ok(dependencyAllowed('controls/field.css', 'foundations/fonts.css'))
+  assert.ok(!dependencyAllowed('controls/field.css', 'examples/fold/study.css'))
+  assert.ok(!dependencyAllowed('controls/field.css', 'patterns/frame.css'))
   assert.ok(dependencyAllowed('patterns/frame.css', 'foundations/fonts.css'))
   assert.ok(!dependencyAllowed('foundations/fonts.css', 'patterns/frame.css'))
   assert.ok(!dependencyAllowed('patterns/frame.css', 'examples/fold/study.css'))

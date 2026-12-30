@@ -6,7 +6,9 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 **Keep the work in sight. Make every edit easy to question.** An artist should be able to inspect a seam, change how it moves and compare the result without losing the seam, the frame or the original.
 
-**A2 · Visual studies.** Open [Lunaria](examples/visuals/index.html) from a local checkout to compare type, spacing, surfaces and motion across six desktop scenes. The [study guide](docs/studies/visuals.md) includes the measured results. Both examples work offline without a build step. There is no installable library yet.
+**A3 · Precision input.** Open [Lunaria](examples/visuals/index.html) from a local checkout. Choose **Physics**, select **600 ms** and type **750**. Watch the curve change, then press Escape to recover the original. Try the [same gesture](docs/decisions/004-precision-input.md) with a signed angle in **Lighting**.
+
+The [visual study](docs/studies/visuals.md) covers six desktop scenes. Open **Display** to try compact spacing or a solid inspector independently. Both examples work offline without a build step. There is no installable library yet.
 
 [Design philosophy](DESIGN.md) · [Research](docs/research/README.md) · [Decisions](DECISIONS.md) · [Roadmap](ROADMAP.md)
 

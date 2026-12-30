@@ -15,9 +15,9 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-A2 is ready for visual review. The [desktop study](docs/studies/visuals.md) applies the [foundations](docs/foundations.md) to six scenes at five sizes. Its display alternatives remain local to the example. Follow the [comparison protocol](docs/decisions/003-visual-baseline.md) for a workspace change.
+A3 is ready for interaction review. [Precision input](docs/decisions/004-precision-input.md) connects the fold's delayed and rejected edits to the same gestures used for angles, timing and damping in [Lunaria](docs/studies/visuals.md). The [desktop defaults](docs/foundations.md#workspace-preferences) preserve the A2 typography and spacing.
 
-A3 will examine input and recovery. The [fold example](examples/fold/index.html) already exercises one value against a simulated host. Focus transfer, device coverage and control ownership still need evaluation.
+Before expanding to A4, evaluate whether people find exact entry, understand when a held key commits and can recover an interrupted edit. Check physical touch, pen and assistive technology alongside the automated browser exercises. Follow the [comparison protocol](docs/decisions/003-visual-baseline.md) for a workspace change.
 
 ## Questions before expanding the system
 

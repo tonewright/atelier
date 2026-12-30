@@ -38,6 +38,7 @@ export function assetReferences(path, body) {
 
 export function dependencyAllowed(from, to) {
   if (from.startsWith('foundations/')) return to.startsWith('foundations/')
+  if (from.startsWith('controls/')) return /^(controls|foundations)\//.test(to)
   if (from.startsWith('patterns/')) return /^(patterns|foundations)\//.test(to)
   return true
 }

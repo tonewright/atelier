@@ -37,13 +37,19 @@ nav button.chapter { min-height: 0; }
 .left h1 { overflow-wrap: anywhere; padding-right: .08em; }
 .jump button { padding-left: 0; }
 .jump span { font-size: 19px; }
-footer > button { justify-self: start; }
+.historyTools { justify-self: start; }
+#history button { padding: 0 7px; }
 dialog { width: min(460px, 94vw); }
 dialog label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 select { background: var(--surface-panel); color: var(--ink); border: 1px solid var(--surface-border); width: 60%; }
 dialog .note { margin-block: 20px; }
 .value { display: grid; gap: 10px; font-weight: 500; }
-.value output { color: var(--muted); font-weight: 400; font-size: 14px; font-variant-numeric: tabular-nums; }
+.value .reading {
+  position: relative; min-height: 0; min-width: 24px; padding: 0; justify-content: flex-end;
+  color: var(--muted); font: 400 14px/1.35 var(--face-workspace); font-variant-numeric: tabular-nums;
+}
+.reading::after { content: ""; position: absolute; inset: -4px 0; }
+.value .reading:is(:hover, :focus-visible) { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 input { accent-color: var(--gold); width: 100%; margin: 0; min-height: 26px; cursor: pointer; }
 .chart input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: ew-resize; }
 .chart b, .chart i { pointer-events: none; }
@@ -119,4 +125,36 @@ input { accent-color: var(--gold); width: 100%; margin: 0; min-height: 26px; cur
   button:focus-visible, select:focus-visible, input:focus-visible, .chart:focus-within { outline-color: Highlight; }
   button[aria-pressed=true], button[aria-current=true] { border: 2px solid Highlight; }
   .sample, .drawing, .chart { forced-color-adjust: none; }
+}
+
+/* Keep the subject visible while entering an exact value. */
+#exact {
+  width: clamp(264px, 24vw, 340px); margin: auto min(2.4vw, 60px) auto auto;
+  background: var(--surface-panel); color: var(--ink);
+}
+#exact::backdrop { backdrop-filter: none; background: rgb(0 0 0 / 12%); }
+#exact h2 { font-size: 34px; margin: 14px 0 24px; }
+#exact .entryRow { justify-content: space-between; gap: 8px; }
+#exact .entryRow button {
+  border: 1px solid var(--surface-border); width: 40px; min-height: 40px; font-size: 22px;
+}
+#exact .digits { color: var(--gold); align-items: baseline; gap: 12px; font: 24px var(--face-title); }
+#precise {
+  width: 5ch; min-width: 0; padding: 0; text-align: right; cursor: text;
+  appearance: textfield; border: 0; border-bottom: 1px solid var(--gold);
+  color: inherit; background: transparent; font: 44px/1.2 var(--face-title); font-variant-numeric: tabular-nums;
+}
+#precise::-webkit-inner-spin-button { appearance: none; }
+#entryMessage { text-align: center; }
+#entryMessage.error { color: var(--state-failure); }
+body:has(#exact[open]) aside { opacity: 0; }
+@media (max-width: 1330px) {
+  #exact { padding: 16px; }
+  #precise { font-size: 34px; }
+  #exact .digits { font-size: 19px; gap: 8px; }
+  #exact .entryRow button { width: 34px; padding: 0; }
+}
+@media (max-width: 975px) {
+  #exact { width: 248px; margin-right: 1.8vw; padding: 14px; }
+  #precise { font-size: 32px; }
 }

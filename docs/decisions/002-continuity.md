@@ -1,6 +1,6 @@
 # 002. Keep the edit attached to its subject
 
-**Standing** Proposal for evaluation.
+**Standing** Proposal for evaluation. [Decision 004](004-precision-input.md) tests the single-value case. Changes of document and selection remain open.
 
 ## Problem
 
@@ -26,7 +26,7 @@ A reference has a name, a source revision and a declared comparison variable. Th
 ## Questions that remain
 
 - Does automatic cancellation on selection change cost more work than a prompt for multi-field edits?
-- Should a keyboard sequence commit on each step or when the value field loses focus? How can the user tell?
+- Can someone predict how many steps Undo will reverse after holding a direction key?
 - Does retaining the camera confuse people moving from surface inspection to full-body motion?
 
 Evaluate the [fold scenario](../studies/continuity.md) before turning these proposals into an API.
