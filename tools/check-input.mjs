@@ -62,6 +62,22 @@ async function testFold() {
   await el('undo').click()
   await pictured(41)
 
+  // A new drag must not become the value submitted by the field on blur.
+  await el('number').fill('59')
+  const point = await page.locator('#working svg').evaluate(svg => {
+    const { x, y } = new DOMPoint(50, 150).matrixTransform(svg.getScreenCTM())
+    return { x, y }
+  })
+  await page.mouse.move(point.x, point.y)
+  await page.mouse.down()
+  await page.mouse.move(point.x + 40, point.y)
+  assert.notEqual(await el('visibleAngle').textContent(), '59°')
+  await page.keyboard.press('Escape')
+  await page.mouse.up()
+  await pictured(59)
+  await el('undo').click()
+  await pictured(41)
+
   await page.clock.install()
   await el('response').selectOption('slow')
   await el('plus').click()

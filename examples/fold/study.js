@@ -113,6 +113,9 @@ diagram.onpointerdown = e => {
   if (e.button !== 0 || !e.isPrimary || direct !== null) return
   const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(diagram.getScreenCTM().inverse())
   if (p.x < -15 || p.y < -15) return
+  // Finish the previous control before the drawing replaces its preview.
+  // Native blur would otherwise run after this pointerdown handler.
+  if ([field, angle].includes(document.activeElement)) document.activeElement.blur()
   direct = e.pointerId
   diagram.setPointerCapture(direct)
   point(e)
