@@ -15,9 +15,9 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-[A7.2a](docs/studies/actions.md) is in review. It adds actions, switches and hints to the [experimental package](docs/decisions/005-package.md). No version has been released.
+[A7.2a](docs/studies/actions.md) is in review. It adds actions, switches and hints to the [experimental package](docs/decisions/005-package.md). The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
 
-The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Keep the two examples as independent test cases. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
+The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Retain these earlier studies for regression checks. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
 ## A7 · From studies to a supported release
 
@@ -31,7 +31,7 @@ Define the package boundary, explicit imports, TypeScript contracts and dependen
 
 ### A7.2 · Purpose-built controls
 
-Start with commands and state, then precision and selection. Each phase lists candidates. Keep a control in its example until it solves a demonstrated task in two contexts. Drop it if a simpler native control already meets the need.
+Start with commands and state, then precision and selection. Each phase lists candidates. Extend the showcase for each control. Demonstrate two uses in that guide or an existing workflow. Drop it if a simpler native control already meets the need.
 
 **From the first change.** Every control ships with accessible semantics, keyboard and pointer behaviour, localized content, usage and recovery documentation, and tests for those promises. Cover focus return, text enlargement, right-to-left layout, disabled states and teardown where applicable. Name gaps in manual coverage. A7.3 and A7.4 verify whole workflows across platforms and languages. See the [control guide](docs/controls.md) for the review criteria.
 
@@ -46,7 +46,7 @@ Start with commands and state, then precision and selection. Each phase lists ca
 
 **Further candidates.** Assess scrubbing, vector fields, range sliders and angle dials against the value controls. Consider trees and preset pickers for larger collections, texture wells, gradients and material previews for appearance, and curve editors, keyframe tracks and bookmark strips for motion. Require a separate use case before expanding a phase.
 
-**Exit evidence.** Each candidate has a runnable example, a documented simpler alternative and tests for its supported states, including interruption and recovery. The host owns the document and its history.
+**Exit evidence.** Each candidate has a working section in the showcase, a documented simpler alternative and tests for its supported states, including interruption and recovery. The host owns the document and its history.
 
 ### A7.3 · Accessibility
 
@@ -62,7 +62,7 @@ Give hosts control over complete messages, plural forms, number formats and unit
 
 ### A7.5 · Documentation
 
-Create an interactive guide with live examples, source, usage guidance, alternatives, keyboard behaviour and integration recipes. Preserve a short path from the README to a working example.
+Expand the existing showcase with usage guidance, alternatives, keyboard behaviour and integration recipes alongside its live controls and markup. Preserve a short path from the README to a working example.
 
 **Exit evidence.** A newcomer can reproduce an edit, handle failure and integrate a control from the published instructions alone. Check links, example code, accessibility, asset rights and public wording.
 
