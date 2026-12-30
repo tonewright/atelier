@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 const pages = [...document.querySelectorAll('[data-page]')]
-const words = () => ({ ...guideWords[language.value], ...workspaceWords[language.value] })
+const words = () => ({ ...guideWords[language.value], ...workspaceWords[language.value], ...motionWords[language.value] })
 let selected = 'stars'
 let current
 
@@ -11,6 +11,7 @@ function showPage(moveFocus = false) {
   if (!colourPage) picker.cancel()
   byId('roles').hidden = !colourPage
   showInspector(current.dataset.page === 'workspace')
+  showTime(current.dataset.page === 'time')
   for (const panel of pages) panel.hidden = panel !== current
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash.slice(1) === current.dataset.page) link.setAttribute('aria-current', 'page')
@@ -145,6 +146,7 @@ const details = document.querySelector('details')
 function showMarkup() {
   if (!details.open) return
   const sample = current.cloneNode(true)
+  if (current.dataset.page === 'time') sample.append(byId('timeBar').cloneNode(true))
   for (const node of sample.querySelectorAll('[data-copy]')) node.removeAttribute('data-copy')
   for (const input of sample.querySelectorAll('input')) {
     if (input.type === 'checkbox' || input.type === 'radio') input.toggleAttribute('checked', input.checked)

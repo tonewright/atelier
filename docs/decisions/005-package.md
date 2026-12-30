@@ -18,11 +18,13 @@ Offer one package, `@tonewright/atelier`, with explicit entry points. A host sho
 | `/roles.css` | Visual roles on the document root | Decide where the global variables belong |
 | `/surfaces` | [Toolbar and surface bindings](../../package/surfaces.d.ts) | Name the controls, provide native triggers and surfaces, handle commands and destroy bindings. |
 | `/surfaces.css` | Inspector, toolbar, popover and dialog styles | Load roles and action styles first. Place the inspector beside the work. |
+| `/time` | [Timeline and comparison bindings](../../package/time.d.ts) | Own the frame and reference, supply samples and labels, draw the result and destroy both bindings. |
+| `/time.css` | Transport, trace and comparison states | Load roles and action styles first. Supply a dedicated timeline container and comparison button. |
 | `/selection.css` | Segmented radio groups and native selects | Load the roles first. Supply a legend, labels, unique group names and change handlers. |
 | `/collection.css` | Collection styles, including focus and selection | Load the roles first and use a dedicated collection container |
 | `/fonts.css` | Local Latin font faces and relative font URLs | Retain the notices, select fallbacks and check script coverage |
 
-There is no root import. The package excludes the workspace layout, playback, example artwork, application state and test helpers. The [second application study](../studies/finishes.md) shows why. The same range can commit a gesture immediately or stage part of a larger edit. Only the host knows which history is correct.
+There is no root import. The package excludes the workspace layout, example artwork, application state and test helpers. The [second application study](../studies/finishes.md) shows why. The same range can commit a gesture immediately or stage part of a larger edit. Only the host knows which history is correct.
 
 The [package guide](../../package/README.md) shows how to bind a control. Use an ES module build with a CSS loader or resolve the styles separately. Importing the JavaScript alone needs no document. Calling a binding requires a browser DOM.
 

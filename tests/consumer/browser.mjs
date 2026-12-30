@@ -38,12 +38,13 @@ export async function checkBrowser(folder) {
         <p id="message" role="status"></p>
       </fieldset>
     </body></html>`)
-    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css', 'colour.css', 'surfaces.css']) await page.addStyleTag({ content: read(style) })
-    await page.evaluate(async ([collection, precision, actions, colour, surfaces]) => {
+    for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css', 'colour.css', 'surfaces.css', 'time.css']) await page.addStyleTag({ content: read(style) })
+    await page.evaluate(async ([collection, precision, actions, colour, surfaces, time]) => {
       async function load(source) {
         const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
         try { return await import(url) } finally { URL.revokeObjectURL(url) }
       }
+      window.time = await load(time)
       window.surfaces = await load(surfaces)
       window.bindColourPicker = (await load(colour)).bindColourPicker
       const { bindTooltip } = await load(actions)
@@ -89,7 +90,7 @@ export async function checkBrowser(folder) {
         format: n => n + '°',
         describe: (state, n) => state + ' ' + n
       })
-    }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js'), read('surfaces.js')])
+    }, [read('collection.js'), read('precision.js'), read('actions.js'), read('colour.js'), read('surfaces.js'), read('time.js')])
     const search = page.getByRole('searchbox', { name: 'Find parts' })
     await search.fill('moon')
     await search.press('Enter')
@@ -183,8 +184,9 @@ export async function checkBrowser(folder) {
     assert.deepEqual(await page.evaluate(() => window.angle), { value: -0.75, calls: 3 })
     await checkColour(page)
     await checkSurfaces(page)
+    await checkTime(page)
     assert.deepEqual(errors, [])
-    console.log('The installed collection, range, field, property row, tooltip, colour picker and workspace surfaces passed in Chrome.')
+    console.log('The installed collection, range, field, property row, tooltip, colour picker, workspace surfaces and timeline passed in Chrome.')
   } finally {
     await browser.close()
   }
@@ -296,4 +298,72 @@ async function checkSurfaces(page) {
   assert.ok(await page.locator('#options').isHidden())
   await fit.press('ArrowRight')
   assert.ok(await focused(fit))
+}
+
+
+async function checkTime(page) {
+  await page.evaluate(() => {
+    const scope = document.createElement('section')
+    scope.id = 'motion'
+    scope.innerHTML = `<button type="button" class="at-button at-compare">Compare</button>
+      <label>Notes <input></label><fieldset><div class="at-timeline"></div></fieldset>`
+    document.body.append(scope)
+    const button = scope.querySelector('button')
+    const root = scope.querySelector('.at-timeline')
+    const { bindTimeline, bindComparison } = window.time
+    const state = window.playback = { frame: 1, running: false, reference: false }
+    const messages = {
+      play: 'Play', pause: 'Pause', previous: 'Back', next: 'Forward', label: 'Level',
+      time: s => s + ' s', frame: (n, last) => n + '/' + last, rate: n => n + ' fps'
+    }
+    const line = state.line = bindTimeline(root, {
+      samples: [0, .25, 1], rate: 24, messages,
+      read: () => state.frame,
+      seek: frame => { state.frame = frame },
+      running: active => { state.running = active },
+      clock: { now: () => 0, request: tick => { state.tick = tick; return 0 }, cancel: () => {} }
+    })
+    state.compare = bindComparison(button, { scope, change: value => { state.reference = value } })
+    state.frame = 2
+    line.refresh()
+    line.translate({ ...messages, label: 'Intensity' })
+  })
+  const scope = page.locator('#motion')
+  const slider = scope.getByRole('slider', { name: 'Intensity' })
+  const compare = scope.getByRole('button', { name: 'Compare' })
+  const reference = () => page.evaluate(() => window.playback.reference)
+  assert.equal(await slider.getAttribute('aria-valuetext'), '2/2')
+  await assert.rejects(page.evaluate(() => window.playback.line.setTrace([.1, .2])), /one sample/)
+  await page.evaluate(() => window.playback.line.setTrace([.75, .5, .25]))
+  assert.equal(await slider.inputValue(), '2')
+  await scope.getByLabel('Notes').focus()
+  await page.keyboard.down('b')
+  assert.equal(await reference(), false)
+  await page.keyboard.up('b')
+  await slider.focus()
+  await page.keyboard.down('b')
+  assert.equal(await reference(), true)
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+  assert.equal(await reference(), false)
+  await page.keyboard.up('b')
+  await scope.locator('fieldset').evaluate(n => { n.disabled = true })
+  assert.ok(await slider.isDisabled())
+  await scope.locator('fieldset').evaluate(n => { n.disabled = false })
+  await scope.getByRole('button', { name: 'Play' }).click()
+  assert.equal(await slider.inputValue(), '0')
+  await page.evaluate(() => window.playback.tick(50))
+  assert.equal(await slider.inputValue(), '1')
+  await compare.click()
+  assert.equal(await reference(), true)
+  assert.deepEqual(await page.evaluate(() => {
+    const state = window.playback
+    state.compare.destroy()
+    state.line.destroy()
+    state.tick(500)
+    return [state.frame, state.reference, state.running]
+  }), [1, false, false])
+  await compare.click()
+  assert.equal(await reference(), false)
+  assert.equal(await compare.getAttribute('aria-pressed'), null)
+  assert.equal(await scope.getByRole('slider').count(), 0)
 }

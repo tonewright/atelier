@@ -26,6 +26,7 @@ const guideWords = {
       hints: 'Add a short description to a control that already has a clear name.',
       precision: 'Drag, step or type a value. Escape cancels an edit in progress.',
       collection: 'Choose a layer to adjust its opacity. Use the eye to show or hide any layer without changing the selection.',
+      time: 'Step through the motion. Compare at the same frame or hold B in the timeline.',
       workspace: 'Use Layer actions to isolate a layer or reset the group.',
       colour: 'Choose an ink and preview a new colour. Apply keeps it in the print.',
       type: 'Use expressive titles and quiet control labels. The bundled fonts cover Latin text. Other scripts use local fallbacks.'
@@ -57,6 +58,7 @@ const guideWords = {
       hints: 'Ajoutez une courte description à une commande qui porte déjà un nom clair.',
       precision: 'Déplacez le curseur, avancez par pas ou saisissez une valeur. Échap rétablit la valeur précédente.',
       collection: 'Sélectionnez un calque pour régler son opacité. Cliquez sur l’œil pour afficher ou masquer un calque sans changer la sélection.',
+      time: 'Avancez image par image. Comparez au même instant ou maintenez B sur la chronologie.',
       workspace: 'Parcourez les calques avec les flèches. Ouvrez les actions pour isoler un calque ou réinitialiser le groupe.',
       colour: 'Choisissez une encre et essayez une couleur. Appliquez-la pour la conserver.',
       type: 'Associez des titres expressifs à des libellés discrets. Les polices fournies couvrent le latin. Les autres écritures utilisent les polices locales.'
@@ -88,6 +90,7 @@ const guideWords = {
       hints: 'أضف وصفًا موجزًا إلى عنصر تحكم يحمل اسمًا واضحًا.',
       precision: 'اسحب المؤشر أو غيّر القيمة بخطوات أو اكتبها. اضغط Escape أثناء التعديل لاستعادة القيمة السابقة.',
       collection: 'حدّد طبقة لضبط عتامتها. استخدم رمز العين لإظهار أي طبقة أو إخفائها مع إبقاء التحديد.',
+      time: 'تقدّم إطارًا بإطار. قارن عند الإطار نفسه أو اضغط مطوّلًا على B في المخطط الزمني.',
       workspace: 'تنقّل بين الطبقات بالأسهم. افتح إجراءات الطبقات لعزل طبقة أو إعادة ضبط المجموعة.',
       colour: 'اختر حبرًا وعاين لونًا جديدًا. اضغط على تطبيق لحفظ اللون في اللوحة.',
       type: 'استخدم عناوين بارزة وتسميات بسيطة. تدعم الخطوط المرفقة النص اللاتيني وتستخدم النصوص الأخرى خطوط النظام.'

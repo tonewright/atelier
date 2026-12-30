@@ -52,6 +52,12 @@ Use a named inspector for a selection with several settings. Keep a single setti
 
 Use a popover for occasional actions. Prefer a visible button for a frequent command. Reserve a modal dialog for a decision that must be resolved before continuing. Name the affected work and the consequence, put initial focus on the safe choice and test the path back through each open surface.
 
+## Compare at a frame
+
+Choose the [timeline](studies/time.md) when the shape of the motion helps someone find a frame. A native range with a time reading is simpler for seeking alone. Provide step buttons for precise changes without dragging. Start paused and keep the selected frame when playback stops.
+
+Give the reference a name and a visible toggle. Let someone compare without holding a key. Match the time scale, value scale and framing so the change they see comes from the work. Make replacing the reference a separate action.
+
 ## Before supporting a control
 
 Use the [review criteria](research/systems.md#require-evidence-for-each-promise) and record results beside the example. These controls remain experimental.

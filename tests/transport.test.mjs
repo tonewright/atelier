@@ -1,9 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createTransport } from '../patterns/workspace/transport.js'
+import { createTransport, tracePath } from '../controls/time.js'
 import { sampleAt } from '../examples/visuals/settings.js'
 import { snapshot } from '../examples/visuals/workspace.js'
+
+test('a trace covers the full time span and rejects missing or invalid samples', () => {
+  assert.equal(tracePath([0, .5, 1], 2), 'M0.00 100.00L500.00 50.00L1000.00 0.00')
+  for (const samples of [[0], [1, 2], [-.1, 1], [0, NaN], [Infinity, 0], [, 1]]) {
+    assert.throws(() => tracePath(samples, 1), RangeError)
+  }
+  for (const [last, rate] of [[0, 60], [1.5, 60], [1, 0], [1, Infinity]]) {
+    assert.throws(() => createTransport({ last, rate }), RangeError)
+  }
+})
 
 function setup(frame) {
   const events = []

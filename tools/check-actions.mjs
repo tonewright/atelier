@@ -179,7 +179,7 @@ try {
 
   for (const locale of ['ar', 'fr', 'en']) {
     await el('#language').selectOption(locale)
-    for (const section of ['buttons', 'precision', 'collection', 'colour', 'type', 'hints', 'switches', 'workspace']) {
+    for (const section of ['buttons', 'precision', 'collection', 'colour', 'type', 'hints', 'switches', 'workspace', 'time']) {
       await visit(section)
       await fit()
     }

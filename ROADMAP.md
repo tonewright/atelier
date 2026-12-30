@@ -15,7 +15,7 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) is in review. It covers inspectors, toolbars, popovers and dialogs. The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
+[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) added inspectors, toolbars, popovers and dialogs. [A7.2f](docs/studies/time.md) is in review. It covers timelines, playback and comparison. The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
 
 The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Retain these earlier studies for regression checks. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
@@ -42,7 +42,7 @@ Start with commands and state, then precision and selection. Each phase lists ca
 | [A7.2c · Selection](docs/studies/selection.md) | Collection, item row, segmented control and select | Browse without changing selection. Recover a filtered target and operate row actions independently. |
 | [A7.2d · Colour](docs/studies/colour.md) | Colour well, picker and swatch palette | Identify a colour by name and value, preview a replacement, then cancel or commit once. |
 | [A7.2e · Workspace](docs/studies/surfaces.md) | Inspector, toolbar, popover and dialog | Keep the subject visible, reach each action and return focus after closing nested surfaces. |
-| A7.2f · Time and comparison | Timeline, transport and comparison patterns | Step to a frame, hold it through a comparison and resume without losing the reference or framing. |
+| [A7.2f · Time and comparison](docs/studies/time.md) | Timeline, transport and comparison patterns | Step to a frame, hold it through a comparison and resume without losing the reference or framing. |
 
 **Further candidates.** Assess scrubbing, vector fields, range sliders and angle dials against the value controls. Consider trees and preset pickers for larger collections, texture wells, gradients and material previews for appearance, and curve editors, keyframe tracks and bookmark strips for motion. Require a separate use case before expanding a phase.
 
