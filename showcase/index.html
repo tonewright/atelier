@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../controls/precision.css">
   <link rel="stylesheet" href="../controls/colour.css">
   <link rel="stylesheet" href="../controls/surfaces.css">
+  <link rel="stylesheet" href="../controls/time.css">
   <link rel="stylesheet" href="proof.css">
   <link rel="stylesheet" href="../controls/selection.css">
   <script defer src="../controls/collection.js"></script>
@@ -23,6 +24,8 @@
   <script defer src="inks.js"></script>
   <script defer src="../controls/surfaces.js"></script>
   <script defer src="workspace.js"></script>
+  <script defer src="../controls/time.js"></script>
+  <script defer src="motion.js"></script>
   <script defer src="guide.js"></script>
 </head>
 <body>
@@ -54,6 +57,7 @@
       <a href="#type" data-copy="type"></a>
       <p class="label" data-copy="patterns"></p>
       <a href="#workspace" data-copy="workspace"></a>
+      <a href="#time" data-copy="time"></a>
     </nav>
     <main>
       <h1 tabindex="-1"></h1>
@@ -175,6 +179,24 @@
             </div>
             <label class="at-switch"><span data-copy="visible"></span><input id="layerVisible" type="checkbox" role="switch"></label>
           </section>
+          <section data-page="time" aria-labelledby="pathTitle" hidden>
+            <div class="label" id="version" role="status"></div>
+            <h2 id="pathTitle" data-copy="pathTitle"></h2>
+            <div class="offsetReading" dir="ltr"><span id="offsetValue"></span> <small data-copy="pixel"></small></div>
+            <fieldset id="timing">
+              <legend data-copy="timing"></legend>
+              <div class="at-segments">
+                <label><input type="radio" name="pace" value="early" checked><span data-copy="early"></span></label>
+                <label><input type="radio" name="pace" value="even"><span data-copy="even"></span></label>
+                <label><input type="radio" name="pace" value="late"><span data-copy="late"></span></label>
+              </div>
+            </fieldset>
+            <p id="referenceName"></p>
+            <div class="referenceActions">
+              <button type="button" class="at-button at-compare" id="compare" aria-pressed="false" aria-describedby="referenceName" data-copy="compare"></button>
+              <button type="button" class="at-button at-quiet" id="pin" data-copy="pin"></button>
+            </div>
+          </section>
           <section data-page="colour" hidden>
             <div class="at-colour"></div>
           </section>
@@ -186,6 +208,7 @@
             <p class="note" dir="ltr">IBM Plex Sans · Regular</p>
           </section>
         </div>
+        <div class="at-timeline" id="timeBar" hidden></div>
       </div>
       <details>
         <summary data-copy="markup"></summary>

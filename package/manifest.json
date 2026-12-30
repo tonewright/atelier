@@ -31,6 +31,11 @@
       "import": "./surfaces.js"
     },
     "./surfaces.css": "./surfaces.css",
+    "./time": {
+      "types": "./time.d.ts",
+      "import": "./time.js"
+    },
+    "./time.css": "./time.css",
     "./selection.css": "./selection.css",
     "./collection.css": "./collection.css",
     "./roles.css": "./roles.css",

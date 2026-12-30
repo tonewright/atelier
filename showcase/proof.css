@@ -98,6 +98,27 @@ figure {
 figcaption { margin-top: 24px; justify-content: center; flex-wrap: wrap; }
 output { text-align: center; font-variant-numeric: tabular-nums; min-inline-size: 4em; }
 .at-button svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+#timeBar {
+  grid-column: 1 / -1;
+  background: var(--surface-canvas);
+  border-top: 1px solid var(--surface-line);
+  padding: 18px clamp(24px, 3vw, 56px);
+  gap: var(--space-section);
+}
+.stage:has(#timeBar:not([hidden])) #paper { width: min(94%, 36vh, 500px); }
+.stage:has(#timeBar:not([hidden])) figure { padding-block: 22px; }
+[data-page=time] h2 { margin: 10px 0; }
+.offsetReading {
+  color: var(--state-selection);
+  font: 400 var(--size-title)/1.1 var(--face-title);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-related);
+}
+.offsetReading:dir(ltr):lang(ar) { text-align: right; }
+.offsetReading small { font-size: var(--size-section); }
+#referenceName { color: var(--text-quiet); margin-block: 20px 10px; }
+.referenceActions { display: flex; flex-wrap: wrap; gap: var(--space-near); }
+.referenceActions button { flex: 1 1 7rem; }
 #inspect { margin-top: 24px; }
 .at-precision + .at-precision {
   margin-top: var(--space-group);

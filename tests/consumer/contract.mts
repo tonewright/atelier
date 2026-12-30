@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { bindComparison, bindTimeline, type TimelineMessages } from '@tonewright/atelier/time'
 import { bindSurface, bindToolbar } from '@tonewright/atelier/surfaces'
 import { bindColourPicker, type ColourMessages } from '@tonewright/atelier/colour'
 import { bindTooltip } from '@tonewright/atelier/actions'
@@ -38,6 +39,23 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
   list.showSelected(true)
   entry.step(-1)
   return () => { list.destroy(); entry.destroy(); slider.destroy() }
+}
+
+export function mountTime(scope: HTMLElement, root: HTMLElement, button: HTMLButtonElement, messages: TimelineMessages) {
+  let frame = 0
+  const timeline = bindTimeline(root, {
+    samples: [0, 0.5, 1], rate: 24, messages, read: () => frame, seek(n) { frame = n }
+  })
+  const compare = bindComparison(button, {
+    scope, change(reference) { timeline.pause(); timeline.setTrace(reference ? [0, 1, 0] : [0, 0.5, 1]) }
+  })
+  timeline.translate(messages)
+  timeline.move(2)
+  timeline.refresh()
+  compare.restore()
+  // @ts-expect-error Frame numbers are independent of their formatted readings.
+  timeline.move('2')
+  return () => { compare.destroy(); timeline.destroy() }
 }
 
 export function mountActions(root: HTMLElement, trigger: HTMLButtonElement, panel: HTMLElement) {

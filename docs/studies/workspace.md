@@ -33,7 +33,7 @@ The address records layout, scene and display choices. Sample edits, history, bo
 
 Review shows two smaller subjects at a common scale. This makes the sign difference visible across the divider. Holding B lets someone inspect a larger detail without moving their eyes across the window. If people mistake the two views for different moments, test a shared playhead inside Review.
 
-The [transport](../../patterns/workspace/transport.js) measures elapsed time and requests a frame from the host. A late callback from an interrupted run cannot advance a later run. The [example](../../examples/visuals/workspace.js) owns the reference, comparison fields, keyboard routes and bookmark policy. The [response](../../examples/visuals/settings.js) is an illustrative damped sine wave.
+The [transport](../../controls/time.js) measures elapsed time and requests a frame from the host. A late callback from an interrupted run cannot advance a later run. The [example](../../examples/visuals/workspace.js) owns the reference, comparison fields, keyboard routes and bookmark policy. The [response](../../examples/visuals/settings.js) is an illustrative damped sine wave.
 
 ## Check the result
 

@@ -293,6 +293,59 @@ Give each surface a unique ID and a dedicated button of type `button`. The bindi
 
 Supply translated labels, including accessible names, and set `lang` and `dir` on an ancestor. The bindings require a browser with native auto popovers and modal dialogs. The host owns the page layout and any alternative for older engines.
 
+## Compare at a frame
+
+Load `@tonewright/atelier/roles.css`, `@tonewright/atelier/actions.css` and `@tonewright/atelier/time.css` in order. Use an empty timeline container. Give the comparison button a stable name and describe the reference.
+
+```html
+<section aria-label="Motion">
+  <button type="button" class="at-button at-compare" aria-describedby="ref">Compare</button>
+  <span id="ref">Reference · Even</span>
+  <div class="at-timeline"></div>
+</section>
+```
+
+```js
+import { bindTimeline, bindComparison } from '@tonewright/atelier/time'
+
+function mountMotion(scope, draw) {
+  const even = Array.from({ length: 49 }, (_, n) => n / 48)
+  const late = even.map(t => t * t)
+  let samples = late
+  let frame = 12
+  const timeline = bindTimeline(scope.querySelector('.at-timeline'), {
+    samples, rate: 24,
+    read: () => frame,
+    seek(n) { frame = n; draw(samples[n]) },
+    running(active) { if (active) comparison.restore() },
+    messages: {
+      play: 'Play', pause: 'Pause', previous: 'Previous frame', next: 'Next frame',
+      label: 'Travel', time: s => s + ' s', rate: n => n + ' fps',
+      frame: (n, last) => 'Frame ' + n + ' of ' + last,
+      describe: n => 'Frame ' + n + ', ' + Math.round(100 * samples[n]) + '%'
+    }
+  })
+  const comparison = bindComparison(scope.querySelector('button.at-compare'), {
+    scope,
+    change(reference) {
+      if (reference) timeline.pause()
+      samples = reference ? even : late
+      timeline.setTrace(samples)
+      draw(samples[frame])
+    }
+  })
+  draw(samples[frame])
+  return () => { comparison.destroy(); timeline.destroy() }
+}
+```
+
+Pass the section and a function that draws the subject at a fraction of its travel. Call the returned function before removing the section. A timeline can also stand alone.
+
+- Supply at least two finite samples from 0 (bottom) to 1 (top), one per frame. Use a positive rate in frames per second. `read` returns an integer from zero through the last index. Update it synchronously in `seek`.
+- `move(n)` pauses and clamps an integer to the available frames. After an external seek, use `refresh()` to pause and read the host frame. Call `pause()` before hiding or disabling the editor. `setTrace` replaces values of equal length without seeking. Rebind for a new duration or rate.
+- Supply localized strings and formatters. `describe` optionally replaces the slider's spoken frame with a fuller reading. Use `translate(messages)` to change languages. Set `lang` and `dir` on an ancestor. The time axis and transport stay left to right.
+- Keep the shortcut scope local to the editor. Compare toggles the reference. Holding B while focused in the scope previews it temporarily outside text fields. Escape or `restore()` returns to the work. The host owns the reference and the decision to pause or resume.
+
 ## Licence
 
 GPL-3.0-or-later. The archive includes LICENSE and the SIL Open Font License notices for IBM Plex Sans and Newsreader in the fonts directory.
