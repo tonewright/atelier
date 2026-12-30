@@ -46,10 +46,20 @@ nav a {
 nav a:hover { background: var(--surface-panel); color: var(--text-main); }
 nav a[aria-current] { color: var(--gold); background: color-mix(in srgb, var(--gold) 13%, transparent); }
 nav a[aria-current]::after { content: ''; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
-:is(a, summary):focus-visible { outline: 2px solid var(--state-focus); outline-offset: 3px; }
+:is(a, summary, h1):focus-visible { outline: 2px solid var(--state-focus); outline-offset: 3px; }
 main { min-height: calc(100dvh - 69px); padding: clamp(32px, 3vw, 56px) 5vw; }
 h1, h2 { font: 400 2.25rem/1.1 var(--face-title); margin: 0 0 18px; }
-h1 { font-size: clamp(3rem, 5vw, 5rem); font-style: italic; margin-bottom: 10px; outline: none; }
+h1 { font-size: clamp(3rem, 5vw, 5rem); font-style: italic; margin-bottom: 10px; }
+h1:focus-visible {
+  width: fit-content;
+  margin-inline: -6px;
+  padding-inline: 6px;
+  border-radius: var(--space-radius);
+}
+@media (forced-colors: active) {
+  nav a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+  :is(a, summary, h1):focus-visible { outline-color: Highlight; }
+}
 .label { text-transform: uppercase; letter-spacing: .16em; font-weight: 550; font-size: .75rem; color: var(--gold); }
 p { margin: 0; }
 .description, .note, .locale, .row > span { color: var(--text-quiet); }

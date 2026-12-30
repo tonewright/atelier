@@ -15,7 +15,7 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) added inspectors, toolbars, popovers and dialogs. [A7.2f](docs/studies/time.md) is in review. It covers timelines, playback and comparison. The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
+[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) added inspectors, toolbars, popovers and dialogs. [A7.2f](docs/studies/time.md) added timelines, playback and comparison. [A7.3](docs/studies/accessibility.md) is in progress. The first pass covers editing and recovery in two browser engines. Screen reader and physical device trials remain open. The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
 
 The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Retain these earlier studies for regression checks. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
@@ -50,7 +50,7 @@ Start with commands and state, then precision and selection. Each phase lists ca
 
 ### A7.3 · Accessibility
 
-Evaluate complete editing tasks against the [accessibility criteria](docs/research/systems.md#accessibility-has-observable-outcomes). Include keyboard-only use, screen readers, physical touch and pen, alternatives to dragging, enlarged text, forced colours, contrast and motion preferences.
+Use the [task and device matrix](docs/studies/accessibility.md) to evaluate complete editing tasks against the [accessibility criteria](docs/research/systems.md#accessibility-has-observable-outcomes). Include keyboard-only use, screen readers, physical touch and pen, alternatives to dragging, enlarged text, forced colours, contrast and motion preferences.
 
 **Exit evidence.** Publish a platform and device matrix with reproducible findings. Resolve barriers to completing or recovering an edit before supporting the affected control. Separate automated results from manual trials.
 

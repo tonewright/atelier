@@ -196,6 +196,9 @@ async function checkColour(page) {
   await page.evaluate(() => {
     const root = document.createElement('fieldset')
     root.className = 'at-colour'
+    const existing = document.createElement('span')
+    existing.id = 'at-colour-status-1'
+    document.body.append(existing)
     document.body.append(root)
     let accepted = '#000000'
     window.receipts = []
@@ -222,7 +225,12 @@ async function checkColour(page) {
   await root.evaluate(node => { node.disabled = true })
   assert.ok(await white.isDisabled() && await hex.isDisabled())
   await root.evaluate(node => { node.disabled = false })
+  await hex.fill('invalid')
+  const description = await hex.getAttribute('aria-describedby')
+  assert.ok(description)
+  assert.equal(await page.locator('#' + description).textContent(), 'Use six digits')
   await hex.fill('ffeedd')
+  assert.equal(await hex.getAttribute('aria-describedby'), null)
   await white.click()
   assert.equal(await root.getAttribute('data-paper'), '#FFFFFF')
   assert.deepEqual(await receipts(), [])

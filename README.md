@@ -25,6 +25,8 @@ Start with [Buttons](showcase/index.html#buttons). Try the same command at three
 
 The [action guide](docs/studies/actions.md) explains keyboard focus. Try [precision input](docs/studies/precision.md) to compare a view change with an edit saved in the artwork. In [Collection](showcase/index.html#collection), [hide one layer while editing another](docs/studies/selection.md). In [Colour](showcase/index.html#colour), [try a new ink](docs/studies/colour.md) and press Escape to restore the previous one. In [Workspace](showcase/index.html#workspace), [isolate a layer](docs/studies/surfaces.md) and try cancelling a reset. In [Time](showcase/index.html#time), [compare two paths](docs/studies/time.md) at the same frame.
 
+Follow the [keyboard editing task](docs/studies/accessibility.md) from an invalid number to a saved print. The study records what worked, the barriers found and which devices still need a trial.
+
 See [Contributing](CONTRIBUTING.md#check-a-change) to verify a local checkout.
 
 ## Where to start

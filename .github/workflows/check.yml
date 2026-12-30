@@ -45,5 +45,11 @@ jobs:
           node tools/check-colour.mjs
           node tools/check-surfaces.mjs
           node tools/check-time.mjs
+          node tools/check-accessibility.mjs
           cd tests/consumer
           npm test -- --browser
+      - name: Check editing and recovery in Firefox
+        if: runner.os == 'Linux'
+        run: |
+          node node_modules/playwright-core/cli.js install firefox
+          node tools/check-accessibility.mjs --firefox

@@ -28,7 +28,7 @@ A native colour input suits an immediate change to one value. This editor spends
 | Hex | Enter six sRGB digits with an optional leading hash. Keep the last valid preview while correcting an error. |
 | Apply and Cancel | A changed, valid colour enables Apply. Escape and Cancel restore the accepted colour. Cancelling during a drag stops the gesture. |
 
-The slider and hex codes keep their direction in right-to-left layouts. The remaining controls follow the document direction. Native inputs expose all three channels to assistive technology. The two-dimensional field duplicates those inputs and stays outside the accessibility tree. A status region reports previews, invalid input and rejected edits.
+The slider and hex codes keep their direction in right-to-left layouts. The remaining controls follow the document direction. Native inputs expose all three channels to assistive technology. The two-dimensional field duplicates those inputs and stays outside the accessibility tree. A status region reports previews, invalid input and rejected edits. An invalid field links to the message until correction or cancellation. Returning to the well brings its name and reading into view.
 
 ## Ownership and checks
 
@@ -36,4 +36,4 @@ The [binding](../../controls/colour.js) keeps unrounded coordinates between edit
 
 With the [Chrome setup](visuals.md#reproduce-the-checks), run `node tools/check-colour.mjs --preview` for the [editing sequence](../../tools/check-colour.mjs) and `.local/colour.png`. The [conversion tests](../../tests/colour.test.mjs) cover neutral colours and exact round trips. The [installed package check](../../tests/consumer/browser.mjs) exercises disabled controls, rejection and teardown.
 
-Chrome on Windows exercised keyboard input, pointer drags, emulated taps, forced colours, 200% root text, English, French and right-to-left Arabic. Other engines, physical touch and pen, screen reader announcements and native speaker review remain open.
+Chrome on Windows exercised keyboard input, pointer drags, emulated taps, forced colours, 200% root text, English, French and right-to-left Arabic. The [accessibility study](accessibility.md) repeats part of this task in Firefox. Physical touch and pen, screen reader announcements and native speaker review remain open.

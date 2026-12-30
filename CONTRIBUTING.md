@@ -38,6 +38,7 @@ Use the [optional Chrome setup](docs/studies/visuals.md#reproduce-the-checks) fo
 
 | When changing | Run |
 | --- | --- |
+| [Editing and recovery across controls](docs/studies/accessibility.md#reproduce-the-checks) | `node tools/check-accessibility.mjs` and `node tools/check-accessibility.mjs --firefox` |
 | [Actions, switches, tooltips and focus](docs/studies/actions.md) | `node tools/check-actions.mjs` |
 | [Workspace controls](docs/studies/surfaces.md) | `node tools/check-surfaces.mjs` |
 | [Colour wells and picker](docs/studies/colour.md) | `node tools/check-colour.mjs` |
@@ -64,7 +65,7 @@ npm test
 
 `npm ci` installs the pinned TypeScript compiler. The test packs the preview and installs the resulting archive in a temporary project offline. It verifies files, imports and type contracts. CI runs this check on Windows and Linux.
 
-For the optional [browser pass](tests/consumer/browser.mjs), install Playwright Core at the repository root using the [Chrome setup](docs/studies/visuals.md#reproduce-the-checks). Run `npm test -- --browser` in `tests/consumer`. This exercises the installed modules in a clean page. Linux CI runs this browser pass and the showcase checks for actions, precision input, selection, colour, workspace controls and time. Run the study checks separately for the complete editing tasks.
+For the optional [browser pass](tests/consumer/browser.mjs), install Playwright Core at the repository root using the [Chrome setup](docs/studies/visuals.md#reproduce-the-checks). Run `npm test -- --browser` in `tests/consumer`. This exercises the installed modules in a clean page. Linux CI runs this browser pass and the showcase checks for actions, precision input, selection, colour, workspace controls and time. It also checks the editing task in Chrome and Firefox. Run the remaining study checks separately for the complete editing tasks.
 
 ## Open a pull request
 
