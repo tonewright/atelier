@@ -23,6 +23,7 @@ Each decision has an owner below. Change the owner document first. If a later de
 | Inspectors, toolbars, nested surfaces and focus return | [Workspace controls](docs/studies/surfaces.md) | A7.2e study |
 | Frame selection, playback and reference comparison | [Time and comparison](docs/studies/time.md) | A7.2f study |
 | Keyboard editing, recovery and device coverage | [Accessibility findings](docs/studies/accessibility.md) | A7.3 study |
+| Automated rendering, recovery and package inspection | [Quality checks](docs/studies/quality.md) | A7.6 study |
 | Showcase instructions and working examples | [Guide](docs/studies/guide.md) | A7.5 study |
 | Regional entry, text direction and font coverage | [Localization](docs/studies/localization.md) | A7.4 study |
 | When to use each control and what remains unverified | [Control guide](docs/controls.md) | Experimental |

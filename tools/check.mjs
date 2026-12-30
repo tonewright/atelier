@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { checkCapture } from './inspection.mjs'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { assetReferences, dependencyAllowed, publicationIssues } from './publication.mjs'
@@ -18,6 +19,7 @@ const sources = new Set()
 const read = file => readFileSync(file, 'utf8')
 
 for (const path of paths) {
+  if (path.endsWith('.png')) checkCapture(readFileSync(path))
   const body = /\.(woff2|png)$/.test(path) ? '' : read(path)
   for (const issue of publicationIssues(path, body)) errors.push(path + ' contains a ' + issue)
   const assets = assetReferences(path, body)
