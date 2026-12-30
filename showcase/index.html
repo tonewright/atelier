@@ -28,6 +28,8 @@
   <script defer src="workspace.js"></script>
   <script defer src="../controls/time.js"></script>
   <script defer src="motion.js"></script>
+  <script defer src="recipes.js"></script>
+  <script defer src="notes.js"></script>
   <script defer src="guide.js"></script>
 </head>
 <body>
@@ -214,6 +216,20 @@
       </div>
       <details>
         <summary data-copy="markup"></summary>
+        <section id="notes" aria-labelledby="usage">
+          <div class="columns">
+            <div><h2 id="usage"></h2><p id="choice"></p></div>
+            <div><h2 id="keys"></h2><p id="gesture"></p></div>
+          </div>
+          <button type="button" class="at-button at-quiet" id="integrate"
+                  aria-expanded="false" aria-controls="recipe"></button>
+          <div id="recipe" hidden>
+            <p id="setup"></p>
+            <div role="region" aria-label="HTML" lang="en" dir="ltr" tabindex="0"><code></code></div>
+            <div role="region" aria-label="JavaScript" lang="en" dir="ltr" tabindex="0"><code></code></div>
+          </div>
+        </section>
+        <h2 id="liveCode"></h2>
         <pre dir="ltr"><code></code></pre>
       </details>
       <section id="roles" hidden>

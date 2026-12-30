@@ -7,6 +7,7 @@ let current
 function showPage(moveFocus = false) {
   const name = location.hash.slice(1)
   current = pages.find(node => node.dataset.page === name) || pages[0]
+  showNotes(current.dataset.page, language.value)
   const colourPage = current.dataset.page === 'colour'
   if (!colourPage) picker.cancel()
   byId('roles').hidden = !colourPage

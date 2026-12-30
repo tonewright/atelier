@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 execFileSync(process.execPath, ['tools/roles.mjs', '--check'], {stdio: 'inherit'})
 
+execFileSync(process.execPath, ['tools/recipes.mjs', '--check'], {stdio: 'inherit'})
+
 const paths = new Set(execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'}).split('\0').filter(Boolean))
 const docs = new Map()
 const links = new Map()
