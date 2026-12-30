@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import assert from 'node:assert/strict'
+import { accessSync } from 'node:fs'
+import { bindCollection } from '@tonewright/atelier/collection'
+import { bindPrecisionRange, bindPrecisionField } from '@tonewright/atelier/precision'
+
+for (const bind of [bindCollection, bindPrecisionRange, bindPrecisionField]) {
+  assert.equal(typeof bind, 'function')
+}
+for (const css of ['roles', 'fonts', 'collection']) {
+  accessSync(new URL(import.meta.resolve('@tonewright/atelier/' + css + '.css')))
+}
+for (const path of ['', '/collection.js', '/examples', '/package.json']) {
+  await assert.rejects(import('@tonewright/atelier' + path), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
+}

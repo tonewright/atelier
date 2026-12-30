@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+export interface Choice<Id extends string = string> {
+  readonly id: Id
+  readonly label: string
+  readonly group: string
+}
+
+/** Pass an object owned by the host. The binding writes both filters into it. */
+export interface CollectionState {
+  query?: string
+  group?: string
+}
+
+export interface CollectionMessages {
+  search: string
+  filter: string
+  all: string
+  show: string
+  reveal: string
+  /** Supply the full status, including zero and plural forms. */
+  count: (shown: number, total: number) => string
+}
+
+export interface CollectionOptions<Id extends string> {
+  readonly items: readonly Choice<Id>[]
+  name: string
+  state: CollectionState
+  messages?: CollectionMessages
+  /** Infer valid IDs from items alone. */
+  read: () => NoInfer<Id>
+  /** Update the selected ID synchronously, before the next read. */
+  select: (id: NoInfer<Id>) => void
+}
+
+export interface CollectionBinding {
+  /** Clear conflicting filters, scroll to the selection and optionally focus it. */
+  showSelected(focus?: boolean): void
+  /** Focus the search field. */
+  focus(): void
+}
+
+/** Owns the root's children. Use a dedicated element with class="collection". */
+export function bindCollection<Id extends string>(
+  root: HTMLElement,
+  options: CollectionOptions<Id>
+): CollectionBinding

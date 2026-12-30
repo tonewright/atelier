@@ -1,6 +1,6 @@
 # Control guide
 
-**Experimental.** Two controls are under evaluation. Each answers one question. The examples own the artwork, selected object, valid edits, history and persistence. See the [architecture guide](architecture.md) for the dependency boundaries.
+**Experimental.** Two controls are under evaluation. Each answers one question. The examples own the artwork, selected object, valid edits, history and persistence. See the [package guide](../package/README.md) for usage and the [architecture guide](architecture.md) for ownership.
 
 ## Find a named item
 

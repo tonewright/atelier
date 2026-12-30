@@ -1,0 +1,10 @@
+{
+  "name": "atelier-consumer-check",
+  "private": true,
+  "scripts": {
+    "test": "node verify.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

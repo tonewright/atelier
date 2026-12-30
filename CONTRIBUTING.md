@@ -44,6 +44,22 @@ Use the [optional Chrome setup](docs/studies/visuals.md#reproduce-the-checks) fo
 | [Filtering and recovery](docs/studies/pilot.md) | `node tools/check-pilot.mjs` |
 | [Both editing paths and translated labels](docs/studies/finishes.md) | `node tools/check-finishes.mjs` |
 
+## Check the package
+
+Run `node tools/package.mjs` from the repository root to stage the [local preview](docs/decisions/005-package.md). It prints a new directory under `dist/`. Review the files there against the [package guide](package/README.md). Never commit the output.
+
+For a change to the packaged controls, declarations, styles or builder, also test the archive. From the repository root, enter the isolated consumer fixture.
+
+```sh
+cd tests/consumer
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+```
+
+`npm ci` installs the pinned TypeScript compiler. The test packs the preview and installs the resulting archive in a temporary project offline. It verifies files, imports and type contracts. CI runs this check on Windows and Linux.
+
+For the optional [browser pass](tests/consumer/browser.mjs), install Playwright Core at the repository root using the [Chrome setup](docs/studies/visuals.md#reproduce-the-checks). Run `npm test -- --browser` in `tests/consumer`. This exercises the installed modules in a clean page. Run the study checks separately for the complete editing tasks.
+
 ## Open a pull request
 
 - Use a short descriptive branch such as `docs/compare-views`. Keep one reviewable change together.

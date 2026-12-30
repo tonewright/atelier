@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { bindCollection, type CollectionMessages } from '@tonewright/atelier/collection'
+import { bindPrecisionField, bindPrecisionRange } from '@tonewright/atelier/precision'
+
+const items = [
+  { id: 'dial', label: 'Main dial', group: 'Face' },
+  { id: 'moon', label: 'Moon disc', group: 'Face' }
+] as const
+type Part = typeof items[number]['id']
+
+export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInputElement,
+                      messages: CollectionMessages) {
+  let selected: Part = 'dial'
+  let value = range.valueAsNumber
+  const list = bindCollection(root, {
+    items, name: 'parts', state: {}, messages,
+    read: () => selected,
+    select(id) { selected = id }
+  })
+  const host = {
+    read: () => value,
+    preview(next: number) { range.valueAsNumber = next },
+    commit() { value = range.valueAsNumber },
+    cancel() { range.valueAsNumber = value },
+    invalid() { field.setAttribute('aria-invalid', 'true') }
+  }
+  const slider = bindPrecisionRange(range, host)
+  const entry = bindPrecisionField(field, host, { explicit: true })
+  list.showSelected(true)
+  entry.step(-1)
+  return () => { entry.destroy(); slider.destroy() }
+}
+
+// @ts-expect-error A read callback cannot add an ID to the fixed list.
+bindCollection(document.body, { items, name: 'parts', state: {}, read: () => 'case' as const, select() {} })
+// @ts-expect-error An inline field needs a recovery path for invalid blur.
+bindPrecisionField(document.createElement('input'), { preview() {}, commit() {}, cancel() {}, invalid() {} })
+// @ts-expect-error Test hooks stay outside the package.
+import { indexChoices } from '@tonewright/atelier/collection'
+// @ts-expect-error Units reach the host as numbers.
+bindPrecisionRange(document.createElement('input'), { read: () => 1, preview(n: string) {}, commit() {}, cancel() {} })

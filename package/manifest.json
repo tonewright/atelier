@@ -1,0 +1,22 @@
+{
+  "name": "@tonewright/atelier",
+  "version": "0.0.0-preview.0",
+  "private": true,
+  "description": "Experimental controls and visual foundations for creative editors",
+  "license": "GPL-3.0-or-later",
+  "repository": "github:tonewright/atelier",
+  "type": "module",
+  "exports": {
+    "./collection": {
+      "types": "./collection.d.ts",
+      "import": "./collection.js"
+    },
+    "./precision": {
+      "types": "./precision.d.ts",
+      "import": "./precision.js"
+    },
+    "./collection.css": "./collection.css",
+    "./roles.css": "./roles.css",
+    "./fonts.css": "./fonts.css"
+  }
+}

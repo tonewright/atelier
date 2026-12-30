@@ -29,3 +29,9 @@ jobs:
         with:
           node-version: '22.18.0'
       - run: node tools/check.mjs
+      - name: Install the pinned type checker
+        working-directory: tests/consumer
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the packed preview in a clean consumer
+        working-directory: tests/consumer
+        run: npm test

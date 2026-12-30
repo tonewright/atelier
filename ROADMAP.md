@@ -15,14 +15,61 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-The [A6 appearance preview](docs/studies/finishes.md) is ready for review alongside the [A5 editing pilot](docs/studies/pilot.md). Both use the same search and precision controls. Their different undo rules stay in the examples. The [visual study](docs/studies/visuals.md) remains the default Lunaria layout.
+[A7.1](docs/decisions/005-package.md) defines the experimental package and its TypeScript contracts. A local package lets us test the boundary before promising compatibility. No version has been released.
 
-## A7 release criteria
+The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Keep the two examples as independent test cases. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
-1. **Define the supported surface.** List the foundations and controls a consumer can import, their ownership rules and the experimental examples excluded from the package.
-2. **Prove installation and upgrade.** Install a packed build in a clean consumer, exercise both editing paths and document versioning, migration and rollback. Inspect the distributed files, licences and notices.
-3. **Verify access and fidelity.** Record keyboard, screen reader, physical pointer, text scaling and contrast findings against the [evaluation protocol](docs/evaluation.md). Compare every affected view under the [visual baseline protocol](docs/decisions/003-visual-baseline.md).
-4. **Rehearse release.** Run the checks from a clean checkout and verify the resulting package before publishing a version.
+## A7 · From studies to a supported release
+
+Each phase names the evidence a reviewer needs. Revisit an earlier decision if a later trial exposes a problem. The [control guide](docs/controls.md) describes the bar for each individual control.
+
+### A7.1 · Architecture
+
+**In review.** Define the package boundary, explicit imports, TypeScript contracts and dependency policy. Keep application state, persistence, rendering and full-page layouts outside the package.
+
+**Exit evidence.** A clean consumer can import the declared entry points and type-check realistic usage. Tests reject accidental exports and check the package contents, including fonts and licences. Both studies still work offline.
+
+### A7.2 · Purpose-built controls
+
+Start with selection and precise adjustment. Document when each control helps, when to use a simpler alternative and which state belongs to the host. Exercise empty, disabled, edited, invalid and interrupted states where they apply.
+
+**Exit evidence.** Each candidate solves a demonstrated task in two contexts. Interaction tests cover preview, commit, cancellation, focus return and teardown. New controls need their own evidence of need.
+
+### A7.3 · Accessibility
+
+Evaluate complete editing tasks against the [accessibility criteria](docs/research/systems.md#accessibility-has-observable-outcomes). Include keyboard-only use, screen readers, physical touch and pen, alternatives to dragging, enlarged text, forced colours, contrast and motion preferences.
+
+**Exit evidence.** Publish a platform and device matrix with reproducible findings. Resolve barriers to completing or recovering an edit before supporting the affected control. Separate automated results from manual trials.
+
+### A7.4 · Localization
+
+Give hosts control over complete messages, plural forms, number formats and units. Test signed values, decimal separators, composition, long translations, bidirectional text and fallback fonts. Keep storage units stable across locales.
+
+**Exit evidence.** Demonstrate entry, validation and recovery in multiple locales, including a right-to-left layout. Check accessible names, feedback and keyboard navigation. Record script coverage and remaining limitations.
+
+### A7.5 · Documentation
+
+Create an interactive guide with live examples, source, usage guidance, alternatives, keyboard behaviour and integration recipes. Preserve a short path from the README to a working example.
+
+**Exit evidence.** A newcomer can reproduce an edit, handle failure and integrate a control from the published instructions alone. Check links, example code, accessibility, asset rights and public wording.
+
+### A7.6 · Quality assurance
+
+Automate the [visual baseline protocol](docs/decisions/003-visual-baseline.md) and interaction checks in CI. Measure input and rendering cost under repeatable workloads. Inspect the distribution and documentation for unintended files, local paths and identifying metadata.
+
+**Exit evidence.** Demonstrate that a visual regression, a broken recovery path and an unexpected package file each fail the appropriate check. Record the rendering environment, performance baselines and review process for intentional changes.
+
+### A7.7 · Integration in one editor
+
+Adopt the package in one existing 3D editor, starting with a reversible inspector change. Keep host implementation work in its own repository. Preserve the approved appearance, selection, framing, history, shortcuts and display preferences.
+
+**Exit evidence.** Compare every affected view, exercise a real editing session, measure responsiveness and demonstrate rollback. Record transferable findings with a redistributable example.
+
+### A7.8 · Release
+
+Define versioning, compatibility, deprecation and migration policy. Rehearse the release from a clean checkout. Review the exact archive, source revision, licence notices, changelog, known limitations and recovery procedure.
+
+**Exit evidence.** Install, upgrade and roll back the packed candidate in a clean consumer. Verify release checks and review the publication contents before tagging. Confirm the distributed files match the tested artifact after publication.
 
 ## Questions before expanding the system
 
