@@ -4,7 +4,7 @@ import { bindSurface, bindToolbar } from '@tonewright/atelier/surfaces'
 import { bindColourPicker, type ColourMessages } from '@tonewright/atelier/colour'
 import { bindTooltip } from '@tonewright/atelier/actions'
 import { bindCollection, type CollectionMessages } from '@tonewright/atelier/collection'
-import { bindPrecisionField, bindPrecisionRange, bindPrecisionRow } from '@tonewright/atelier/precision'
+import { precisionGesture, bindPrecisionField, bindPrecisionRange, bindPrecisionRow } from '@tonewright/atelier/precision'
 
 const items = [
   { id: 'dial', label: 'Main dial', group: 'Face' },
@@ -34,6 +34,9 @@ export function mount(root: HTMLElement, range: HTMLInputElement, field: HTMLInp
     cancel() { range.valueAsNumber = value },
     invalid() { field.setAttribute('aria-invalid', 'true') }
   }
+  const group = precisionGesture(host)
+  group.preview(4)
+  if (group.active()) group.cancel()
   const slider = bindPrecisionRange(range, host)
   const entry = bindPrecisionField(field, host, { explicit: true })
   list.showSelected(true)
