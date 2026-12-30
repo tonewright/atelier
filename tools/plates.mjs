@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Draw the A0 research plates. All dimensions below are SVG user units.
+import geometry from '../examples/fold/geometry.js'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const ground = '#0a0b0f'
@@ -64,16 +65,7 @@ const cover = plate('Atelier', 'An open fan of blue and gold threads bends into 
 ])
 
 function fold(angle, x, name, colour) {
-  const rad = angle * Math.PI / 180
-  const dx = round(220 * Math.sin(rad))
-  const dy = round(220 * Math.cos(rad))
-  const strokes = Array.from({length: 52}, (_, i) => {
-    const u = i / 51
-    const a = round(dx + (u - .5) * 211)
-    const b = round(dy + Math.sin(u * Math.PI) * 41 - 41)
-    const c = round(-256 + u * 162)
-    return `<path d="M${c} -32 C${c+73} -178 -42 50 0 0 C56 -66 ${a-80} ${b+26} ${a} ${b} S285 36 308 58"/>`
-  })
+  const { dx, dy, strokes } = geometry(angle)
   return `<g transform="translate(${x} 242)">
 ${label(-290, -167, name, 25, muted)}
 ${label(135, -154, angle + '°', 52, colour, roman)}

@@ -1,6 +1,6 @@
 # Working in Atelier
 
-Atelier is Tonewright's public design system for creative tools. Read the [design brief](DESIGN.md) before changing what an artist sees or does. Check the [roadmap](ROADMAP.md) for what exists today. A0 contains research, decisions and reproducible drawings. A proposal is not a shipped control.
+Atelier is Tonewright's public design system for creative tools. Read the [design brief](DESIGN.md) before changing what an artist sees or does. Check the [roadmap](ROADMAP.md) for what exists today. The [architecture guide](docs/architecture.md) maps the source, generated files and examples. Studies have no compatibility guarantee.
 
 ## Finding things
 
@@ -13,7 +13,7 @@ Atelier is Tonewright's public design system for creative tools. Read the [desig
 
 ### Structure
 
-**Dependencies point one way.** A host may consume Atelier. Atelier must remain usable without a host checkout, private asset library, game, running service or developer account. Keep public examples reproducible from a clean clone.
+**Dependencies point one way.** A host may consume Atelier. Atelier must remain usable without a host checkout, external asset library, running service or developer account. Keep public examples reproducible from a clean clone.
 
 | True of | Home |
 | --- | --- |
@@ -24,11 +24,11 @@ Atelier is Tonewright's public design system for creative tools. Read the [desig
 | Which objects exist, which edits are legal, what gets saved or undone | The host application |
 | How an image is rendered or motion is simulated | The renderer or simulation library |
 
-[Decision 001](docs/decisions/001-boundary.md) owns the boundary. Ensemble and Timbre are intended consumers. Keep their terminology, business rules and storage out of general controls. A second example should test whether the same behaviour fits both applications. Leave an application-specific choice with its owner.
+[Decision 001](docs/decisions/001-boundary.md) owns the boundary. Keep application terminology, business rules and storage out of general controls. Test a second application before promoting a host-specific behaviour into the system. Leave an application-specific choice with its owner.
 
 - **One subject, one implementation.** Keep a rule with the code that owns it. Derive examples and generated files from that source. Review a replacement for old callers and remove obsolete copies in the same change.
 - **Keep modules small.** Split a source file by responsibility before it exceeds 500 lines of code, excluding blanks and comments. Include tests and styles. Generated files belong with their generator. Avoid cycles and catch-all modules named `common`, `util`, `helpers` or `misc`.
-- **Keep dependencies deliberate.** Use the toolchain documented in [Contributing](CONTRIBUTING.md). Check an existing dependency before adding another. Explain its purpose, licence, public cost and alternative. A0 checks need only Git and Node.js.
+- **Keep dependencies deliberate.** Use the toolchain documented in [Contributing](CONTRIBUTING.md). Check an existing dependency before adding another. Explain its purpose, licence, public cost and alternative. Local checks need only Git and Node.js.
 - **Licence.** Project contributions use [GPL-3.0-or-later](LICENSE). Keep applicable notices. Link to third-party examples. Publish only original material or assets cleared for the proposed use.
 
 ### Code
@@ -54,7 +54,7 @@ Start with the artist's task. Name the selection, what should remain visible, th
 - **One test per claim.** Reproduce a defect on the smallest useful example. Extend the test that already owns the claim. Show that it catches a broken case before relying on the fix.
 - **Test the boundary.** Check the outcome an artist or consumer can observe. Include refusal, cancellation or recovery when the operation can lose work. Avoid checks tied only to a private implementation detail.
 - **Control time.** Advance an injected clock or count work in deterministic tests. Keep measured timings in a separate comparison with the input, environment and method recorded.
-- **Keep examples public.** Prefer synthetic data in memory. Clean up scratch files. Keep private captures, local paths, recordings, logs, credentials and personal information out of files, commits, issues and build output.
+- **Keep examples public.** Prefer synthetic data in memory. Clean up scratch files. Publish only material suitable for redistribution. Review filenames, links, metadata and visible content. Keep local paths, logs and personal information out of examples, commits, issues and build output.
 - **State the limits.** A generated drawing tests reproduction. An automated interaction test covers its exercised paths. Neither establishes usability, accessibility conformance or performance in a host.
 
 ## How every change is made
@@ -86,7 +86,7 @@ Cite primary sources beside claims. Pin code links to a revision and useful line
 
 ## Worktrees, commits and landing
 
-- Use a descriptive topic branch such as `docs/compare-views` or `feature/value-entry`. Never use the `codex/` prefix. For concurrent work, use a separate Git worktree and index per task.
+- Use a descriptive topic branch such as `docs/compare-views` or `feature/value-entry`. For concurrent work, use a separate Git worktree and index per task.
 - Keep one coherent change in a commit, including checks and documentation. Use a present-tense subject of at most 72 characters in the form `type(scope): description`. Scope by subject, for example `docs(research): compare ways to restore a view`.
 - Explain the cause, trade-off and limits in the body where useful. Omit co-author trailers, automated credits and attribution footers.
 - Follow [Contributing](CONTRIBUTING.md) for pull requests. Check the branch and tested commit before landing. If the base changed, review and verify the resulting tree again. Never overwrite another contributor's work.

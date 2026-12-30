@@ -6,13 +6,15 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 **Keep the work in sight. Make every edit easy to question.** An artist should be able to inspect a seam, change how it moves and compare the result without losing the seam, the frame or the original.
 
-Atelier is at **A0, research and design direction**. This repository contains the design brief, source studies, original visual experiments and an evaluation plan. There is no installable library yet.
+**A1 · Foundations in progress.** Explore the [workspace layout and typography](docs/foundations.md) or open [the interactive fold study](examples/fold/index.html) from a local checkout. The study runs offline with no build step. There is no installable library yet.
 
 [Design philosophy](DESIGN.md) · [Research](docs/research/README.md) · [Decisions](DECISIONS.md) · [Roadmap](ROADMAP.md)
 
-## A first study
+## Try an edit
 
 ![Two views of the same ribbon, showing how an edit keeps the framing and selection](docs/studies/continuity.svg)
+
+In the interactive study, change the fold angle, compare it with the original and undo the gesture. Try rejecting the next edit to see which value survives. The [visual comparison protocol](docs/decisions/003-visual-baseline.md) explains how to check for regressions.
 
 In this [worked example](docs/studies/continuity.md), a fold changes and the camera stays put. The question is whether someone can identify the difference, explain its cause and undo it in one step. The drawings are proposals, with an original geometric subject anyone can reproduce.
 
@@ -28,8 +30,8 @@ In this [worked example](docs/studies/continuity.md), a fold changes and the cam
 | Find the working rules for this repository | [Working in Atelier](CLAUDE.md) |
 | Propose a change or reproduce the artwork | [Contributing](CONTRIBUTING.md) |
 
-Atelier is independent of [Lumen](https://github.com/tonewright/lumen). Ensemble is the first intended application. A second study in Timbre will test which ideas travel well. You can read, reproduce and challenge the work here without either application.
+Atelier runs without an application checkout. The [architecture guide](docs/architecture.md) explains what belongs in the design system and what stays with each application.
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). References are links to their respective publishers. The original drawings and the scripts that produce them are included here.
+[GPL-3.0-or-later](LICENSE). References are links to their respective publishers. The original drawings and the scripts that produce them are included here. Bundled fonts retain the SIL Open Font License 1.1. See the [Newsreader](foundations/fonts/Newsreader-OFL.txt) and [IBM Plex Sans](foundations/fonts/Plex-OFL.txt) notices.
