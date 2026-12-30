@@ -79,15 +79,17 @@ input { accent-color: var(--gold); width: 100%; margin: 0; min-height: 26px; cur
   width: 67%;
   height: 90%;
   overflow: visible;
+  filter: brightness(var(--brightness, 1)) drop-shadow(0 22px 18px #03071570);
+  transition: filter 180ms;
+}
+:is(.drawing, .detail svg) {
   --pearl: #fffffa;
   --light: #b6eafb;
   --mid: #659cd9;
   --deep: #2e488b;
-  filter: brightness(var(--brightness, 1)) drop-shadow(0 22px 18px #03071570);
-  transition: filter 180ms;
 }
-[data-color=Iris] .drawing { --light: #f7d8fd; --mid: #bd8fdd; --deep: #552879; }
-[data-color=Amber] .drawing { --light: #ffefbd; --mid: #ffb055; --deep: #a63e2a; }
+[data-color=Iris] :is(.drawing, svg) { --light: #f7d8fd; --mid: #bd8fdd; --deep: #552879; }
+[data-color=Amber] :is(.drawing, svg) { --light: #ffefbd; --mid: #ffb055; --deep: #a63e2a; }
 [data-part=Forewings] .hind, [data-part=Hindwings] .fore { display: none; }
 [data-tone=light] { --brightness: 1.85; }
 [data-tone=dark] { --brightness: .32; }

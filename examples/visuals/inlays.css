@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+main:not(.pilot) .inlays, [data-inlay]:not(.chosen) circle { display: none; }
+.pilot .inlays path { opacity: .8; }
+.pilot .chosen path { opacity: 1; }
+.pilot .detail {
+  background: var(--surface-panel);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--surface-line);
+  margin-bottom: 5px;
+}
+.detail svg { width: 100%; display: block; }
+.pilot .inspect { color: var(--gold); padding-inline: 0; }
+.pilot #selectedInlay { display: block; font-weight: 500; margin-bottom: 9px; }
+.pilot.Parts .thin { border: 0; margin-top: 0; }
+.pilot.Materials .group { margin-top: 12px; }
+
+.detail[data-side=Left] svg { transform: scaleX(-1); }

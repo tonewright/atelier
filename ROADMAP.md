@@ -15,9 +15,9 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-A4 is ready for interaction review. The [Lunaria workspace](docs/studies/workspace.md) combines [precise entry](docs/decisions/004-precision-input.md) with a motion trace, bookmarks and comparison at a common frame. The [visual study](docs/studies/visuals.md) remains available for checking the desktop reference.
+The [A5 editing pilot](docs/studies/pilot.md) is ready for review. It adds 180 individually adjustable gold inlays and a magnified material view to the [Lunaria workspace](docs/studies/workspace.md). The [visual study](docs/studies/visuals.md) remains the default layout.
 
-Before the A5 pilot, evaluate whether artists can find exact entry, distinguish the reference from the working copy and return to the same detail after an interruption. Check physical touch, pen and assistive technology alongside the automated browser exercises. Follow the [comparison protocol](docs/decisions/003-visual-baseline.md) for a workspace change.
+Observe whether artists can distinguish similar targets and recover an edit when a filter hides the original selection. Physical device and assistive technology trials remain open. Before promoting a control, check its behaviour in a second application and follow the [comparison protocol](docs/decisions/003-visual-baseline.md).
 
 ## Questions before expanding the system
 

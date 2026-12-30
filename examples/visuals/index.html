@@ -8,12 +8,16 @@
   <link rel="stylesheet" href="study.css">
   <link rel="stylesheet" href="trials.css">
   <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="../../controls/collection.css">
+  <link rel="stylesheet" href="inlays.css">
+  <script defer src="../../controls/collection.js"></script>
   <script defer src="specimen.js"></script>
   <script defer src="settings.js"></script>
   <script defer src="../../controls/precision.js"></script>
   <script defer src="values.js"></script>
   <script defer src="../../patterns/workspace/transport.js"></script>
   <script defer src="workspace.js"></script>
+  <script defer src="inlays.js"></script>
   <script defer src="study.js"></script>
 </head>
 <body>
@@ -102,13 +106,13 @@
     <form method="dialog">
       <div class="space"><div class="eyebrow">Display</div><button value="close" aria-label="Close display settings">✕</button></div>
       <h2 id="dialogTitle">Test a variation</h2>
-      <label>Layout <select id="mode"><option value="study">Visual study</option><option value="workspace">Workspace</option></select></label>
+      <label>Layout <select id="mode"><option value="study">Visual study</option><option value="workspace">Workspace</option><option value="pilot">Editing pilot</option></select></label>
       <label>Typeface <select id="type"><option value="pair">Newsreader + Plex</option><option value="single">Plex only</option><option value="fallback">System fallback</option></select></label>
       <label>Spacing <select id="density"><option value="regular">Regular</option><option value="compact">Compact</option></select></label>
       <label>Labels <select id="labels"><option value="regular">Regular</option><option value="long">Long</option></select></label>
       <label>Overlay <select id="surface"><option value="auto">Follow system</option><option value="solid">Solid</option></select></label>
       <label>UI motion <select id="motion"><option value="auto">Follow system</option><option value="reduced">Reduced</option></select></label>
-      <p class="note">In Workspace, hold B in Physics, Studio or Materials to see the reference. Press H for a clean view. Show baseline restores the display settings temporarily.</p>
+      <p class="note">In Workspace or Editing pilot, hold B in Physics, Studio or Materials to see the reference. Press H for a clean view. Show baseline restores the display settings temporarily.</p>
       <div class="space thin"><button type="button" id="defaults">Restore display</button><button class="done" value="done">Done</button></div>
     </form>
   </dialog>

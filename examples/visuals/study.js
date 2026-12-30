@@ -11,16 +11,17 @@ const palettes = ['Celeste', 'Iris', 'Amber']
 const lights = ['Daylight', 'Candlelight', 'Moonlight']
 const display = ['type','density','labels','surface','motion']
 const initial = () => ({
-  ...settings(), color: 'Celeste', light: 'Daylight', part: 'All', angle: 0,
+  ...settings(), inlays: Object.freeze({}), color: 'Celeste', light: 'Daylight', part: 'All', angle: 0,
   amplitude: 26, period: 0.6, damping: 1.6, frame: 8
 })
 const model = { ...initial(), ...settings(location.hash) }
 let baseline = false
 let previous = 'Studio'
 const histories = new Map()
-let unbindInspector
+let inspectorBindings
 let lastControl
 const workspace = createWorkspace(model, { paint, render, visit, trace })
+const pilot = createPilot(model, workspace)
 
 one('.halo').innerHTML = orbit()
 one('.current svg').innerHTML = specimen('working')
@@ -43,11 +44,12 @@ function inspector() {
         ${stat('Wingspan', '128 mm')}</div>
         <div class="jump"><button data-scene="Materials">Explore finishes <span>↗</span></button></div>`
     case 'Parts':
+      if (pilot.enabled()) return pilot.parts()
       return title('Visible layers', 'Wings') + choices('part', ['All','Forewings','Hindwings']) +
         `<div class="thin">${stat('Visible wings', model.part === 'All' ? '4 / 4' : '2 / 4')}
         <p class="note">Isolation applies only in Parts.</p></div>`
     case 'Materials':
-      return title('Enamel finish', model.color) + choices('color', palettes) +
+      return title('Enamel finish', model.color) + (pilot.enabled() ? pilot.materials() : '') + choices('color', palettes) +
         `<div class="divider">${stat('Inlay', 'Gold')}${stat('Surface', 'Polished')}</div>`
     case 'Physics':
       return title('Joint 01', 'Forewings') + `<div class="group">
@@ -105,7 +107,8 @@ function paint() {
   const { scene, part, angle, light, tone } = model
   const { color } = workspace.working()
   one('.current').dataset.color = color
-  one('.current').dataset.part = scene === 'Parts' ? part : 'All'
+  one('.current').dataset.part = scene === 'Parts' && !pilot.enabled() ? part : 'All'
+  pilot.paint()
   one('.stage').dataset.light = light
   one('.stage').dataset.tone = tone
   one('.stage').style.setProperty('--azimuth', angle + 'deg')
@@ -144,7 +147,7 @@ function applyDisplay() {
 }
 
 function render() {
-  unbindInspector?.()
+  inspectorBindings?.destroy()
   const review = model.scene === 'Review'
   one('main').className = model.scene
   workspace.layout()
@@ -162,9 +165,13 @@ function render() {
   one('aside').innerHTML = inspector()
   applyDisplay()
   const numeric = !!one('aside .value')
-  if (numeric && !histories.has(model.scene)) histories.set(model.scene, parameterHistory())
-  unbindInspector = bindInspector(model, histories.get(model.scene), paint)
-  if (!numeric) paint()
+  if (pilot.enabled() && model.scene === 'Parts') {
+    inspectorBindings = pilot.bind(paint)
+  } else {
+    if (numeric && !histories.has(model.scene)) histories.set(model.scene, parameterHistory())
+    inspectorBindings = bindInspector(model, histories.get(model.scene), paint)
+    if (!numeric) paint()
+  }
 }
 
 function visit(scene) {
@@ -193,7 +200,7 @@ one('#review').onclick = () => {
 }
 one('aside').onclick = event => {
   const target = event.target.closest('button')
-  if (!target || target.classList.contains('reading')) return
+  if (!target || target.classList.contains('reading') || target.closest('.collection')) return
   if (target.dataset.scene) {
     visit(target.dataset.scene)
     one('nav [aria-current=true]').focus()
@@ -238,6 +245,7 @@ one('#baseline').onclick = () => { baseline = !baseline; applyDisplay() }
 one('#reset').onclick = () => {
   histories.clear()
   workspace.reset()
+  pilot.reset()
   lastControl = undefined
   Object.assign(model, initial(), { mode: model.mode })
   previous = 'Studio'

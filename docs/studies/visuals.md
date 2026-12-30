@@ -4,7 +4,7 @@
 
 Open [Lunaria](../../examples/visuals/index.html) from a local checkout. The six scenes use the [desktop workspace pattern](../../patterns/workspace/workspace.css) and one original vector illustration. All artwork, fonts and controls work offline. The enamel colours, dimensions and response curve are illustrative.
 
-Use the default **Visual study** layout for the comparisons below. The [Workspace layout](workspace.md) adds playback, frame bookmarks and a comparison of motion and finish.
+Use the default **Visual study** layout for the comparisons below. The [Workspace layout](workspace.md) adds playback, frame bookmarks and a comparison of motion and finish. The [Editing pilot](pilot.md) also offers a searchable collection and magnified material detail.
 
 ## Make a controlled comparison
 

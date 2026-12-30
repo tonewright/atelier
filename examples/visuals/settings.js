@@ -2,7 +2,7 @@
 const scenes = ['Studio', 'Parts', 'Materials', 'Physics', 'Lighting', 'Review']
 const options = {
   scene: scenes,
-  mode: ['study', 'workspace'],
+  mode: ['study', 'workspace', 'pilot'],
   type: ['pair', 'single', 'fallback'],
   density: ['regular', 'compact'],
   labels: ['regular', 'long'],
