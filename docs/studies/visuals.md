@@ -23,7 +23,7 @@ The URL fragment records the scene, artwork brightness and display settings. For
 
 ## What changes and what stays fixed
 
-The [trial styles](../../examples/visuals/trials.css) load only in this example. The [workspace](../../patterns/workspace/workspace.css) keeps its existing typography, density and surfaces. The study keeps the original faces and regular spacing as its default. There is no evidence yet for replacing them.
+The [workspace preferences](../foundations.md#workspace-preferences) keep the original faces and regular spacing by default. Compact spacing and solid inspectors are independent options. The remaining [trial styles](../../examples/visuals/trials.css) load only in this example. For exact values, cancellation and history in Physics and Lighting, follow the [input study](../decisions/004-precision-input.md).
 
 - **Type and density.** Plex alone and a Georgia/system stack are alternatives. Compact spacing reduces the height of chapter and choice rows. The long title tests wrapping with Latin diacritics. Testing another writing system will require appropriate content and fonts.
 - **Colour and surface.** Brightness changes the artwork independently of control colours. The solid inspector paints an opaque backing around the existing bounds. It keeps the same control positions. Check the [solid contrast pairs](../foundations.md#contrast-on-solid-surfaces) separately from focus indicators on imagery.

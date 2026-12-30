@@ -17,6 +17,8 @@ const initial = () => ({
 let model = { ...initial(), ...settings(location.hash) }
 let baseline = false
 let previous = 'Studio'
+const histories = new Map()
+let unbindInspector
 
 one('.halo').innerHTML = orbit()
 one('.current svg').innerHTML = specimen('working')
@@ -24,11 +26,6 @@ one('.reference svg').innerHTML = specimen('reference')
 one('nav').innerHTML = scenes.map((name, i) =>
   `<button class="chapter" data-scene="${name}"><span class="num">0${i+1}</span>${name}<span aria-hidden="true" class="mark">✦</span></button>`
 ).join('')
-
-function range(key, name, min, max, step = 1) {
-  return `<label class="value"><span class="space">${name}<output id="${key}Reading" for="${key}"></output></span>
-    <input id="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${model[key]}"></label>`
-}
 
 function choices(key, names) {
   return `<div class="group compact">${names.map(name =>
@@ -52,13 +49,13 @@ function inspector() {
         `<div class="divider">${stat('Inlay', 'Gold')}${stat('Surface', 'Polished')}</div>`
     case 'Physics':
       return title('Joint 01', 'Forewings') + `<div class="group">
-        ${range('amplitude', 'Swing limit', 5, 36)}
-        ${range('period', 'Period', 0.3, 1.2, 0.05)}
-        ${range('damping', 'Damping', 0, 4, 0.1)}</div>
+        ${parameterRow('amplitude', model)}
+        ${parameterRow('period', model)}
+        ${parameterRow('damping', model)}</div>
         <div class="thin">${stat('Sample rate', '60 Hz')}</div>`
     case 'Lighting':
       return title('Studio light', model.light) + choices('light', lights) +
-        `<div class="figure" id="degrees"></div>${range('angle','Key rotation',-90,90)}`
+        `<div class="figure" id="degrees"></div>${parameterRow('angle', model)}`
     case 'Review':
       return title('Comparison','Finishes') + `<div class="group compact">
         ${stat('Reference', 'Celeste')}${stat('Working copy', model.color)}</div>
@@ -83,9 +80,6 @@ function trace() {
   one('.chart b').style.left = one('.chart i').style.left = frame / 1.2 + '%'
   one('.chart i').style.top = y(samples[frame]) + '%'
   one('.distance output').textContent = signed(samples[frame])
-  one('#amplitudeReading').textContent = amplitude + '°'
-  one('#periodReading').textContent = Math.round(period * 1000) + ' ms'
-  one('#dampingReading').textContent = damping.toFixed(1) + ' /s'
   one('#peak').onclick = () => {
     model.frame = samples.findIndex((v,i) => i && v >= samples[i-1] && v > samples[i+1])
     trace()
@@ -103,8 +97,7 @@ function paint() {
   one('.current').style.setProperty('--swing', '0deg')
   if (scene === 'Physics') trace()
   if (scene === 'Lighting') {
-    one('#degrees').textContent = one('#angleReading').textContent =
-      (angle < 0 ? '−' : angle > 0 ? '+' : '') + Math.abs(angle) + '°'
+    one('#degrees').textContent = reading('angle', model.angle)
   }
   for (const control of all('[data-tone]')) control.setAttribute('aria-pressed', control.dataset.tone === tone)
 }
@@ -127,6 +120,7 @@ function applyDisplay() {
 }
 
 function render() {
+  unbindInspector?.()
   const review = model.scene === 'Review'
   one('main').className = model.scene
   one('#chapter').textContent = model.scene
@@ -141,7 +135,10 @@ function render() {
     ? '-374 -377 748 680' : '-320 -264 640 554')
   one('aside').innerHTML = inspector()
   applyDisplay()
-  paint()
+  const numeric = !!one('aside .value')
+  if (numeric && !histories.has(model.scene)) histories.set(model.scene, parameterHistory())
+  unbindInspector = bindInspector(model, histories.get(model.scene), paint)
+  if (!numeric) paint()
 }
 
 function visit(scene) {
@@ -157,7 +154,7 @@ one('nav').onclick = event => {
 one('#review').onclick = () => visit(model.scene === 'Review' ? previous : 'Review')
 one('aside').onclick = event => {
   const target = event.target.closest('button')
-  if (!target) return
+  if (!target || target.classList.contains('reading')) return
   if (target.dataset.scene) {
     visit(target.dataset.scene)
     one('nav [aria-current=true]').focus()
@@ -170,8 +167,8 @@ one('aside').onclick = event => {
 }
 one('main').oninput = event => {
   const field = event.target
-  if (field.type !== 'range') return
-  model[field.id === 'scrub' ? 'frame' : field.id] = field.valueAsNumber
+  if (field.id !== 'scrub') return
+  model.frame = field.valueAsNumber
   paint()
 }
 for (const item of all('[data-tone]')) item.onclick = () => {
@@ -179,8 +176,8 @@ for (const item of all('[data-tone]')) item.onclick = () => {
   applyDisplay()
   paint()
 }
-one('#options').onclick = () => one('dialog').showModal()
-one('dialog').onchange = e => {
+one('#options').onclick = () => one('#display').showModal()
+one('#display').onchange = e => {
   model[e.target.id] = e.target.value
   baseline = false
   applyDisplay()
@@ -191,6 +188,7 @@ one('#defaults').onclick = () => {
 }
 one('#baseline').onclick = () => { baseline = !baseline; applyDisplay() }
 one('#reset').onclick = () => {
+  histories.clear()
   model = initial()
   previous = 'Studio'
   render()

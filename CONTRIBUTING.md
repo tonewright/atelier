@@ -32,7 +32,7 @@ For a foundation change, edit [the token source](foundations/roles.tokens.json),
 
 For a workspace refactor, [compare all affected views](docs/decisions/003-visual-baseline.md) with the same inputs before and after the change. Use a reproducible public example in the pull request. Document the environments you checked and any missing coverage.
 
-For changes to the visual study, use the [scene matrix](docs/studies/visuals.md) and record the viewport and display settings. An optional [browser check](docs/studies/visuals.md#reproduce-the-checks) exercises the matrix with Chrome.
+For changes to the visual study, use the [scene matrix](docs/studies/visuals.md) and record the viewport and display settings. The optional [Chrome setup](docs/studies/visuals.md#reproduce-the-checks) supports both browser checks. Run `node tools/check-scenes.mjs` for scene layout and `node tools/check-input.mjs` for [precision input and recovery](docs/decisions/004-precision-input.md). Exercise the affected controls by hand as well. Report which devices and browsers you used.
 
 ## Open a pull request
 

@@ -9,7 +9,8 @@ Each decision has an owner below. Change the owner document first. If a later de
 | What survives a tool change or a failed edit | [002. Editing continuity](docs/decisions/002-continuity.md) | Proposed for testing |
 | Directory structure, dependencies and generated output | [Architecture](docs/architecture.md) | Current |
 | Visual regression checks and approval of changes | [003. Visual baseline](docs/decisions/003-visual-baseline.md) | Review protocol |
-| Typography, colour, layout, roles and the interactive study | [Foundations](docs/foundations.md) | A1 study |
+| Precise values, gesture boundaries and numeric history | [004. Precision input](docs/decisions/004-precision-input.md) | A3 evaluation |
+| Typography, colour, layout and display defaults | [Foundations](docs/foundations.md) | Desktop reference |
 | Desktop visual trials, settings and measured coverage | [Lunaria](docs/studies/visuals.md) | A2 study |
 | What evidence supports a shared component | [Systems study](docs/research/systems.md) | Proposed review criteria |
 | How to evaluate a design | [Evaluation protocol](docs/evaluation.md) | Planned tests |

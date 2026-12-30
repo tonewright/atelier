@@ -43,8 +43,10 @@ function render({value, confirmed, canUndo, canRedo, state, failed}) {
   byId('reset').disabled = value === 30 && !active
   byId('minus').disabled = value === 0
   byId('plus').disabled = value === 90
-  field.value = value
-  field.removeAttribute('aria-invalid')
+  if (!entry.editing()) {
+    field.value = value
+    field.removeAttribute('aria-invalid')
+  }
   angle.value = value
   angle.setAttribute('aria-valuetext', value + ' degrees')
   statusText.dataset.state = state
@@ -75,44 +77,32 @@ function set(n) {
 }
 
 function cancelEdit() {
-  if (dragging) suppressDrag = true
   direct = null
+  slider.cancel()
   host.cancel()
   angle.focus()
 }
 
-function enterValue() {
-  if (!field.validity.valid) {
-    field.setAttribute('aria-invalid', 'true')
+const slider = bindPrecisionRange(angle, {
+  read: () => host.read().value,
+  preview: host.preview,
+  commit,
+  cancel: host.cancel
+})
+const entry = bindPrecisionField(field, {
+  preview: host.preview,
+  commit,
+  cancel: cancelEdit,
+  discard: host.cancel,
+  invalid() {
+    // Even an incomplete draft supersedes a pending reply.
+    host.cancel()
     statusText.dataset.state = 'rejected'
     statusText.textContent = 'Enter a whole number from 0 to 90.'
-    return
   }
-  if (field.valueAsNumber !== host.read().value) set(field.valueAsNumber)
-  else render(host.read())
-}
-
-field.addEventListener('change', enterValue)
-field.addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); enterValue() }
 })
-let dragging = false
-let suppressDrag = false
-let direct = null
-angle.onpointerdown = () => { dragging = true; suppressDrag = false }
-angle.onpointercancel = () => { dragging = false; suppressDrag = true; host.cancel() }
-window.addEventListener('pointerup', () => { dragging = false })
-angle.onkeydown = e => { if (!dragging && e.key !== 'Escape') suppressDrag = false }
-angle.oninput = () => {
-  // Native range inputs keep sending events after Escape until the pointer lifts.
-  if (suppressDrag) angle.value = host.read().value
-  else host.preview(angle.valueAsNumber)
-}
-angle.onchange = () => {
-  if (suppressDrag) angle.value = host.read().value
-  else if (host.read().state === 'preview') commit()
-}
 
+let direct = null
 const diagram = byId('working').querySelector('svg')
 function point(e) {
   const local = new DOMPoint(e.clientX, e.clientY).matrixTransform(diagram.getScreenCTM().inverse())
@@ -130,19 +120,22 @@ diagram.onpointerdown = e => {
 diagram.onpointermove = e => { if (e.pointerId === direct) point(e) }
 diagram.onpointerup = e => {
   if (e.pointerId !== direct) return
+  point(e)
   direct = null
   commit()
 }
-diagram.onlostpointercapture = e => {
+diagram.onpointercancel = diagram.onlostpointercapture = e => {
   if (e.pointerId === direct) cancelEdit()
 }
-window.addEventListener('blur', () => { if (direct !== null || dragging) cancelEdit() })
-byId('plus').onclick = () => set(host.read().value + 1)
-byId('minus').onclick = () => set(host.read().value - 1)
+window.addEventListener('blur', () => { if (direct !== null) cancelEdit() })
+byId('plus').onclick = () => entry.step(1)
+byId('minus').onclick = () => entry.step(-1)
 byId('reset').onclick = () => set(30)
 byId('undo').onclick = () => host.step()
 byId('redo').onclick = () => host.step(true)
-byId('cancel').onclick = cancelEdit
+// Keep focus in the draft until Cancel runs. Blurring first would accept it.
+byId('cancel').onmousedown = e => { if (entry.editing()) e.preventDefault() }
+byId('cancel').onclick = entry.cancel
 byId('retry').onclick = () => { set(host.read().failed); angle.focus() }
 
 function changeView() {
@@ -156,7 +149,7 @@ byId('edit').onclick = () => { location.hash = 'edit' }
 byId('compare').onclick = () => { location.hash = 'compare' }
 window.addEventListener('hashchange', changeView)
 window.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && (dragging || e.target === field || ['preview','waiting'].includes(host.read().state))) {
+  if (e.key === 'Escape' && ['preview','waiting'].includes(host.read().state)) {
     e.preventDefault()
     cancelEdit()
   }

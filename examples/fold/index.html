@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../foundations/fonts.css">
   <link rel="stylesheet" href="study.css">
   <noscript><style>main,footer,.views,.tools{display:none}</style></noscript>
+  <script defer src="../../controls/precision.js"></script>
   <script defer src="edit.js"></script>
   <script defer src="geometry.js"></script>
   <script defer src="study.js"></script>
@@ -46,10 +47,10 @@
     </section>
     <section class="inspector" aria-label="Fold settings">
       <div class="between"><h2>Fold angle</h2><button id="reset" title="Restore 30 degrees">Reset</button></div>
-      <div class="readout"><label for="number" class="sr">Enter angle in degrees</label><input id="number" type="number" min="0" max="90" value="38" required><span>°</span></div>
+      <div class="readout"><label for="number" class="sr">Enter angle in degrees</label><input id="number" aria-describedby="status" type="number" min="0" max="90" value="38" required><span>°</span></div>
       <div class="rangeRow">
         <button id="minus" aria-label="Decrease angle">−</button>
-        <input aria-label="Fold angle" id="range" min="0" max="90" type="range" value="38">
+        <input aria-label="Fold angle" id="range" aria-describedby="status" min="0" max="90" type="range" value="38">
         <button id="plus" aria-label="Increase angle">+</button>
       </div>
       <div class="between ends"><span>0°</span><span>90°</span></div>

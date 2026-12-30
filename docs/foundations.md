@@ -32,6 +32,17 @@ Keep `face.workspace` distinct from `face.label`. Both start with IBM Plex Sans.
 
 The bundled WOFF2 assets are the Latin variable subsets from [Newsreader 6.0.2](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/6.0.2) and [IBM Plex Sans 6.0.1](https://www.npmjs.com/package/@fontsource-variable/ibm-plex-sans/v/6.0.1). Keep the [Newsreader](../foundations/fonts/Newsreader-OFL.txt) and [Plex](../foundations/fonts/Plex-OFL.txt) notices with them. Other scripts require separate coverage and shaping checks.
 
+## Workspace preferences
+
+Use Newsreader for titles and prominent quantities, IBM Plex Sans for controls and regular spacing by default. Keep the inspector open to the artwork unless the system requests reduced transparency or the artist chooses a solid surface.
+
+The [workspace preferences](../patterns/workspace/preferences.css) work independently on the document root. Omit both attributes for the defaults.
+
+- `data-density="compact"` reduces chapter and choice row heights and group spacing. It keeps the font pairing.
+- `data-surface="solid"` gives the inspector an opaque backing without moving its controls. In automatic mode the workspace follows `prefers-reduced-transparency` where supported.
+
+Try either option in [Lunaria](studies/visuals.md). A host decides how to remember the choice.
+
 ## Light, ink and interaction
 
 The field starts at `#0a0b0f`. A radial wash mixes 35% `stage.haze` into `surface.panel` at the centre, passes through `stage.falloff` at 46% and returns to the panel at 73%. Thin rules use white at 12% over the local ground. A flattened grey line changes with respect to the image underneath it.

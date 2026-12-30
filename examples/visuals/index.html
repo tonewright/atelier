@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="trials.css">
   <script defer src="specimen.js"></script>
   <script defer src="settings.js"></script>
+  <script defer src="../../controls/precision.js"></script>
+  <script defer src="values.js"></script>
   <script defer src="study.js"></script>
 </head>
 <body>
@@ -65,14 +67,20 @@
       <div class="distance"><output for="scrub"></output></div>
     </div>
     <footer>
-      <button id="reset">Reset study</button>
+      <div class="row historyTools">
+        <button id="reset">Reset study</button>
+        <div class="row" id="history" hidden>
+          <button id="undoValue" aria-label="Undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h10a5 5 0 0 1 0 10H9"/></svg></button>
+          <button id="redoValue" aria-label="Redo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l5 5-5 5m5-5H8a5 5 0 0 0 0 10h3"/></svg></button>
+        </div>
+      </div>
       <div class="row centerTools" role="group" aria-label="Artwork lightness">
         <button data-tone="natural">Original</button><button data-tone="light">Light</button><button data-tone="dark">Dark</button>
       </div>
       <div class="row rightTools"><button id="baseline" aria-pressed="false" disabled>Show baseline</button></div>
     </footer>
   </main>
-  <dialog aria-labelledby="dialogTitle">
+  <dialog id="display" aria-labelledby="dialogTitle">
     <form method="dialog">
       <div class="space"><div class="eyebrow">Display</div><button value="close" aria-label="Close display settings">✕</button></div>
       <h2 id="dialogTitle">Test a variation</h2>
@@ -83,6 +91,23 @@
       <label>UI motion <select id="motion"><option value="auto">Follow system</option><option value="reduced">Reduced</option></select></label>
       <p class="note">Show baseline switches off the trial settings, keeping the scene and artwork fixed.</p>
       <div class="space thin"><button type="button" id="defaults">Restore display</button><button class="done" value="done">Done</button></div>
+    </form>
+  </dialog>
+  <dialog id="exact" aria-labelledby="entryTitle">
+    <form novalidate>
+      <div class="eyebrow">Exact value</div>
+      <h2 id="entryTitle"></h2>
+      <div class="row entryRow">
+        <button type="button" id="decrease" aria-label="Decrease one step">−</button>
+        <div class="row digits">
+          <input type="number" id="precise" required aria-describedby="entryMessage">
+          <span id="entryUnit"></span>
+        </div>
+        <button type="button" id="increase" aria-label="Increase one step">+</button>
+      </div>
+      <p class="note" role="status" id="entryMessage"></p>
+      <div class="space stat"><span>Original</span><strong id="entryOriginal"></strong></div>
+      <div class="space thin"><button type="button" id="discard">Cancel</button><button type="submit" class="done" id="accept">Apply</button></div>
     </form>
   </dialog>
 </body>
