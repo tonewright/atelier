@@ -2,6 +2,7 @@
 const scenes = ['Studio', 'Parts', 'Materials', 'Physics', 'Lighting', 'Review']
 const options = {
   scene: scenes,
+  mode: ['study', 'workspace'],
   type: ['pair', 'single', 'fallback'],
   density: ['regular', 'compact'],
   labels: ['regular', 'long'],
@@ -23,4 +24,8 @@ function displacement(frame, amplitude, period, damping) {
   return amplitude * Math.sin(2 * Math.PI * t / period) * Math.exp(-damping * t)
 }
 
-if (typeof module !== 'undefined') module.exports = { settings, displacement, scenes }
+function sampleAt(settings, frame) {
+  return displacement(frame, settings.amplitude, settings.period, settings.damping)
+}
+
+if (typeof module !== 'undefined') module.exports = { settings, displacement, sampleAt, scenes }

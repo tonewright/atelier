@@ -6,7 +6,7 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 **Keep the work in sight. Make every edit easy to question.** An artist should be able to inspect a seam, change how it moves and compare the result without losing the seam, the frame or the original.
 
-**A3 · Precision input.** Open [Lunaria](examples/visuals/index.html) from a local checkout. Choose **Physics**, select **600 ms** and type **750**. Watch the curve change, then press Escape to recover the original. Try the [same gesture](docs/decisions/004-precision-input.md) with a signed angle in **Lighting**.
+**A4 · Creative workspaces.** Open the [Lunaria workspace](examples/visuals/index.html#scene=Physics&mode=workspace) from a local checkout. Play the wing motion, bookmark a frame and select **600 ms** to change the period. Hold **B** for the reference or choose **Compare** to inspect the two poses together. The [workspace guide](docs/studies/workspace.md) walks through a change that reverses the sign of the reading.
 
 The [visual study](docs/studies/visuals.md) covers six desktop scenes. Open **Display** to try compact spacing or a solid inspector independently. Both examples work offline without a build step. There is no installable library yet.
 
@@ -26,6 +26,7 @@ In this [worked example](docs/studies/continuity.md), a fold changes and the cam
 
 | If you want to… | Read |
 | --- | --- |
+| Try precise entry and recover an interrupted edit | [Precision input](docs/decisions/004-precision-input.md) |
 | Find the source of a colour, typeface or layout | [Foundations](docs/foundations.md) |
 | Understand the visual and interaction choices | [Design philosophy](DESIGN.md) |
 | See how creative tools handle difficult trade-offs | [Workspace studies](docs/research/workspaces.md) |

@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+.withPlayback #playback { gap: 2px; margin: 0; }
+#playback button, #frameActions button { padding: 0 7px; min-width: 32px; }
+#frameActions { gap: 2px; }
+#mark[aria-pressed=true] path { fill: currentColor; }
+.referenceTools, .marks { display: flex; flex-wrap: wrap; gap: 4px; }
+.referenceTools button, .marks button { padding-inline: 7px; }
+.referenceTools button:enabled, .marks button { color: var(--gold); }
+#restore { background: var(--surface-panel); z-index: 3; }
+.uncluttered :is(header, footer, .left, aside, .scope) { visibility: hidden; }
+.peeking aside { opacity: 0; pointer-events: none; }
+.peeking .chartTitle { color: var(--gold); }
+@media (max-width: 975px) {
+  .withPlayback p { font-size: 13px; white-space: nowrap; }
+  .withPlayback #playback { gap: 0; }
+  #frameActions button { padding-inline: 4px; }
+}

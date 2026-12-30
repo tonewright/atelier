@@ -14,11 +14,13 @@ const initial = () => ({
   ...settings(), color: 'Celeste', light: 'Daylight', part: 'All', angle: 0,
   amplitude: 26, period: 0.6, damping: 1.6, frame: 8
 })
-let model = { ...initial(), ...settings(location.hash) }
+const model = { ...initial(), ...settings(location.hash) }
 let baseline = false
 let previous = 'Studio'
 const histories = new Map()
 let unbindInspector
+let lastControl
+const workspace = createWorkspace(model, { paint, render, visit, trace })
 
 one('.halo').innerHTML = orbit()
 one('.current svg').innerHTML = specimen('working')
@@ -57,6 +59,7 @@ function inspector() {
       return title('Studio light', model.light) + choices('light', lights) +
         `<div class="figure" id="degrees"></div>${parameterRow('angle', model)}`
     case 'Review':
+      if (workspace.enabled()) return workspace.review()
       return title('Comparison','Finishes') + `<div class="group compact">
         ${stat('Reference', 'Celeste')}${stat('Working copy', model.color)}</div>
         <div class="divider">${choices('color',palettes)}</div>
@@ -69,26 +72,38 @@ function signed(n) {
   return (magnitude === '0.0' ? '' : n < 0 ? '−' : '+') + magnitude + '°'
 }
 
+let curve
 function trace() {
-  const { amplitude, period, damping, frame } = model
-  const samples = Array.from({length:121}, (_, i) => displacement(i, amplitude, period, damping))
+  const { frame } = model
+  const working = workspace.working()
+  const { amplitude, period, damping } = working
   const y = angle => 50 - angle * 1.2
-  one('.chart path').setAttribute('d', samples.map((v,i) => (i ? 'L' : 'M') + i + ' ' + y(v)).join(''))
+  if (!curve || amplitude !== curve.amplitude || period !== curve.period || damping !== curve.damping) {
+    const samples = Array.from({length:121}, (_, i) => sampleAt(working, i))
+    curve = { amplitude, period, damping, samples }
+    one('.chart path').setAttribute('d', samples.map((v,i) => (i ? 'L' : 'M') + i + ' ' + y(v)).join(''))
+  }
+  const { samples } = curve
+  if (workspace.inMotion()) workspace.frameControls()
   one('#frame').textContent = 'Frame ' + frame + ' / 120'
   one('#scrub').value = frame
   one('#scrub').setAttribute('aria-valuetext', 'Frame ' + frame + ', ' + signed(samples[frame]))
   one('.chart b').style.left = one('.chart i').style.left = frame / 1.2 + '%'
   one('.chart i').style.top = y(samples[frame]) + '%'
   one('.distance output').textContent = signed(samples[frame])
-  one('#peak').onclick = () => {
-    model.frame = samples.findIndex((v,i) => i && v >= samples[i-1] && v > samples[i+1])
-    trace()
-  }
   one('.current').style.setProperty('--swing', -samples[frame] + 'deg')
 }
 
+one('#peak').onclick = one('#jumpPeak').onclick = () => {
+  workspace.stop()
+  const { samples } = curve
+  model.frame = samples.findIndex((v,i) => i && v >= samples[i-1] && v > samples[i+1])
+  trace()
+}
+
 function paint() {
-  const { scene, part, color, angle, light, tone } = model
+  const { scene, part, angle, light, tone } = model
+  const { color } = workspace.working()
   one('.current').dataset.color = color
   one('.current').dataset.part = scene === 'Parts' ? part : 'All'
   one('.stage').dataset.light = light
@@ -96,6 +111,15 @@ function paint() {
   one('.stage').style.setProperty('--azimuth', angle + 'deg')
   one('.current').style.setProperty('--swing', '0deg')
   if (scene === 'Physics') trace()
+  if (scene === 'Review') {
+    const compare = workspace.enabled()
+    const ref = workspace.reference()
+    one('.reference').dataset.color = compare ? ref.color : 'Celeste'
+    for (const [selector, source] of [['.reference', ref], ['.current', model]]) {
+      const value = compare ? sampleAt(source, model.frame) : 0
+      one(selector).style.setProperty('--swing', -value + 'deg')
+    }
+  }
   if (scene === 'Lighting') {
     one('#degrees').textContent = reading('angle', model.angle)
   }
@@ -123,6 +147,7 @@ function render() {
   unbindInspector?.()
   const review = model.scene === 'Review'
   one('main').className = model.scene
+  workspace.layout()
   one('#chapter').textContent = model.scene
   one('#review span').textContent = review ? 'Exit comparison' : 'Compare'
   one('#review').setAttribute('aria-pressed', review)
@@ -131,8 +156,9 @@ function render() {
   one('.reference').hidden = one('.current .tag').hidden = !review
   one('.scope').hidden = model.scene !== 'Physics'
   // Fit the whole sweep at both signed limits without reframing between samples.
-  one('.current svg').setAttribute('viewBox', model.scene === 'Physics'
-    ? '-374 -377 748 680' : '-320 -264 640 554')
+  const moving = model.scene === 'Physics' || (review && workspace.enabled())
+  one('.current svg').setAttribute('viewBox', moving ? '-374 -377 748 680' : '-320 -264 640 554')
+  one('.reference svg').setAttribute('viewBox', review && moving ? '-374 -377 748 680' : '-320 -264 640 554')
   one('aside').innerHTML = inspector()
   applyDisplay()
   const numeric = !!one('aside .value')
@@ -151,13 +177,30 @@ one('nav').onclick = event => {
   const tab = event.target.closest('button')
   if (tab) visit(tab.dataset.scene)
 }
-one('#review').onclick = () => visit(model.scene === 'Review' ? previous : 'Review')
+one('aside').addEventListener('focusin', e => {
+  if (model.scene === 'Review') return
+  const { id, dataset } = e.target
+  lastControl = id ? '#' + id : dataset.action ? `[data-action="${dataset.action}"]` : undefined
+})
+one('#review').onclick = () => {
+  const returning = model.scene === 'Review'
+  visit(returning ? previous : 'Review')
+  if (workspace.enabled() && returning) {
+    const target = lastControl && one('aside ' + lastControl)
+    if (target) target.focus()
+    else one('nav [aria-current=true]').focus()
+  }
+}
 one('aside').onclick = event => {
   const target = event.target.closest('button')
   if (!target || target.classList.contains('reading')) return
   if (target.dataset.scene) {
     visit(target.dataset.scene)
     one('nav [aria-current=true]').focus()
+    return
+  }
+  if (model.scene === 'Review' && workspace.enabled()) {
+    workspace.reviewAction(target)
     return
   }
   const [key, value] = target.dataset.action.split(':')
@@ -168,6 +211,7 @@ one('aside').onclick = event => {
 one('main').oninput = event => {
   const field = event.target
   if (field.id !== 'scrub') return
+  workspace.stop()
   model.frame = field.valueAsNumber
   paint()
 }
@@ -179,6 +223,10 @@ for (const item of all('[data-tone]')) item.onclick = () => {
 one('#options').onclick = () => one('#display').showModal()
 one('#display').onchange = e => {
   model[e.target.id] = e.target.value
+  if (e.target.id === 'mode') {
+    render()
+    return
+  }
   baseline = false
   applyDisplay()
 }
@@ -189,7 +237,9 @@ one('#defaults').onclick = () => {
 one('#baseline').onclick = () => { baseline = !baseline; applyDisplay() }
 one('#reset').onclick = () => {
   histories.clear()
-  model = initial()
+  workspace.reset()
+  lastControl = undefined
+  Object.assign(model, initial(), { mode: model.mode })
   previous = 'Studio'
   render()
 }

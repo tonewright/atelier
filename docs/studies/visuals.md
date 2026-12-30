@@ -4,13 +4,15 @@
 
 Open [Lunaria](../../examples/visuals/index.html) from a local checkout. The six scenes use the [desktop workspace pattern](../../patterns/workspace/workspace.css) and one original vector illustration. All artwork, fonts and controls work offline. The enamel colours, dimensions and response curve are illustrative.
 
+Use the default **Visual study** layout for the comparisons below. The [Workspace layout](workspace.md) adds playback, frame bookmarks and a comparison of motion and finish.
+
 ## Make a controlled comparison
 
 Start with **Materials**, choose **Iris** and open **Compare**. The left moth keeps the Celeste finish. The right moth uses Iris. Changing the lighting or artwork brightness affects both. Use **Exit comparison** to return to the previous scene.
 
 Open **Display**, change one setting and choose **Done**. Switch between **Show baseline** and **Show trial** in the footer. The artwork, scene, light, finish and sample frame stay fixed. Display settings follow system preferences for reduced motion and transparency where supported. The switches can request further reduction. **Restore display** clears only the display settings. **Reset study** also restores the sample.
 
-The URL fragment records the scene, artwork brightness and display settings. For example, append `#scene=Physics&density=compact&surface=solid` to the local page address. Finish, isolation, lighting controls, sample frame and temporary baseline inspection are session state.
+The URL fragment records the layout, scene, artwork brightness and display settings. For example, append `#scene=Physics&density=compact&surface=solid` to the local page address. Finish, isolation, lighting controls, sample frame and temporary baseline inspection are session state.
 
 | Scene | Try | Inspect |
 | --- | --- | --- |
@@ -44,7 +46,7 @@ To reproduce the [Studio preview](lunaria.png), use `node tools/check-scenes.mjs
 
 ### Recorded desktop pass
 
-Chrome 159 on Windows, device scale 1, en-US, 30 December 2026. Each size ran all six scenes in the default configuration, then again with system fallback, compact spacing, long labels, solid surfaces and reduced motion together.
+Chrome 159 on Windows, device scale 1, en-US, 30 December 2026. The table covers the Visual study layout. Each size ran all six scenes in the default configuration, then again with system fallback, compact spacing, long labels, solid surfaces and reduced motion together.
 
 | Viewport in CSS pixels | Regular | Combined trial |
 | --- | ---: | ---: |
