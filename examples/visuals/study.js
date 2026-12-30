@@ -246,8 +246,9 @@ one('#reset').onclick = () => {
 window.onhashchange = () => {
   const next = settings(location.hash)
   if (Object.keys(next).every(k => next[k] === model[k])) return
-  Object.assign(model,next)
+  const { scene, ...options } = next
+  Object.assign(model, options)
   baseline = false
-  render()
+  visit(scene)
 }
 render()

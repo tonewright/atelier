@@ -101,7 +101,6 @@ function createWorkspace(model, { paint, render, visit, trace }) {
   window.addEventListener('keydown', e => {
     if (!enabled() || e.defaultPrevented || e.isComposing || one('dialog[open]')) return
     const key = e.key.toLowerCase()
-    if (key !== 'b') peek(false)
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
     if (key === 'escape' && !one('#restore').hidden) clean(false)
     else if (key === 'escape' && model.scene === 'Review') one('#review').click()
@@ -124,7 +123,10 @@ function createWorkspace(model, { paint, render, visit, trace }) {
   document.addEventListener('pointerdown', beforeAction, true)
   document.addEventListener('click', beforeAction, true)
   document.addEventListener('keydown', e => {
-    if (enabled() && (e.target.matches('aside *, #scrub') || e.ctrlKey || e.metaKey)) transport.pause()
+    if (!enabled()) return
+    // Restore the working picture before a slider can open its editor.
+    if (e.key.toLowerCase() !== 'b') peek(false)
+    if (e.target.matches('aside *, #scrub') || e.ctrlKey || e.metaKey) transport.pause()
   }, true)
 
   function layout() {
