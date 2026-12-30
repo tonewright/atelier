@@ -32,6 +32,7 @@ function inkLabels() {
   const copy = inkNames[language.value]
   return {
     ...copy,
+    degrees: value => region.number.format(value) + '°',
     well: id => copy[id],
     name: hex => copy.names[samples.indexOf(hex)] ?? copy.custom
   }
@@ -55,6 +56,7 @@ function indexInks() {
 }
 
 const picker = bindColourPicker(document.querySelector('.at-colour'), {
+  entry: entryFormat,
   wells: Object.keys(inks), palette: samples, messages: inkLabels(),
   read: id => inks[id],
   preview: paintInk,

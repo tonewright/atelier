@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import type { NumberEntry } from './precision.js'
+
 export interface ColourMessages<Id extends string> {
   well: (id: Id) => string
   /** Name a normalized #RRGGBB colour, including values outside the palette. */
   name: (hex: string) => string
+  /** The code is isolated left to right in a right-to-left context. */
+  reading?: (name: string, code: string) => string
+  degrees?: (value: number) => string
   palette: string
   hex: string
   hue: string
@@ -17,6 +22,7 @@ export interface ColourMessages<Id extends string> {
 }
 
 export interface ColourOptions<Id extends string> {
+  entry?: NumberEntry
   wells: readonly Id[]
   palette: readonly string[]
   messages: ColourMessages<NoInfer<Id>>

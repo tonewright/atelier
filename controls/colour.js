@@ -33,7 +33,7 @@ function fromHSV({ h, s, v }) {
 
 let nextColourStatus = 0
 
-function bindColourPicker(root, { wells, palette, messages, read, preview, commit }) {
+function bindColourPicker(root, { wells, palette, messages, read, preview, commit, entry }) {
   const doc = root.ownerDocument
   const colour = value => {
     const hex = colourHex(value)
@@ -67,6 +67,10 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
   const hue = one('.at-hue')
   const fields = [...root.querySelectorAll('.at-channels input')]
   const [hex, saturation, brightness] = fields
+  const numbers = new Map()
+  if (entry) {
+    for (const field of [saturation, brightness]) numbers.set(field, localNumber(field, entry, lifetime.signal))
+  }
   const status = one('[role=status]')
   let statusId
   do { statusId = 'at-colour-status-' + ++nextColourStatus } while (doc.getElementById(statusId))
@@ -109,7 +113,8 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
   function pending() { return !!invalid || draft !== saved.get(target) }
   function reading(value) {
     const code = root.matches(':dir(rtl)') ? '\u2066' + value + '\u2069' : value
-    return messages.name(value) + ' ' + code
+    const name = messages.name(value)
+    return messages.reading ? messages.reading(name, code) : name + ' ' + code
   }
   function render(editing) {
     for (const [id, button] of buttons) {
@@ -128,10 +133,11 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
     plane.style.setProperty('--at-y', (100 - hsv.v) + '%')
     plane.style.setProperty('--at-ink', draft)
     hue.value = Math.round(hsv.h)
-    hue.setAttribute('aria-valuetext', hue.value + '°')
+    hue.setAttribute('aria-valuetext', messages.degrees?.(hue.valueAsNumber) ?? hue.value + '°')
     const values = [draft, Math.round(hsv.s), Math.round(hsv.v)]
     fields.forEach((field, i) => {
-      if (field !== editing) field.value = values[i]
+      if (numbers.has(field)) numbers.get(field).write(values[i], field === editing)
+      else if (field !== editing) field.value = values[i]
       if (field === invalid) {
         field.setAttribute('aria-invalid', 'true')
         field.setAttribute('aria-describedby', status.id)
@@ -181,8 +187,9 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
     render(editing)
   }
   for (const field of fields) {
-    listen(field, 'input', () => {
-      const value = field === hex ? colourHex(field.value) : field.valueAsNumber
+    function update() {
+      const value = field === hex ? colourHex(field.value)
+        : numbers.has(field) ? numbers.get(field).read() : field.valueAsNumber
       if (value === null || !field.validity.valid) {
         invalid = field
         render(field)
@@ -193,7 +200,9 @@ function bindColourPicker(root, { wells, palette, messages, read, preview, commi
         hsv[field === saturation ? 's' : 'v'] = value
         choose(null, field)
       }
-    })
+    }
+    listen(field, 'input', event => { if (!event.isComposing) update() })
+    listen(field, 'compositionend', update)
   }
   // A native range can still emit input after Escape until the pointer lifts.
   listen(hue, 'pointerdown', event => {

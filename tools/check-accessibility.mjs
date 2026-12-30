@@ -122,7 +122,7 @@ async function edit(page) {
   assert.equal(await el('[data-layer=birds]').getAttribute('opacity'), '0.5')
 
   await visit('colour')
-  const hex = '.at-channels input[type=text]'
+  const hex = '.at-channels label:first-child input'
   await tabTo(hex)
   await enter('bad')
   await press('Tab')

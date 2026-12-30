@@ -39,7 +39,7 @@ const shownPath = () => paths[motion.comparing ? motion.reference : motion.work]
 const distance = frame => Math.round(200 * shownPath()[frame] - 100)
 let formatDistance
 function timeLabels() {
-  const locale = language.value === 'ar' ? 'ar-EG' : language.value
+  const locale = region.locale
   const labels = motionWords[language.value]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   formatDistance = new Intl.NumberFormat(locale, { signDisplay: 'exceptZero' })

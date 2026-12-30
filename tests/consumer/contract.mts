@@ -86,6 +86,7 @@ bindColourPicker(document.body, { wells: ['ink'], palette: ['#FFFFFF'], read: ()
 export function mountRow(root: HTMLElement) {
   let accepted = 0
   const row = bindPrecisionRow(root, {
+    entry: { parse: text => text.trim() ? Number(text) : null, format: value => String(value) },
     read: () => accepted, preview(n) { root.dataset.angle = String(n) },
     commit(n) { accepted = n },
     format: n => n + '°',

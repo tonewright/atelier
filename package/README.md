@@ -116,6 +116,20 @@ Translate all names and messages. Supply an accepted value on a legal step. Prev
 
 Call `row.refresh()` after updating the host and its picture externally. It ends any draft and reads the new value and messages. Call `row.destroy()` before removing the row. For an unavailable row, disable all inputs and buttons together with a parent fieldset.
 
+## Localize exact entry
+
+By default rows and colour channels use native number fields. Supply an optional `entry` object to `bindPrecisionRow` or `bindColourPicker` when a browser might discard a separator or digit. The two callbacks operate on numbers in display units. Keep the unit in the label. This example accepts ungrouped hundredths with a comma.
+
+```js
+const decimal = new Intl.NumberFormat('fr-FR', { useGrouping: false, maximumFractionDigits: 2 })
+const entry = {
+  format: decimal.format,
+  parse: text => /^-?\d+(,\d{1,2})?$/.test(text) ? Number(text.replace(',', '.')) : null
+}
+```
+
+Match the formatter’s precision to the available steps. While bound, the input uses text editing, the spinbutton role and Up and Down for stepping. Return `null` for an invalid or incomplete draft. Native bounds and step validation still apply. Keep storage numeric and let the host handle form submission. Destroy restores the original number field.
+
 ## Find a part
 
 Mount on an empty `<div class="collection"></div>`. Load `@tonewright/atelier/roles.css` and `@tonewright/atelier/collection.css`. Add `@tonewright/atelier/selection.css` for the styled group filter and `@tonewright/atelier/fonts.css` for the bundled Latin fonts. The roles apply to the document root. The host supplies the surrounding surface.
@@ -230,6 +244,8 @@ const picker = bindColourPicker(document.querySelector('#inks'), {
 Supply at least one well and one swatch. Use unique, nonempty string IDs and distinct opaque sRGB swatches. The first well starts selected. Callbacks receive uppercase `#RRGGBB` values. Give each colour a name, including a fallback for custom values.
 
 Preview draws a temporary value or restores the saved one. Apply or Enter in a field requests one change. Update the value returned by `read` synchronously in `commit` to accept. Leave it unchanged to decline. Keep history and persistence in the host.
+
+Use `messages.degrees(value)` to format hue and `messages.reading(name, code)` to choose word order and punctuation for swatches. The supplied hex code is isolated left to right in a right-to-left layout.
 
 Set the language and direction on an ancestor and call `picker.translate(messages)` to change labels during an edit. Call `picker.cancel()` before hiding the inspector. Call `picker.destroy()` to restore any pending preview and release the container. Remount when replacing the document or changing accepted values externally.
 

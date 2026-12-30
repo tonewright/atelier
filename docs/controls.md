@@ -11,7 +11,7 @@ Include these in the same change as each new control or behaviour.
 3. **Documentation.** Show a working task in the shared showcase. Document a simpler alternative, supported states, ownership and recovery. Mention browser requirements and known limits.
 4. **Tests.** Exercise the interaction and a failure or interruption. Include localization and accessibility assertions. Record manual checks separately, including what remains untested.
 
-The [accessibility study](studies/accessibility.md) follows one edit through multiple controls. Use the device matrix to distinguish browser checks from manual trials. The localization phase extends that task across languages.
+The [accessibility study](studies/accessibility.md) follows one edit through multiple controls. Use the device matrix to distinguish browser checks from manual trials. The [localization study](studies/localization.md) extends that task across languages.
 
 ## Run a command or change a setting
 

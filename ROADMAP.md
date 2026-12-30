@@ -15,7 +15,7 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) added inspectors, toolbars, popovers and dialogs. [A7.2f](docs/studies/time.md) added timelines, playback and comparison. [A7.3](docs/studies/accessibility.md) is in progress. The first pass covers editing and recovery in two browser engines. Screen reader and physical device trials remain open. The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
+[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) added property rows. [A7.2c](docs/studies/selection.md) added independent row actions, segmented choices and selects. [A7.2d](docs/studies/colour.md) added a colour picker with wells and swatches. [A7.2e](docs/studies/surfaces.md) added inspectors, toolbars, popovers and dialogs. [A7.2f](docs/studies/time.md) added timelines, playback and comparison. [A7.3](docs/studies/accessibility.md) checked editing and recovery in two engines. Screen reader and physical device trials remain open. [A7.4](docs/studies/localization.md) covers regional entry and recovery. The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
 
 The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Retain these earlier studies for regression checks. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
@@ -56,7 +56,7 @@ Use the [task and device matrix](docs/studies/accessibility.md) to evaluate comp
 
 ### A7.4 · Localization
 
-Give hosts control over complete messages, plural forms, number formats and units. Test signed values, decimal separators, composition, long translations, bidirectional text and fallback fonts. Keep storage units stable across locales.
+Use the [localization study](docs/studies/localization.md) to give hosts control over complete messages, plural forms, number formats and units. Test signed values, decimal separators, composition, long translations, bidirectional text and fallback fonts. Keep storage units stable across locales.
 
 **Exit evidence.** Demonstrate entry, validation and recovery in multiple locales, including a right-to-left layout. Check accessible names, feedback and keyboard navigation. Record script coverage and remaining limitations.
 

@@ -68,7 +68,7 @@ function mountGuide() {
     }
   })
   for (const { id } of items) byId(id).oninput = update
-  const percent = new Intl.NumberFormat(language.value, { style: 'percent' })
+  const percent = region.percent
   for (const radio of settings.elements) {
     radio.nextElementSibling.textContent = percent.format(Number(radio.value) / 100)
   }
@@ -84,7 +84,7 @@ function mountGuide() {
 
 function property(id, options) {
   return bindPrecisionRow(byId(id + 'Row'), {
-    ...options,
+    ...options, entry: entryFormat,
     describe(state, original) {
       const reading = options.format(original)
       const bounds = words()[id].bounds
@@ -99,13 +99,13 @@ const zoomRow = property('scale', {
   read: () => zoomPercent,
   preview: value => frame(value / 100),
   commit(value) { zoomPercent = value },
-  format: value => new Intl.NumberFormat(language.value, { style: 'percent' }).format(value / 100)
+  format: value => region.percent.format(value / 100)
 })
 const sunRow = property('offset', {
   read: () => sunOffset,
   preview: moveSun,
   commit(value) { sunOffset = value },
-  format: value => value.toLocaleString(language.value) + ' ' + words().pixel
+  format: value => region.number.format(value) + ' ' + words().pixel
 })
 function updateReadings() {
   for (const id of ['scale', 'offset']) {

@@ -39,6 +39,7 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
   const list = root.querySelector('.choices')
   groups.setAttribute('aria-label', labels.filter)
   groups.add(new Option(labels.all, ''))
+  field.dir = 'auto'
   field.placeholder = labels.search
   field.setAttribute('aria-label', field.placeholder)
   list.setAttribute('aria-label', name)
@@ -92,7 +93,8 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
       row.container.hidden = !shown.has(id)
       row.choice.setAttribute('aria-pressed', id === selected)
     }
-    status.textContent = labels.count(visible.length, items.length)
+    const count = labels.count(visible.length, items.length)
+    if (status.textContent !== count) status.textContent = count
     reveal.textContent = shown.has(selected) ? labels.show : labels.reveal
     if (scroll && first) first.container.scrollIntoView({ block: 'nearest' })
     else list.scrollTop = 0
@@ -108,7 +110,8 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
   }
   reveal.disabled = !rows.size
   reveal.addEventListener('click', () => showSelected(true), { signal })
-  field.addEventListener('input', () => refresh(), { signal })
+  field.addEventListener('input', event => { if (!event.isComposing) refresh() }, { signal })
+  field.addEventListener('compositionend', () => refresh(), { signal })
   groups.addEventListener('change', () => refresh(), { signal })
   field.addEventListener('keydown', e => {
     if (e.isComposing || !visible.length || !['ArrowDown', 'Enter'].includes(e.key)) return

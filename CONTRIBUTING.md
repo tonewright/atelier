@@ -38,6 +38,7 @@ Use the [optional Chrome setup](docs/studies/visuals.md#reproduce-the-checks) fo
 
 | When changing | Run |
 | --- | --- |
+| [Regional entry and recovery](docs/studies/localization.md) | `node tools/check-localization.mjs` and `node tools/check-localization.mjs --firefox` |
 | [Editing and recovery across controls](docs/studies/accessibility.md#reproduce-the-checks) | `node tools/check-accessibility.mjs` and `node tools/check-accessibility.mjs --firefox` |
 | [Actions, switches, tooltips and focus](docs/studies/actions.md) | `node tools/check-actions.mjs` |
 | [Workspace controls](docs/studies/surfaces.md) | `node tools/check-surfaces.mjs` |

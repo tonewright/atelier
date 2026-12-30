@@ -16,7 +16,7 @@ try {
   await page.evaluate(() => document.fonts.ready)
   const el = selector => page.locator(selector)
   const button = name => page.getByRole('button', { name, exact: true })
-  const hex = el('.at-channels input[type=text]')
+  const hex = page.getByRole('textbox')
   const sun = button('Sunlight #FFCB79')
   const lake = button('Lake #254661')
   const hue = page.getByRole('slider', { name: 'Hue' })
