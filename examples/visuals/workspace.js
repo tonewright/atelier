@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Reference and bookmarks belong to this example, separate from numeric undo.
-function snapshot({ color, amplitude, period, damping }) {
-  return Object.freeze({ color, amplitude, period, damping })
+function snapshot({ color, amplitude, period, damping, inlays }) {
+  return Object.freeze({ color, amplitude, period, damping, inlays })
 }
 
 function createWorkspace(model, { paint, render, visit, trace }) {
@@ -10,7 +10,7 @@ function createWorkspace(model, { paint, render, visit, trace }) {
   let peeking = false
   let returnFocus
   const marks = new Set()
-  const enabled = () => model.mode === 'workspace'
+  const enabled = () => model.mode !== 'study'
   const inMotion = () => enabled() && model.scene === 'Physics'
   const play = one('#play')
   const scrub = one('#scrub')
@@ -48,12 +48,16 @@ function createWorkspace(model, { paint, render, visit, trace }) {
       const format = source => reading(key, userValue(key, source[key]))
       return pair(parameters[key].name, format(reference), format(model))
     }).join('')
-    const same = (a, b) => Object.keys(a).every(k => a[k] === b[k])
+    const pilot = model.mode === 'pilot'
+    const changed = pilot ? difference(reference.inlays, model.inlays) : []
+    const same = (a, b) => ['color','amplitude','period','damping'].every(k => a[k] === b[k]) &&
+      (!pilot || !difference(a.inlays, b.inlays).length)
     const frames = [...marks].sort((a,b) => a-b).map(frame =>
       `<button data-frame="${frame}">Frame ${frame}</button>`).join('')
     return title('Frame ' + model.frame + ' · 60 Hz', 'Comparison') +
       pair('Deflection', signed(sampleAt(reference, model.frame)), signed(sampleAt(model, model.frame))) +
       '<div class="divider">' + pair('Finish', reference.color, model.color) + rows + '</div>' +
+      (pilot ? stat('Inlays changed', changed.length) : '') +
       `<div class="thin referenceTools">
         <button id="pin" ${same(reference,model) ? 'disabled' : ''}>Set as reference</button>
         <button id="original" ${same(original,reference) ? 'disabled' : ''}>Use original</button>
@@ -67,7 +71,8 @@ function createWorkspace(model, { paint, render, visit, trace }) {
       visit('Physics')
       scrub.focus()
     } else {
-      reference = target.id === 'pin' ? snapshot(model) : original
+      const chosen = target.id === 'pin' ? snapshot(model) : original
+      reference = model.mode === 'pilot' ? chosen : snapshot({ ...chosen, inlays: reference.inlays })
       render()
       one('.referenceTools button:enabled')?.focus()
       if (document.activeElement === document.body) one('#review').focus()
@@ -133,7 +138,7 @@ function createWorkspace(model, { paint, render, visit, trace }) {
     transport.pause()
     peeking = false
     one('#peek').hidden = one('#restore').hidden = true
-    one('#edition').textContent = enabled() ? 'Workspace' : 'Visual studies'
+    one('#edition').textContent = { study: 'Visual studies', workspace: 'Workspace', pilot: 'Editing pilot' }[model.mode]
     one('#clean').hidden = !enabled()
     one('#mode').value = model.mode
     one('#peak').hidden = enabled()

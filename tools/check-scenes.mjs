@@ -73,7 +73,7 @@ try {
   const trials = { type: 'fallback', labels: 'long', surface: 'solid', motion: 'reduced', density: 'compact' }
   for (const [width, height] of [[860,700],[1000,700],[1280,800],[1440,906],[1920,1080]]) {
     await page.setViewportSize({ width, height })
-    for (const mode of ['study', 'workspace']) {
+    for (const mode of ['study', 'workspace', 'pilot']) {
       for (const trial of [false, true]) {
         await page.locator('#reset').click()
         await display({ mode, ...(trial ? trials : {}) })
@@ -84,7 +84,7 @@ try {
           if (name === 'Physics') {
             await page.locator('#amplitude').press('End')
             await page.locator('#damping').press('Home')
-            await page.locator(mode === 'workspace' ? '#jumpPeak' : '#peak').click()
+            await page.locator(mode === 'study' ? '#peak' : '#jumpPeak').click()
             assert.equal(await page.locator('.distance output').textContent(), '+36.0°')
             await checkFit(label + ' positive limit')
             await page.locator('#scrub').press('Home')
@@ -95,7 +95,7 @@ try {
         }
       }
     }
-    console.log(`${width} × ${height} passed regular and combined settings in both layouts`)
+    console.log(`${width} × ${height} passed regular and combined settings in all layouts`)
   }
 
   await display({ mode: 'study' })

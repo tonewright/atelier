@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Unit conversion and history belong to the example document.
 const parameters = {
+  tilt: { name: 'Tilt', min: -45, max: 45, step: 1, unit: '°', spoken: 'degrees' },
   amplitude: { name: 'Swing limit', min: 5, max: 36, step: 1, unit: '°', spoken: 'degrees' },
   period: { name: 'Period', min: 300, max: 1200, step: 50, unit: 'ms', spoken: 'milliseconds', scale: 1000 },
   damping: { name: 'Damping', min: 0, max: 4, step: .1, decimals: 1, unit: '/s', spoken: 'per second' },
@@ -48,6 +49,7 @@ function parameterHistory() {
       past.push(record)
       return { key: record.key, value: record.after }
     },
+    clear() { past.length = future.length = 0 },
     get previous() { return past.at(-1)?.key },
     get next() { return future.at(-1)?.key }
   }
@@ -135,7 +137,7 @@ function bindInspector(model, history, paint) {
         update()
       },
       edit() {
-        if (!active) openEntry(key, changes)
+        if (!active) openEntry(key, changes, model.subject)
       }
     }
     document.getElementById(key + 'Reading').onclick = changes.edit
@@ -146,16 +148,19 @@ function bindInspector(model, history, paint) {
   window.addEventListener('keydown', shortcut)
   buttons.hidden = true
   update()
-  return () => {
-    closing = true
-    window.removeEventListener('keydown', shortcut)
-    for (const binding of bindings) binding.destroy()
-    if (document.getElementById('exact').open) document.getElementById('discard').click()
-    undo.onclick = redo.onclick = null
+  return {
+    update,
+    destroy() {
+      closing = true
+      window.removeEventListener('keydown', shortcut)
+      for (const binding of bindings) binding.destroy()
+      if (document.getElementById('exact').open) document.getElementById('discard').click()
+      undo.onclick = redo.onclick = null
+    }
   }
 }
 
-function openEntry(key, changes) {
+function openEntry(key, changes, subject) {
   const dialog = document.getElementById('exact')
   const field = dialog.querySelector('input')
   const { name, min, max, step, unit, spoken } = parameters[key]
@@ -164,7 +169,7 @@ function openEntry(key, changes) {
   const apply = document.getElementById('accept')
   const down = document.getElementById('decrease')
   const up = document.getElementById('increase')
-  document.getElementById('entryTitle').textContent = name
+  document.getElementById('entryTitle').textContent = subject || name
   document.getElementById('entryUnit').textContent = unit
   document.getElementById('entryOriginal').textContent = reading(key, original)
   field.setAttribute('aria-label', name + ' in ' + spoken)
