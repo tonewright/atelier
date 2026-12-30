@@ -41,8 +41,12 @@ function render() {
   one('#working').setAttribute('aria-pressed', !comparing)
   one('#fit').setAttribute('aria-pressed', !detail)
   one('#detail').setAttribute('aria-pressed', detail)
-  one('#undo').disabled = comparing || !look.canUndo || !!gesture
-  one('#discard').disabled = one('#apply').disabled = comparing || !count || !!gesture
+  // A valid typed entry joins the draft on blur, before a button click.
+  // A live range gesture can still be cancelled when it loses focus.
+  const entry = one('#sliders input[type=number]:focus')
+  const blocked = comparing || (entry ? !entry.validity.valid : !!gesture)
+  one('#undo').disabled = blocked || !look.canUndo
+  one('#discard').disabled = one('#apply').disabled = blocked || !count
   one('#reset').disabled = !value.strength && !value.tone
   one('#hint').textContent = gesture ? 'Was ' + gesture.before[gesture.key] + '%' : ''
   statusText.textContent = comparing ? 'Original' : gesture ? 'Preview' :

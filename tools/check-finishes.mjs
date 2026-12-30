@@ -57,6 +57,16 @@ try {
 
   await open('finishes/index.html')
   const baseline = await picture()
+  await brightness.fill('32')
+  assert.ok(await el('#apply').isEnabled(), 'Apply should be available for a valid typed draft')
+  await click('#apply')
+  assert.equal(await status(), 'No pending edits')
+  await brightness.fill('12')
+  assert.ok(await el('#discard').isEnabled())
+  await click('#discard')
+  assert.equal(await brightness.inputValue(), '32')
+  await click('#undo')
+  assert.equal(await brightness.inputValue(), '0')
   await search('main')
   await press('Enter')
   await search('')
@@ -77,6 +87,7 @@ try {
   await brightness.fill('-41')
   assert.equal(await el('#tone').inputValue(), '0')
   assert.equal(await brightness.getAttribute('aria-invalid'), 'true')
+  assert.ok(await el('#apply').isDisabled())
   await press('Escape')
   assert.equal(await brightness.inputValue(), '0')
   await brightness.fill('-15')
@@ -133,12 +144,15 @@ try {
   await page.setViewportSize({ width: 860, height: 700 })
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '200%'
-    document.querySelector('h2').textContent = 'Minutenzeigerbeleuchtung'
   })
   await brightness.fill('-40')
   await press('Enter')
   assert.equal(await el('#tone').inputValue(), '-40')
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  assert.ok(await page.evaluate(() => {
+    const heading = document.querySelector('h2')
+    heading.textContent = 'Minutenzeigerbeleuchtung'
+    return heading.scrollWidth <= heading.clientWidth && document.documentElement.scrollWidth <= innerWidth
+  }))
   assert.ok(await brightness.evaluate(field => field.scrollWidth <= field.clientWidth))
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
   await page.evaluate(() => {

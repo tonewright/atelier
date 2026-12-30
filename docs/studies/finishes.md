@@ -14,7 +14,7 @@ Open [Meridian](../../examples/finishes/index.html) from a checkout. All edits l
 4. Choose **Apply look**. On the moon disc, choose **Restore original** to stage its original finish. Choose **Discard** to return to the applied look.
 5. Search for `case` and press Enter. Choose **Undo**. The dial and moon should both return to their starting colours. The list reveals **Moon disc**, the active part when the look was applied. Focus returns to Tint strength.
 
-A swatch keeps any nonzero strength. Tint strength accepts 0–100% and Brightness accepts −40% to +40%, both in whole steps from an initial 0%. Each number can be typed, stepped or dragged. Enter or leaving a valid field updates the draft. Escape cancels the entry. Leaving an invalid entry restores the previous value. Undo is unavailable while visible edits are pending. Apply or discard those edits first. If the selection at Apply was unchanged, Undo reveals the first changed part in list order.
+A swatch keeps any nonzero strength. Tint strength accepts 0–100% and Brightness accepts −40% to +40%, both in whole steps from an initial 0%. Each number can be typed, stepped or dragged. Enter or leaving a valid field updates the draft. You can also choose Apply look or Discard directly from a valid entry. Escape cancels the entry. Leaving an invalid entry restores the previous value. Undo is unavailable while visible edits are pending. Apply or discard those edits first. If the selection at Apply was unchanged, Undo reveals the first changed part in list order.
 
 ## What carried over
 
