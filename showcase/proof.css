@@ -161,12 +161,12 @@ legend { padding: 0; margin-block-end: 10px; }
 #palette i { width: 22px; height: 22px; border: 1px solid var(--surface-border); border-radius: 50%; }
 #palette code { margin-inline-start: auto; }
 .typeSample { font: italic 3rem var(--face-title); }
-.collection .choices { --row-count: 3; }
+.collection .at-choices { --row-count: 3; }
 .collection input::placeholder { color: var(--text-quiet); opacity: 1; }
 @container (max-width: 20rem) {
-  .collection .filters:first-child { flex-direction: column; align-items: stretch; }
-  .collection .filters select { width: 100%; }
-  .collection .filters input { flex: auto; }
+  .collection .at-filters:first-child { flex-direction: column; align-items: stretch; }
+  .collection .at-filters select { width: 100%; }
+  .collection .at-filters input { flex: auto; }
 }
 #notes { margin-top: 1.5rem; border-top: 1px solid var(--surface-line); padding-top: 2rem; }
 #notes .columns {

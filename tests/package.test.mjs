@@ -11,7 +11,7 @@ import { assetReferences, publicationIssues } from '../tools/publication.mjs'
 const files = packageFiles()
 const manifest = JSON.parse(files.get('package.json'))
 
-test('the preview is unpublished and contains only the reviewed entry points', () => {
+test('the archive blocks registry publication and contains only the reviewed entry points', () => {
   assert.equal(manifest.private, true)
   assert.equal(manifest.license, 'GPL-3.0-or-later')
   for (const key of ['scripts','dependencies','peerDependencies','optionalDependencies','bundledDependencies']) {

@@ -80,7 +80,7 @@ try {
   await capture('arabic')
   await visit('collection')
   const search = page.getByRole('searchbox')
-  const count = el('.results [role=status]')
+  const count = el('.at-results [role=status]')
   await search.focus()
   await compose(search, 'الطيور')
   assert.equal(await count.textContent(), '٣ من ٣')

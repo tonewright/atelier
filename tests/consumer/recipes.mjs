@@ -8,7 +8,7 @@ export async function checkRecipes(browser, folder) {
   page.setDefaultTimeout(4000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  await page.goto(new URL('../../showcase/index.html', import.meta.url).href)
+  await page.goto(new URL('../../showcase/index.html#buttons', import.meta.url).href)
   const samples = new Map()
   const el = selector => page.locator(selector)
   const links = await el('nav a').evaluateAll(nodes => nodes.map(n => n.hash))
@@ -21,8 +21,9 @@ export async function checkRecipes(browser, folder) {
       await el('summary').press('Enter')
       assert.equal(await el('#integrate').getAttribute('aria-expanded'), 'false')
       await el('#integrate').press('Space')
+      await el('#recipe').waitFor()
       for (const node of await el('#notes :is(h2,p,code,button)').all()) {
-        assert.ok(await node.isVisible() && (await node.textContent()).trim())
+        assert.ok(await node.isVisible() && (await node.textContent()).trim(), locale + ' ' + hash)
       }
       const blocks = await el('#recipe code').allTextContents()
       if (locale === 'en') samples.set(hash, blocks)

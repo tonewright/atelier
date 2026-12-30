@@ -1,6 +1,6 @@
 # 005. A small package for browser editors
 
-**Standing** A7.1 experiment. The [manifest](../../package/manifest.json) blocks publication. The imports and types can change before a supported release.
+**Standing** Release candidate. The [manifest](../../package/manifest.json) blocks npm registry publication. See the [release policy](../releases.md) for compatibility and distribution.
 
 ## Decision
 
@@ -44,4 +44,4 @@ The [default tests](../../tests/package.test.mjs) inspect the manifest, module e
 
 A package per control would allow separate releases at the cost of coordinating shared roles. Reconsider if consumers need independent upgrade schedules. A full workspace import would couple every consumer to a document-wide stylesheet. Reconsider a shared composition when independent editors need the same layout and focus transitions.
 
-The preview proves a local installation path. It makes no promise about older bundlers, assistive technology or compatibility across versions. [Later phases](../../ROADMAP.md) cover those decisions and adoption.
+Test older bundlers and assistive technology in each target application. Review [known limitations](../../CHANGELOG.md#limits) before adopting the candidate.

@@ -16,7 +16,7 @@ See the [architecture guide](docs/architecture.md) for directory ownership and d
 
 ## Check a change
 
-Clone the public repository and use Node.js 22.18 or later. No dependency installation, private checkout or account is needed for local checks.
+Clone the public repository and use Node.js 22.18 or later. The default repository checks need only Git and Node.js. The browser and release checks have additional requirements.
 
 ```sh
 git clone https://github.com/tonewright/atelier.git
@@ -56,7 +56,7 @@ Use the [optional Chrome setup](docs/studies/visuals.md#reproduce-the-checks) fo
 
 ## Check the package
 
-Run `node tools/package.mjs` from the repository root to stage the [local preview](docs/decisions/005-package.md). It prints a new directory under `dist/`. Review the files there against the [package guide](package/README.md). Never commit the output.
+Run `node tools/package.mjs` from the repository root to stage the [browser package](docs/decisions/005-package.md). It prints a new directory under `dist/`. Review the files there against the [package guide](package/README.md). Never commit the output. Follow the [release checklist](docs/releases.md#prepare-a-candidate) to rehearse an upgrade and rollback.
 
 For a change to the packaged controls, declarations, styles or builder, also test the archive. From the repository root, enter the isolated consumer fixture.
 

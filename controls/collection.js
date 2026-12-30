@@ -26,17 +26,18 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
   const lifetime = new AbortController()
   const { signal } = lifetime
   const rows = new Map()
-  root.innerHTML = `<div class="filters">
+  root.setAttribute('data-at-collection', '')
+  root.innerHTML = `<div class="at-filters">
     <input type="search" autocomplete="off" spellcheck="false">
     <select class="at-select"></select>
   </div>
-  <div class="filters results"><span role="status"></span><button type="button"></button></div>
-  <div class="choices" role="group"></div>`
+  <div class="at-filters at-results"><span role="status"></span><button type="button"></button></div>
+  <div class="at-choices" role="group"></div>`
   const field = root.querySelector('input')
   const groups = root.querySelector('select')
   const status = root.querySelector('[role=status]')
   const reveal = root.querySelector('button')
-  const list = root.querySelector('.choices')
+  const list = root.querySelector('.at-choices')
   groups.setAttribute('aria-label', labels.filter)
   groups.add(new Option(labels.all, ''))
   field.dir = 'auto'
@@ -139,7 +140,10 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
     focus: () => field.focus(),
     destroy() {
       lifetime.abort()
-      if (list.parentNode === root) root.replaceChildren()
+      if (list.parentNode === root) {
+        root.removeAttribute('data-at-collection')
+        root.replaceChildren()
+      }
       rows.clear()
       tabStop = undefined
     }

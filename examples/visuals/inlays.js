@@ -95,8 +95,8 @@ function createPilot(model, workspace) {
     // the artist has not selected it.
     one('.collection input').id = 'findInlay'
     one('.collection select').id = 'inlaySide'
-    one('.collection .results button').id = 'showInlay'
-    all('.collection .choices button').forEach((row, i) => { row.id = 'inlay-' + inlays[i].id })
+    one('.collection .at-results button').id = 'showInlay'
+    all('.collection .at-choices button').forEach((row, i) => { row.id = 'inlay-' + inlays[i].id })
     return inspector
   }
 

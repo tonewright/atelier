@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-.collection { container-type: inline-size; }
-.collection .filters { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.collection :is(input, select) {
+[data-at-collection] { container-type: inline-size; }
+[data-at-collection] .at-filters { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+[data-at-collection] :is(input, select) {
   font: .9375rem var(--face-workspace);
   color: var(--text-main);
   background: var(--surface-panel);
@@ -12,10 +12,10 @@
   min-width: 0;
   box-sizing: border-box;
 }
-.collection input { cursor: text; flex: 1; width: 100%; }
-.collection select { width: 36%; }
-.collection .results { color: var(--text-quiet); font-size: .8125rem; margin-block: 4px; }
-.collection button:where(.at-choice, .results button) {
+[data-at-collection] input { cursor: text; flex: 1; width: 100%; }
+[data-at-collection] select { width: 36%; }
+[data-at-collection] .at-results { color: var(--text-quiet); font-size: .8125rem; margin-block: 4px; }
+[data-at-collection] button:where(.at-choice, .at-results button) {
   background: transparent;
   cursor: pointer;
   border: 0;
@@ -24,8 +24,8 @@
   color: var(--text-quiet);
   font: 450 .9375rem/1.35 var(--face-workspace);
 }
-.collection .results button { padding: 0; min-height: 30px; color: var(--state-selection); font-size: .8125rem; }
-.collection .choices {
+[data-at-collection] .at-results button { padding: 0; min-height: 30px; color: var(--state-selection); font-size: .8125rem; }
+[data-at-collection] .at-choices {
   --choice-height: 36px;
   --row-count: 6;
   box-sizing: border-box;
@@ -38,7 +38,7 @@
   padding: 5px;
   scroll-padding: 5px;
 }
-.collection .choices .at-choice {
+[data-at-collection] .at-choices .at-choice {
   display: flex;
   width: 100%;
   min-height: var(--choice-height);
@@ -47,32 +47,32 @@
   overflow-wrap: anywhere;
   text-align: start;
 }
-.collection .choices [hidden] { display: none; }
-.collection .at-item {
+[data-at-collection] .at-choices [hidden] { display: none; }
+[data-at-collection] .at-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: stretch;
   gap: var(--space-near);
 }
-.collection .at-item .at-row-action { min-inline-size: var(--space-control); }
-.collection .choices:has(.at-item) {
+[data-at-collection] .at-item .at-row-action { min-inline-size: var(--space-control); }
+[data-at-collection] .at-choices:has(.at-item) {
   --choice-height: var(--space-control);
   height: calc((var(--choice-height) + 6px) * var(--row-count) + 12px);
 }
-.collection .at-item button { margin-block: 3px; }
-.collection .choices .at-choice[aria-pressed=true] { color: var(--state-selection); background: color-mix(in srgb, var(--state-selection) 15%, transparent); }
-.collection .choices .at-choice[aria-pressed=true]::after { content: '✓' / ''; margin-inline-start: 6px; }
-.collection button:where(.at-choice, .results button):hover { color: var(--text-main); background: var(--surface-hover); }
-.collection :focus-visible { outline: 2px solid var(--state-focus); outline-offset: 1px; }
-:root[data-density=compact] .collection .choices { --choice-height: 30px; }
+[data-at-collection] .at-item button { margin-block: 3px; }
+[data-at-collection] .at-choices .at-choice[aria-pressed=true] { color: var(--state-selection); background: color-mix(in srgb, var(--state-selection) 15%, transparent); }
+[data-at-collection] .at-choices .at-choice[aria-pressed=true]::after { content: '✓' / ''; margin-inline-start: 6px; }
+[data-at-collection] button:where(.at-choice, .at-results button):hover { color: var(--text-main); background: var(--surface-hover); }
+[data-at-collection] :focus-visible { outline: 2px solid var(--state-focus); outline-offset: 1px; }
+:root[data-density=compact] [data-at-collection] .at-choices { --choice-height: 30px; }
 @container (max-width: 11rem) {
-  .collection .filters { flex-direction: column; align-items: stretch; }
-  .collection select { width: 100%; }
-  .collection input { flex: auto; }
+  [data-at-collection] .at-filters { flex-direction: column; align-items: stretch; }
+  [data-at-collection] select { width: 100%; }
+  [data-at-collection] input { flex: auto; }
 }
 @media (max-height: 800px) {
-  .collection .choices { --row-count: 4; }
+  [data-at-collection] .at-choices { --row-count: 4; }
 }
 @media (min-height: 1050px) {
-  .collection .choices { --row-count: 8; }
+  [data-at-collection] .at-choices { --row-count: 8; }
 }

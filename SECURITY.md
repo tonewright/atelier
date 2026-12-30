@@ -4,4 +4,4 @@ For a security concern involving the repository, its scripts or automation, use 
 
 Keep sensitive information out of public issues, pull requests and workflow logs. Include the affected commit, the impact and the smallest safe reproduction you can provide privately.
 
-Atelier is in research. There is no released package or supported release branch. Reports currently apply to the default branch.
+Reports apply to the default branch and the latest [release candidate](docs/releases.md). Include the archive version and checksum when relevant.
