@@ -51,3 +51,27 @@ export function bindPrecisionField(
   host: InlineFieldHost,
   options?: { explicit?: boolean }
 ): FieldBinding
+
+export type PrecisionState = 'ready' | 'preview' | 'invalid' | 'rejected'
+
+export interface PrecisionRowHost {
+  /** Return an accepted, in-range reading on a native step. */
+  read: () => number
+  /** Display a draft or restore the original without writing history. */
+  preview: (value: number) => void
+  /** Update read() synchronously to accept. Leave it unchanged to reject. */
+  commit: (value: number) => void
+  /** Localized reading with unit for the slider. */
+  format: (value: number) => string
+  /** Complete localized status, including recovery guidance for errors. */
+  describe: (state: PrecisionState, original: number) => string
+}
+
+export interface PrecisionRowBinding {
+  /** End any draft and read the host's current value and messages. */
+  refresh(): void
+  /** Cancel any draft and release all listeners. */
+  destroy(): void
+}
+
+export function bindPrecisionRow(root: HTMLElement, host: PrecisionRowHost): PrecisionRowBinding

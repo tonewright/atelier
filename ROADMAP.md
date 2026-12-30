@@ -15,7 +15,7 @@ Each milestone answers a question. Moving forward depends on evidence. The seque
 
 ## Current work
 
-[A7.2a](docs/studies/actions.md) is in review. It adds actions, switches and hints to the [experimental package](docs/decisions/005-package.md). The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
+[A7.2a](docs/studies/actions.md) added actions, switches and hints to the [experimental package](docs/decisions/005-package.md). [A7.2b](docs/studies/precision.md) is in review. It pairs a slider, step buttons and exact number entry in a property row. The [showcase](showcase/index.html) is the single interactive guide for foundations and controls. No version has been released.
 
 The [Lunaria pilot](docs/studies/pilot.md) commits one gesture at a time. [Meridian](docs/studies/finishes.md) commits a group of edits together. Both use the same search and precision controls. Retain these earlier studies for regression checks. The [visual study](docs/studies/visuals.md) remains Lunaria’s default layout.
 
@@ -38,7 +38,7 @@ Start with commands and state, then precision and selection. Each phase lists ca
 | Phase | Candidates | What to demonstrate |
 | --- | --- | --- |
 | [A7.2a · Actions and focus](docs/studies/actions.md) | Text and icon buttons with quiet, outline and primary emphasis, switches, tooltips and visible focus | Activate a command once, read and change a setting, dismiss a hint and keep keyboard focus. |
-| A7.2b · Precise values | Precision slider, number field and property row | Drag, step or type the same value with units. Preview, reject and cancel without losing the previous reading. |
+| [A7.2b · Precise values](docs/studies/precision.md) | Precision slider, number field and property row | Drag, step or type the same value with units. Preview, reject and cancel without losing the previous reading. |
 | A7.2c · Selection | Collection, item row, segmented control and select | Browse without changing selection. Recover a filtered target and operate row actions independently. |
 | A7.2d · Colour | Colour well, picker and swatch palette | Identify a colour by name and value, preview a replacement, then cancel or commit once. |
 | A7.2e · Workspace | Inspector, toolbar, popover and dialog | Keep the subject visible, reach each action and return focus after closing nested surfaces. |

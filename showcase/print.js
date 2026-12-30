@@ -30,14 +30,18 @@ function landscape({ stars, birds }) {
     <g clip-path="url(#window)">
       <g fill="${gold}">
         ${stars ? sky : ''}
-        <circle cx="400" cy="313" r="151"/>
-        <g transform="translate(400 313)" stroke="${gold}">
-          <circle r="174" fill="none" stroke-width="1.5"/>
-          ${repeat(120, i => `<path transform="rotate(${i*3})" d="M0 -183v-${i%5 ? 7 : 20}"/>`)}
-        </g>
       </g>
-      <g clip-path="url(#sun)" fill="${coral}">
-        ${repeat(32, i => `<rect x="230" y="${210+8*i}" width="340" height="${(i+1)/4}"/>`)}
+      <g data-sun="">
+        <g fill="${gold}">
+          <circle cx="400" cy="313" r="151"/>
+          <g transform="translate(400 313)" stroke="${gold}">
+            <circle r="174" fill="none" stroke-width="1.5"/>
+            ${repeat(120, i => `<path transform="rotate(${i*3})" d="M0 -183v-${i%5 ? 7 : 20}"/>`)}
+          </g>
+        </g>
+        <g clip-path="url(#sun)" fill="${coral}">
+          ${repeat(32, i => `<rect x="230" y="${210+8*i}" width="340" height="${(i+1)/4}"/>`)}
+        </g>
       </g>
       <path fill="${blue}" d="M0 307L128 246L305 390L415 292L453 324L589 222L716 319L800 275V500H0Z"/>
       <path fill="${green}" d="M220 411L415 292L368 359L379 360L292 435ZM421 348L589 222L514 331L536 327L436 406Z"/>
@@ -47,7 +51,7 @@ function landscape({ stars, birds }) {
       <g stroke="${green}">
         ${repeat(55, i => `<path d="M${(i*107)%700} ${468+i*5}h${30+i%7*34}"/>`)}
       </g>
-      ${reflections}
+      <g data-sun="">${reflections}</g>
       <g fill="${navy}">
         <path d="M0 437Q100 421 298 493Q189 487 0 532ZM800 387Q630 399 480 508Q620 508 800 555Z"/>
         <path d="M0 559L98 565L160 605L285 674L391 712L0 780ZM800 516L681 559L640 623L510 679L409 712L800 780Z"/>

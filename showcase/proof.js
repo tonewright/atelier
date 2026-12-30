@@ -30,6 +30,8 @@ const byId = id => document.getElementById(id)
 const language = byId('language')
 const paper = byId('paper')
 let scale = 1
+let zoomPercent = 100
+let sunOffset = 0
 
 function frame(next) {
   scale = next
@@ -37,18 +39,28 @@ function frame(next) {
   const edge = (800 - size) / 2
   paper.firstElementChild.setAttribute('viewBox', [edge, edge, size, size].join(' '))
   byId('zoom').value = new Intl.NumberFormat(language.value, { style: 'percent' }).format(scale)
-  byId('scale').value = scale * 100
-  byId('scale').setAttribute('aria-valuetext', byId('zoom').value)
-  if (document.activeElement !== byId('number')) byId('number').value = scale * 100
   const previous = document.activeElement
   byId('out').disabled = byId('fit').disabled = scale === 1
   byId('in').disabled = scale === 2
   if (previous.disabled) byId(scale === 1 ? 'in' : 'out').focus()
 }
 
+function moveSun(value) {
+  for (const layer of paper.querySelectorAll('[data-sun]')) {
+    layer.setAttribute('transform', 'translate(' + value + ' 0)')
+  }
+}
+
+function setZoom(next) {
+  zoomPercent = next * 100
+  zoomRow.refresh()
+  frame(next)
+}
+
 function draw() {
   paper.innerHTML = landscape({ stars: byId('stars').checked, birds: byId('birds').checked })
   paper.firstElementChild.setAttribute('aria-label', languages[language.value].image)
+  moveSun(sunOffset)
   frame(scale)
 }
 function translate() {
@@ -61,9 +73,9 @@ function translate() {
   mountGuide()
 }
 for (const id of ['in', 'out']) bindTooltip(byId(id), byId(id + 'Hint'))
-byId('in').onclick = () => frame(scale + .25)
-byId('out').onclick = () => frame(scale - .25)
-byId('fit').onclick = () => frame(1)
+byId('in').onclick = () => setZoom(scale + .25)
+byId('out').onclick = () => setZoom(scale - .25)
+byId('fit').onclick = () => setZoom(1)
 byId('stars').onchange = byId('birds').onchange = draw
 byId('guides').onchange = () => paper.classList.toggle('guides', byId('guides').checked)
 function savePrint() {

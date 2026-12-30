@@ -1,6 +1,6 @@
 # 004. Give a gesture one undo step
 
-**Standing** A3 implementation for evaluation. The [fold](../../examples/fold/index.html) and [Lunaria](../../examples/visuals/index.html) exercise the same input code with different owners for history. The interface can still change.
+**Standing** A3 implementation for evaluation. The [fold](../../examples/fold/index.html) and [Lunaria](../../examples/visuals/index.html) exercise the same input code with different owners for history. The [property row](../studies/precision.md) combines the inline paths for synchronous edits. The interface can still change.
 
 ## Try it
 

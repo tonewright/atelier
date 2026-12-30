@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../foundations/fonts.css">
   <link rel="stylesheet" href="../controls/actions.css">
   <link rel="stylesheet" href="../controls/collection.css">
+  <link rel="stylesheet" href="../controls/precision.css">
   <link rel="stylesheet" href="proof.css">
   <link rel="stylesheet" href="picker.css">
   <script defer src="../controls/collection.js"></script>
@@ -86,12 +87,38 @@
             <span class="at-tooltip" role="tooltip" popover="manual" id="hint" data-copy="inspectHint"></span>
           </section>
           <section data-page="precision" hidden>
-            <h2 data-copy="magnification"></h2>
-            <div class="row"><label for="number" data-copy="percent"></label>
-              <input id="number" type="number" min="100" max="200" step="25" required aria-describedby="bounds">
+            <h2 data-copy="adjustments"></h2>
+            <div class="at-precision" id="scaleRow">
+              <label>
+                <span id="scaleLabel" data-copy="magnification"></span>
+                <span class="at-reading">
+                  <input id="number" type="number" min="100" max="200" step="25" required aria-describedby="bounds">
+                  <span id="scaleUnit" data-copy="percent"></span>
+                </span>
+              </label>
+              <div class="at-adjust">
+                <button class="at-button at-icon at-quiet" type="button" data-step="-1">−</button>
+                <input id="scale" type="range" aria-labelledby="scaleLabel scaleUnit" aria-describedby="bounds">
+                <button class="at-button at-icon at-quiet" type="button" data-step="1">+</button>
+              </div>
+              <p id="bounds" role="status"></p>
             </div>
-            <input id="scale" type="range" min="100" max="200" step="25">
-            <p class="note" role="status" id="bounds" data-copy="bounds"></p>
+            <div class="at-precision" id="offsetRow">
+              <label>
+                <span id="offsetLabel" data-copy="sunOffset"></span>
+                <span class="at-reading">
+                  <input id="pixels" type="number" min="-120" max="120" step="5" required aria-describedby="offsetBounds">
+                  <span id="offsetUnit" data-copy="pixel"></span>
+                </span>
+              </label>
+              <div class="at-adjust">
+                <button class="at-button at-icon at-quiet" type="button" data-step="-1">−</button>
+                <input id="offset" type="range" aria-labelledby="offsetLabel offsetUnit" aria-describedby="offsetBounds">
+                <button class="at-button at-icon at-quiet" type="button" data-step="1">+</button>
+              </div>
+              <p id="offsetBounds" role="status"></p>
+            </div>
+            <p class="note" data-copy="precisionNote"></p>
           </section>
           <section data-page="collection" hidden>
             <h2 data-copy="layers"></h2>

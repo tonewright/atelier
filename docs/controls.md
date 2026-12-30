@@ -29,7 +29,7 @@ In the [editing pilot](studies/pilot.md), search for `right edge`, press Down, t
 
 ## Adjust a number
 
-Use [precision input](../controls/precision.js) for a bounded value with a known step. Pair a native range with a labelled number field when typing an exact reading matters. Use a choice for discrete, named alternatives.
+Use [precision input](../controls/precision.js) for a bounded value with a known step. Use a [property row](studies/precision.md) for a synchronous edit that needs dragging, individual steps and exact entry. For a single typed value, use a labelled number field. Use a choice for discrete, named alternatives.
 
 The range groups a held key or pointer drag into a single gesture. Escape or interruption cancels the gesture. The field validates native bounds and steps. Its host chooses whether a valid blur accepts the entry or an explicit action is required. Keep units, invalid input feedback and the previous reading available throughout the edit.
 
@@ -37,7 +37,7 @@ Compare the [dialog and inline paths](studies/finishes.md#what-carried-over). Th
 
 ## Before supporting a control
 
-Use the [review criteria](research/systems.md#require-evidence-for-each-promise) and record results beside the example. Both controls remain studies.
+Use the [review criteria](research/systems.md#require-evidence-for-each-promise) and record results beside the example. These controls remain experimental.
 
 | Evidence | What a reviewer should be able to do |
 | --- | --- |
