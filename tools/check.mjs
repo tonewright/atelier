@@ -50,9 +50,10 @@ for (const document of reachable) {
 for (const path of paths) {
   if ((path.endsWith('.md') || path.endsWith('.svg')) && !reachable.has(path)) errors.push(`No route to ${path}`)
 }
-for (const path of ['README.md', 'LICENSE', 'DESIGN.md', 'DECISIONS.md', 'CONTRIBUTING.md', 'SECURITY.md']) {
+for (const path of ['README.md', 'LICENSE', 'AGENTS.md', 'CLAUDE.md', 'DESIGN.md', 'DECISIONS.md', 'CONTRIBUTING.md', 'SECURITY.md']) {
   if (!paths.has(path)) errors.push(`Missing ${path}`)
 }
+if (!links.get('AGENTS.md')?.includes('CLAUDE.md')) errors.push('AGENTS.md must link to the shared guide in CLAUDE.md')
 if (errors.length) throw new Error(errors.join('\n'))
 execFileSync(process.execPath, ['tools/plates.mjs', '--check'], {stdio: 'inherit'})
 console.log(`Checked ${docs.size} documents and regenerated both plates in memory. ${sources.size} external links require editorial review.`)

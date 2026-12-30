@@ -25,6 +25,7 @@ In this [worked example](docs/studies/continuity.md), a fold changes and the cam
 | Follow a gesture through real source code | [Implementation studies](docs/research/implementation.md) |
 | See how a design system earns new components | [Systems and governance](docs/research/systems.md) |
 | Try to disprove an assumption | [Evaluation protocol](docs/evaluation.md) |
+| Find the working rules for this repository | [Working in Atelier](CLAUDE.md) |
 | Propose a change or reproduce the artwork | [Contributing](CONTRIBUTING.md) |
 
 Atelier is independent of [Lumen](https://github.com/tonewright/lumen). Ensemble is the first intended application. A second study in Timbre will test which ideas travel well. You can read, reproduce and challenge the work here without either application.
