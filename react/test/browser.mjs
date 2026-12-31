@@ -2,8 +2,13 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
 import { parts } from "@tonewright/atelier-react/testing";
+import { themes } from "@tonewright/atelier-react";
+import { themes as palettes } from "../../tools/roles.mjs";
+import { fileURLToPath } from "node:url";
 
 const { outputFiles } = await build({
+  // The dev dependency exercises the previous controls with the current palette.
+  alias: { "@tonewright/atelier/roles.css": fileURLToPath(new URL("../../foundations/roles.css", import.meta.url)) },
   entryPoints: ["test/editor.jsx"], bundle: true, jsx: "automatic", outdir: "dist",
   write: false, loader: { ".woff2": "dataurl" },
 });
@@ -95,6 +100,46 @@ try {
     await control("button", key).click();
     assert.ok(await control(role, name).evaluate(el => el === document.activeElement), key);
   }
+  const settings = control("button", "Einstellungen");
+  await settings.press("Enter");
+  const sheet = control("dialog", "Einstellungen");
+  assert.ok(await sheet.evaluate(el => el.getBoundingClientRect().left > innerWidth / 2));
+  assert.equal(await sheet.evaluate(el => getComputedStyle(el, "::backdrop").backdropFilter), "none");
+  const choices = control("group", "Farbschema");
+  assert.deepEqual(themes, Object.keys(palettes));
+  const samples = await choices.locator("[data-at-theme]").evaluateAll(nodes =>
+    nodes.map(el => getComputedStyle(el).backgroundImage));
+  assert.equal(new Set(samples).size, themes.length);
+  assert.ok(!samples.includes("none"));
+  await control("button", "Graphit").press("ArrowDown");
+  await page.keyboard.press("Space");
+  assert.equal(await control("button", "Onyx").getAttribute("aria-pressed"), "true");
+  await control("radio", "Farben").press("ArrowRight");
+  assert.equal(await choices.count(), 0);
+  await page.keyboard.press("Escape");
+  assert.ok(await settings.evaluate(el => document.activeElement === el));
+  const accent = el => getComputedStyle(el).getPropertyValue("--at-accent").trim();
+  for (const id of themes) {
+    await page.evaluate(id => { document.documentElement.dataset.atTheme = id; }, id);
+    await control("button", /Tempo/).click();
+    assert.equal(await popup.evaluate(accent), palettes[id]["state-selection"]);
+    assert.equal(await track.evaluate(accent), palettes[id]["state-selection"]);
+    await page.keyboard.press("Escape");
+  }
+  await page.evaluate(() => { document.documentElement.dir = "rtl"; });
+  await settings.click();
+  assert.ok(await sheet.evaluate(el => el.getBoundingClientRect().right < innerWidth / 2));
+  if (await sheet.evaluate(el => el.closedBy === "any")) {
+    await page.mouse.click(1000, 100);
+    await sheet.waitFor({ state: "hidden" });
+    await settings.click();
+  }
+  await page.setViewportSize({ width: 340, height: 280 });
+  assert.ok(await sheet.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight && el.scrollWidth <= el.clientWidth;
+  }));
+  await page.keyboard.press("Escape");
   await page.emulateMedia({ forcedColors: "active" });
   assert.equal(await cards.last().locator(parts.artwork).evaluate(el => getComputedStyle(el).outlineStyle), "solid");
   assert.deepEqual(errors, []);

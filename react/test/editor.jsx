@@ -2,11 +2,15 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ToolBar, FrameTrack, Button, Choice, PictureChoices, useFocusTargets, ColourPicker, Menu, Panel, Popover, Slider, Switch,
+  ThemeChoices, Modal, Segments,
 } from "@tonewright/atelier-react";
 import "@tonewright/atelier-react/styles.css";
 import "@tonewright/atelier/time.css";
 
 function Editor() {
+  const [theme, setTheme] = useState("blue");
+  const [open, show] = useState(false);
+  const [section, setSection] = useState("colour");
   const fields = useFocusTargets();
   const [picked, pick] = useState(0);
   const [trial, preview] = useState();
@@ -41,6 +45,14 @@ function Editor() {
       <output id="saved">{saved} {committed} {layer}</output>
     </Panel>
     <div style={{ width: 300 }}>
+      <Button onClick={() => show(true)}>Einstellungen</Button>
+      {open && <Modal title="Einstellungen" placement="end" close={() => show(false)}>
+        <Segments label="Bereich" variant="underline" active={section} change={setSection}
+          items={[{ id: "colour", label: "Farben" }, { id: "keys", label: "Tastatur" }]} />
+        {section === "colour" && <ThemeChoices label="Farbschema" active={theme}
+          names={{ blue: "Blau", graphite: "Graphit", umber: "Umbra", onyx: "Onyx" }}
+          change={id => { document.documentElement.dataset.atTheme = id; setTheme(id); }} />}
+      </Modal>}
       <PictureChoices label="Papiere" columns={2} choose={pick} preview={preview} fallback="–"
         items={["Weiß", "Weiß", "Blau", "Gelb"].map((label, id) =>
           ({ id, label, disabled: id === 1, selected: picked === id }))} />

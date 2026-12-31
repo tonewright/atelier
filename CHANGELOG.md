@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-rc.6
+
+The browser package adds four opt-in [themes](docs/foundations.md#workspace-preferences).
+The React adapter adds [theme choices and a side dialog](react/README.md#themes-and-settings).
+Install both 0.1.0-rc.6 archives to use the theme picker. Existing editors keep their original colours until they set `data-at-theme` on the document element.
+
 ## 0.1.0-rc.5
 
 Collections can display artwork by item ID, switch between lists and grids and skip disabled entries during keyboard navigation. Existing text lists keep their default layout.

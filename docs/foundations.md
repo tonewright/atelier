@@ -34,6 +34,17 @@ The bundled WOFF2 assets are the Latin variable subsets from [Newsreader 6.0.2](
 
 ## Workspace preferences
 
+Set `data-at-theme` on the document element to `blue`, `graphite`, `umber` or `onyx`.
+The document owns the choice so controls mounted outside the editor inherit the same
+roles. Omitting the attribute preserves the original foundations. A preview can use
+the attribute on a child to sample its own surface, text, selection and stage roles.
+Use `background: var(--stage-background)` for the workspace behind transparent artwork.
+Keep material colours, lighting, exported images and semantic status colours independent.
+
+The [theme definitions](../foundations/themes.json) supply the same roles for each
+palette. Run the role exporter after editing them. The host chooses the initial theme,
+translates its names and decides whether to remember it.
+
 Use Newsreader for titles and prominent quantities, IBM Plex Sans for controls and regular spacing by default. Keep the inspector open to the artwork unless the system requests reduced transparency or the artist chooses a solid surface.
 
 The [workspace preferences](../patterns/workspace/preferences.css) work independently on the document root. Omit both attributes for the defaults.

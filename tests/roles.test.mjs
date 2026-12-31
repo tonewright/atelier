@@ -1,7 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { resolve, source, stylesheet, contrast } from '../tools/roles.mjs'
+import { resolve, source, stylesheet, contrast, themes } from '../tools/roles.mjs'
+
+test('named themes cover the same roles and retain text, focus and control contrast', () => {
+  const css = stylesheet(source)
+  assert.deepEqual(Object.keys(themes).sort(), ['blue', 'graphite', 'onyx', 'umber'])
+  for (const [name, roles] of Object.entries(themes)) {
+    assert.deepEqual(Object.keys(roles).sort(), Object.keys(themes.blue).sort())
+    assert.ok(css.includes('[data-at-theme="' + name + '"]'))
+    for (const colour of Object.values(roles)) assert.match(colour, /^#[0-9a-f]{6}$/)
+    for (const bg of ['surface-canvas', 'surface-panel', 'surface-hover', 'stage-raised']) {
+      for (const fg of ['text-main', 'text-quiet', 'state-selection', 'state-focus', 'surface-border']) {
+        const minimum = fg === 'surface-border' ? 3 : 4.5
+        assert.ok(contrast(roles[fg], roles[bg]) >= minimum, [name, fg, bg].join(' '))
+      }
+    }
+    assert.ok(contrast(roles['text-inverse'], roles['state-selection']) >= 4.5)
+  }
+})
 
 test('JSON round trip preserves role values and exports only semantic CSS', () => {
   const restored = JSON.parse(JSON.stringify(source))

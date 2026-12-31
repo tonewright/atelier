@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 
 const file = name => new URL('../' + name, import.meta.url)
 export const source = JSON.parse(readFileSync(file('foundations/roles.tokens.json'), 'utf8'))
+export const themes = JSON.parse(readFileSync(file('foundations/themes.json'), 'utf8'))
 
 // The study accepts two levels, explicit types and whole-token references.
 export function resolve(data) {
@@ -53,8 +54,15 @@ export function resolve(data) {
 export function stylesheet(data) {
   const declarations = [...resolve(data)].filter(([k]) => !k.startsWith('palette.'))
     .map(([k, v]) => `  --${k.replace('.', '-')}: ${v};`)
-  return '/* Generated from foundations/roles.tokens.json by tools/roles.mjs. */\n:root {\n' +
-    declarations.join('\n') + '\n}\n'
+  const palettes = Object.entries(themes).map(([name, roles]) => {
+    const values = Object.entries(roles).map(([role, colour]) => `  --${role}: ${colour};`)
+    return `[data-at-theme="${name}"] {\n${values.join('\n')}\n}`
+  })
+  return '/* Generated from roles.tokens.json and themes.json by tools/roles.mjs. */\n:root {\n' +
+    declarations.join('\n') + '\n}\n' + palettes.join('\n') + '\n' +
+    '[data-at-theme] {\n  --stage-orbit: var(--state-selection);\n' +
+    '  --stage-background: radial-gradient(ellipse 52% 96% at 50% 34%, var(--stage-center), ' +
+    'var(--stage-middle) 34%, var(--stage-outer) 67%, var(--stage-edge));\n}\n'
 }
 
 export function contrast(a, b) {
