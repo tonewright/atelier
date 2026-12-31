@@ -6,7 +6,7 @@ A design system for creative tools, starting with 3D editing. Built in the open 
 
 **Keep the work in sight. Make every edit easy to question.** An artist should be able to inspect a seam, change how it moves and compare the result without losing the seam, the frame or the original.
 
-**Status** · [Release candidate](CHANGELOG.md) for browser editors. The examples work offline. [Get the archive](https://github.com/tonewright/atelier/releases) · [Install](package/README.md) · [Compatibility and recovery](docs/releases.md)
+**Status** · [Release candidate](CHANGELOG.md) for browser editors. The examples work offline. [Get the archives](https://github.com/tonewright/atelier/releases) · [Browser](package/README.md) · [React 19](react/README.md) · [Compatibility and recovery](docs/releases.md)
 
 [Design philosophy](DESIGN.md) · [Control guide](docs/controls.md) · [Research](docs/research/README.md) · [Roadmap](ROADMAP.md)
 

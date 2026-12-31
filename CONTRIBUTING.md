@@ -16,6 +16,8 @@ See the [architecture guide](docs/architecture.md) for directory ownership and d
 
 ## Check a change
 
+For changes under `react/`, also run the [React checks](react/README.md) from that directory.
+
 Clone the public repository and use Node.js 22.18 or later. The default repository checks need only Git and Node.js. The browser and release checks have additional requirements.
 
 ```sh
