@@ -1,3 +1,4 @@
+import { useControlFocus, type FocusProps } from "./focus.js";
 import { useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Select } from "./inputs.js";
 import { Check, ChevronDown, X, type LucideIcon } from "lucide-react";
@@ -100,7 +101,8 @@ export function Choice({
   searchLabel,
   searchOptions,
   label,
-}: {
+  focusRef,
+}: FocusProps & {
   value: number;
   options: readonly { id: number; name: string }[];
   searchLabel?: string;
@@ -111,13 +113,14 @@ export function Choice({
 }) {
   const [open, show] = useState(false);
   const messages = useContext(ControlMessages);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const searchable = !!searchLabel || options.length > shortList;
+  const trigger = useControlFocus<HTMLButtonElement>(searchable ? focusRef : undefined);
   function close() {
     show(false);
     trigger.current?.focus();
   }
   // Beyond one short menu, offer type-to-filter and a stable selection marker.
-  if (searchLabel || options.length > shortList) {
+  if (searchable) {
     const selected = options.find((item) => item.id === value)?.name;
     return (
       <>
@@ -155,6 +158,7 @@ export function Choice({
   }
   return (
     <Select
+      focusRef={focusRef}
       disabled={disabled}
       ariaLabel={label}
       value={String(value)}

@@ -75,6 +75,28 @@ try {
   await hex.fill("3366cc");
   await hex.press("Enter");
   assert.equal(await saved.textContent(), "#3366cc 100 b");
+  const cards = control("group", "Papiere").getByRole("button");
+  const trial = page.locator("#trial");
+  assert.ok(await cards.nth(1).isDisabled());
+  assert.equal(await cards.first().locator(parts.artwork).textContent(), "–");
+  await cards.nth(2).hover();
+  assert.equal(await trial.textContent(), "2");
+  await control("button", "gain").hover();
+  assert.equal(await trial.textContent(), "–");
+  await cards.first().press("ArrowRight");
+  assert.equal(await trial.textContent(), "2");
+  await page.keyboard.press("Escape");
+  assert.equal(await trial.textContent(), "–");
+  await page.keyboard.press("End");
+  assert.equal(await trial.textContent(), "3");
+  await page.keyboard.press("Space");
+  assert.equal(await cards.last().getAttribute("aria-pressed"), "true");
+  for (const [key, role, name] of [["gain", "slider", "Stärke"], ["paper", "button", /Papier/], ["size", "button", "Format"]]) {
+    await control("button", key).click();
+    assert.ok(await control(role, name).evaluate(el => el === document.activeElement), key);
+  }
+  await page.emulateMedia({ forcedColors: "active" });
+  assert.equal(await cards.last().locator(parts.artwork).evaluate(el => getComputedStyle(el).outlineStyle), "solid");
   assert.deepEqual(errors, []);
   console.log("React focus, resizing, selection, slider and colour commit passed in Chrome.");
 } finally {

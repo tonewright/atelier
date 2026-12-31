@@ -16,7 +16,7 @@ function indexChoices(items, locale = 'en') {
   }
 }
 
-function bindCollection(root, { items, name, read, select, state, messages, action }) {
+function bindCollection(root, { items, name, read, select, state, messages, action, artwork, layout = 'list' }) {
   const find = indexChoices(items, root.closest('[lang]')?.lang || 'en')
   const labels = messages ?? {
     search: 'Find ' + name, filter: 'Filter by group', all: 'All',
@@ -27,6 +27,7 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
   const { signal } = lifetime
   const rows = new Map()
   root.setAttribute('data-at-collection', '')
+  if (artwork) root.setAttribute('data-at-visual', '')
   root.innerHTML = `<div class="at-filters">
     <input type="search" autocomplete="off" spellcheck="false">
     <select class="at-select"></select>
@@ -56,7 +57,17 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
     const choice = document.createElement('button')
     choice.type = 'button'
     choice.className = 'at-choice'
-    choice.textContent = item.label
+    choice.disabled = !!item.disabled
+    if (artwork) {
+      const image = artwork(item.id, signal)
+      if (!(image instanceof HTMLElement) || image.parentNode) throw TypeError('Expected fresh artwork')
+      image.classList.add('at-thumbnail')
+      image.setAttribute('aria-hidden', 'true')
+      const caption = document.createElement('span')
+      caption.textContent = item.label
+      choice.title = item.label
+      choice.append(image, caption)
+    } else choice.textContent = item.label
     const buttons = [choice]
     let container = choice
     if (action) {
@@ -64,6 +75,7 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
       if (extra?.localName !== 'button' || extra.parentNode) {
         throw TypeError('Expected a separate button for each row action')
       }
+      if (item.disabled) extra.disabled = true
       extra.type = 'button'
       extra.classList.add('at-row-action')
       buttons.push(extra)
@@ -76,19 +88,31 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
       button.tabIndex = -1
       button.addEventListener('focus', () => moveStop(row), { signal })
     }
-    choice.addEventListener('click', () => { select(item.id); refresh(true) }, { signal })
+    if (!choice.disabled) choice.addEventListener('click', () => { select(item.id); refresh(true) }, { signal })
     list.append(container)
     rows.set(item.id, row)
   }
 
   let visible = []
+  let enabled = []
+  function keepVisible() {
+    const row = rows.get(read())
+    if (row && !row.container.hidden) row.container.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+  function setLayout(next) {
+    if (next !== 'list' && next !== 'grid') throw RangeError('Expected list or grid')
+    layout = next
+    root.setAttribute('data-at-layout', layout)
+    keepVisible()
+  }
   function refresh(scroll = false) {
     state.query = field.value
     state.group = groups.value
     visible = find(state.query, state.group).map(item => item.id)
     const shown = new Set(visible)
     const selected = read()
-    const first = rows.get(shown.has(selected) ? selected : visible[0])
+    enabled = visible.filter(id => !rows.get(id).choice.disabled)
+    const first = rows.get(enabled.includes(selected) ? selected : enabled[0])
     moveStop(first)
     for (const [id, row] of rows) {
       row.container.hidden = !shown.has(id)
@@ -97,7 +121,7 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
     const count = labels.count(visible.length, items.length)
     if (status.textContent !== count) status.textContent = count
     reveal.textContent = shown.has(selected) ? labels.show : labels.reveal
-    if (scroll && first) first.container.scrollIntoView({ block: 'nearest' })
+    if (scroll && shown.has(selected)) keepVisible()
     else list.scrollTop = 0
   }
   function showSelected(focus = false) {
@@ -107,7 +131,7 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
       if (!find('', groups.value).some(item => item.id === selected)) groups.value = ''
     }
     refresh(true)
-    if (focus) rows.get(selected)?.choice.focus()
+    if (focus) tabStop?.choice.focus()
   }
   reveal.disabled = !rows.size
   reveal.addEventListener('click', () => showSelected(true), { signal })
@@ -115,33 +139,58 @@ function bindCollection(root, { items, name, read, select, state, messages, acti
   field.addEventListener('compositionend', () => refresh(), { signal })
   groups.addEventListener('change', () => refresh(), { signal })
   field.addEventListener('keydown', e => {
-    if (e.isComposing || !visible.length || !['ArrowDown', 'Enter'].includes(e.key)) return
+    if (e.isComposing || !enabled.length || !['ArrowDown', 'Enter'].includes(e.key)) return
     e.preventDefault()
-    const choice = rows.get(visible[0]).choice
+    const choice = rows.get(enabled[0]).choice
     choice.focus()
     if (e.key === 'Enter') choice.click()
   }, { signal })
   list.addEventListener('keydown', e => {
-    const index = visible.findIndex(id => rows.get(id) === tabStop)
+    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    const index = enabled.findIndex(id => rows.get(id) === tabStop)
     if (index === -1) return
-    const to = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: visible.length - 1 }[e.key]
+    let to = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: enabled.length - 1 }[e.key]
+    if (layout === 'grid' && e.key.startsWith('Arrow')) {
+      // Disabled cells still occupy a column. Follow the rendered grid after a resize.
+      const style = getComputedStyle(list)
+      const columns = style.gridTemplateColumns.split(' ').length
+      const rtl = style.direction === 'rtl'
+      const step = { ArrowUp: -columns, ArrowDown: columns,
+        ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[e.key]
+      if (!step) return
+      let i = visible.indexOf(enabled[index])
+      do {
+        if (step > 1 && i + step >= visible.length && Math.floor(i / columns) < Math.floor((visible.length - 1) / columns)) {
+          i = visible.length - 1
+        } else i += step
+      } while (i >= 0 && i < visible.length && rows.get(visible[i]).choice.disabled)
+      to = i < 0 || i >= visible.length ? index : enabled.indexOf(visible[i])
+    }
     if (!Number.isInteger(to)) return
     e.preventDefault()
-    const next = rows.get(visible[Math.max(0, Math.min(visible.length - 1, to))])
+    const next = rows.get(enabled[Math.max(0, Math.min(enabled.length - 1, to))])
     const button = next.buttons[tabStop.buttons.indexOf(e.target)]
     if (button && !button.matches(':disabled')) button.focus()
     else next.choice.focus()
   }, { signal })
   field.value = state.query || ''
   groups.value = state.group || ''
-  refresh(true)
+  refresh()
+  setLayout(layout)
+  const resize = artwork && new ResizeObserver(keepVisible)
+  resize?.observe(list)
   return {
+    setLayout,
+    keepVisible,
     showSelected,
     focus: () => field.focus(),
     destroy() {
       lifetime.abort()
+      resize?.disconnect()
       if (list.parentNode === root) {
         root.removeAttribute('data-at-collection')
+        root.removeAttribute('data-at-layout')
+        root.removeAttribute('data-at-visual')
         root.replaceChildren()
       }
       rows.clear()

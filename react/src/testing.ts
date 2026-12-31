@@ -1,5 +1,6 @@
 /** Selectors for geometry checks that cannot be expressed as accessible role queries. */
 export const parts = {
+  artwork: ".at-artwork",
   popover: ".at-flyout",
   colourText: ".at-colourpicker__hex",
   colourArea: ".at-colourpicker__area",

@@ -3,6 +3,7 @@ export interface Choice<Id extends string = string> {
   readonly id: Id
   readonly label: string
   readonly group: string
+  readonly disabled?: boolean
 }
 
 /** Pass an object owned by the host. The binding writes both filters into it. */
@@ -26,6 +27,9 @@ export interface CollectionOptions<Id extends string> {
   name: string
   state: CollectionState
   messages?: CollectionMessages
+  /** Create fresh, decorative, non-interactive content once per ID. */
+  artwork?: (id: NoInfer<Id>, signal: AbortSignal) => HTMLElement
+  layout?: "list" | "grid"
   /** Infer valid IDs from items alone. */
   read: () => NoInfer<Id>
   /** Update the selected ID synchronously, before the next read. */
@@ -35,6 +39,10 @@ export interface CollectionOptions<Id extends string> {
 }
 
 export interface CollectionBinding {
+  /** Switch layout in place without clearing filters or moving focus. */
+  setLayout(layout: "list" | "grid"): void
+  /** Scroll only if the selection is already included by both filters. */
+  keepVisible(): void
   /** Clear conflicting filters, scroll to the selection and optionally focus it. */
   showSelected(focus?: boolean): void
   /** Focus the search field. */

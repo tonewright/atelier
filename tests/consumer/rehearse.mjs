@@ -13,7 +13,7 @@ import { reactFiles } from '../../tools/react-package.mjs'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
 const revision = git('rev-parse', 'HEAD')
-const prior = '8c52981c9cf702962a190495501f30f34e0fb6f3'
+const prior = 'd3a00152c3380171755400fe1a28dd1ca6b572e5'
 assert.equal(git('status', '--porcelain'), '', 'Rehearse from a clean checkout')
 const folder = mkdtempSync(join(tmpdir(), 'atelier-upgrade-'))
 const node = (...args) => execFileSync(process.execPath, args, { cwd: folder, encoding: 'utf8' })
@@ -59,8 +59,8 @@ try {
   const react = pack(reactFiles())
   assert.equal(react.tar.version, next.tar.version)
   assert.ok(react.bytes.equals(pack(reactFiles()).bytes), 'React pack differs')
-  assert.equal(base.tar.version, '0.1.0-rc.3')
-  assert.equal(digest(base.bytes), '426799da0a1abf4ed2c3bdf13cbd0c71873434a3ae602a476e0798c92b57ee12')
+  assert.equal(base.tar.version, '0.1.0-rc.4')
+  assert.equal(digest(base.bytes), 'ac2d042ccadc39d8ec12c30b9d781258a4de5c9f0ff450a958ef231fca475d0a')
   assert.notEqual(next.tar.version, base.tar.version)
   assert.ok(next.bytes.equals(pack(candidate.packageFiles()).bytes), 'Repeated pack differs')
   writeFileSync(join(folder, 'package.json'), '{"private":true}')

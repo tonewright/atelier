@@ -1,16 +1,16 @@
-# Atelier · 0.1.0-rc.4
+# Atelier · 0.1.0-rc.5
 
-Experimental controls for creative editors. This prerelease has no runtime dependencies. Pin the exact archive while evaluating it. See [release and migration guidance](https://github.com/tonewright/atelier/blob/v0.1.0-rc.4/docs/releases.md).
+Experimental controls for creative editors. This prerelease has no runtime dependencies. Pin the exact archive while evaluating it. See [release and migration guidance](https://github.com/tonewright/atelier/blob/v0.1.0-rc.5/docs/releases.md).
 
 ## Try the preview
 
 Use the package asset from the matching GitHub prerelease or build it from source. From the repository root, run `node tools/package.mjs`. Change into the printed directory and run `npm pack --ignore-scripts --offline --pack-destination ..`. Copy the resulting archive from `dist/` into a disposable browser project and install it there.
 
 ```sh
-npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.1.0-rc.4.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.1.0-rc.5.tgz
 ```
 
-For the examples below, use a browser project with a bundler that handles CSS imports. Place the HTML in the body and load the JavaScript from a module after it. Use one example per page. The [showcase](https://github.com/tonewright/atelier/tree/v0.1.0-rc.4/showcase) includes the style imports with each example.
+For the examples below, use a browser project with a bundler that handles CSS imports. Place the HTML in the body and load the JavaScript from a module after it. Use one example per page. The [showcase](https://github.com/tonewright/atelier/tree/v0.1.0-rc.5/showcase) includes the style imports with each example.
 
 ## Pair typefaces
 
@@ -198,6 +198,10 @@ For a fixed list in TypeScript, preserve literal IDs with `as const` and type th
 Set the container’s language and direction before binding. Pass translated `messages` when needed. Use `list.showSelected(true)` after restoring a target. Call `list.destroy()` before replacing the list. It clears the owned children and aborts the binding’s listeners.
 
 ## Add an independent row action
+
+For a visual collection, supply `artwork(id, signal)` and return a fresh decorative element for each ID. Keep labels on the items. The binding reuses each element across searches and layout changes and aborts the signal on teardown. Set `disabled: true` on an item to skip it during keyboard navigation.
+
+Use `list.setLayout('grid')` or `list.setLayout('list')` to change the presentation in place. Grid arrows follow the visible columns. Set `--at-cell-width` on the container to adjust the minimum cell width. Call `list.keepVisible()` to scroll without changing filters, or `list.showSelected(true)` to clear conflicting filters and move focus.
 
 Pass an `action` factory to `bindCollection` when an item needs a separate command. For example, add `action: makePin` to the options above and load `@tonewright/atelier/actions.css`. Return a fresh button for each ID. The binding sets its type and manages the Tab order. Use the supplied signal to release host listeners on teardown.
 

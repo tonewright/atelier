@@ -1,3 +1,4 @@
+import type { FocusProps } from "./focus.js";
 import type { ReactNode } from "react";
 import { Switch } from "./inputs.js";
 import { BarButton, glyph } from "./commands.js";
@@ -65,7 +66,8 @@ export function Toggle({
   checked,
   disabled,
   change,
-}: {
+  focusRef,
+}: FocusProps & {
   label: string;
   checked: boolean;
   disabled?: boolean;
@@ -74,6 +76,7 @@ export function Toggle({
   return (
     <Switch
       className="at-toggle"
+      focusRef={focusRef}
       label={label}
       showLabel
       checked={checked}
