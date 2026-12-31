@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-rc.7
+
+The React adapter adds [`AngleDial`](react/README.md) for whole-degree rotation by pointer, keyboard or numeric entry.
+Install both 0.1.0-rc.7 archives together. Existing decimal fields keep their form submission behaviour.
+Supply `accept` to handle Enter locally without submitting the surrounding form.
+
 ## 0.1.0-rc.6
 
 The browser package adds four opt-in [themes](docs/foundations.md#workspace-preferences).

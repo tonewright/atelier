@@ -4,13 +4,13 @@ Use these controls in a dedicated React 19 editor. The adapter is an optional GP
 
 ## Build and check
 
-Download both archives and verify their SHA-256 values against `SHA256SUMS` from the [same release](https://github.com/tonewright/atelier/releases/tag/v0.1.0-rc.6). In an editor with React and React DOM 19 installed, run
+Download both archives and verify their SHA-256 values against `SHA256SUMS` from the [same release](https://github.com/tonewright/atelier/releases/tag/v0.1.0-rc.7). In an editor with React and React DOM 19 installed, run
 
 ```sh
-npm install ./tonewright-atelier-0.1.0-rc.6.tgz ./tonewright-atelier-react-0.1.0-rc.6.tgz
+npm install ./tonewright-atelier-0.1.0-rc.7.tgz ./tonewright-atelier-react-0.1.0-rc.7.tgz
 ```
 
-For development, use Node.js 22.18 or later in the repository's `react` directory. Run `npm ci --ignore-scripts`, `npm test` and `npm run browser` with Chrome installed. The source build uses the previous browser candidate to test compatibility. The [release rehearsal](https://github.com/tonewright/atelier/blob/v0.1.0-rc.6/docs/releases.md) packages the matching pair. Use a bundler that resolves package CSS imports and local WOFF2 assets. Include both font notices in distributed applications.
+For development, use Node.js 22.18 or later in the repository's `react` directory. Run `npm ci --ignore-scripts`, `npm test` and `npm run browser` with Chrome installed. The source build uses the previous browser candidate to test compatibility. The [release rehearsal](https://github.com/tonewright/atelier/blob/v0.1.0-rc.7/docs/releases.md) packages the matching pair. Use a bundler that resolves package CSS imports and local WOFF2 assets. Include both font notices in distributed applications.
 
 The archive contains source, JavaScript, declarations, styles and the licence. It excludes dependencies. Check its compressed size in `release.json` and measure the final application bundle separately. Editors already using the pinned primitives share them through npm. Browser-only editors pay no runtime cost.
 
@@ -62,7 +62,8 @@ accept a click outside the sheet. Set `--at-sheet-width`, `--at-sheet-top` and
 
 - **Actions.** Use `Button` for commands and toggles, `Icon` for a named tool and `Action` for the quiet, primary or media action recipes. Give icon-only commands a translated name. Set pressed state only for toggles. `Toggle` makes its translated label clickable.
 - **Choices.** `Segments` groups radios under one accessible name. `Choice` uses numeric IDs and `Menu` uses string keys. Keep IDs unique and stable. Up to eight items use a short picker. Longer lists or a supplied search label open a searchable dialog. Arrow keys move focus, Enter chooses and Escape dismisses the dialog. `ChoiceList` keeps filtering inline. `DialogMenu` uses a native select inside a modal.
-- **Values.** `Slider` defaults to 0 through 100 in steps of 1. Supply bounds, units and a formatter for other scales. Preview on change and commit on change end. `DecimalField` selects its initial localized string on focus. Escape requests cancellation. The containing form owns parsing, validation, errors and submission.
+- **Values.** `Slider` defaults to 0 through 100 in steps of 1. Supply bounds, units and a formatter for other scales. Preview on change and commit on change end. `DecimalField` selects its initial localized string on focus. Escape requests cancellation. The host owns parsing, validation and errors. Supply a name for form submission or an optional `accept(text)` callback to handle Enter locally.
+- **Angles.** `AngleDial` controls whole degrees from −180 to 180, clockwise from the top. Drag the ring, use the native range keys or select the value to type. Enter applies a valid edit. Escape cancels an edit or restores the angle at the start of a drag. Supply a formatted value through `format`, localized strings for `label`, `entryLabel` and `rangeError`, and `numbers.decimal` and `numbers.parse` for text entry. Return `NaN` for empty or malformed input. Use `icon` for an optional Lucide handle and `--at-angle-height` to size the dial.
 - **Colour.** Pass a six-digit hex colour. Update the displayed value on `onChange` and accept or restore the saved colour on `onChangeEnd`. Text entry sends one completed value. Keep undo in the host.
 - **Collections.** `CollectionPanel` takes an open flag, a translated disclosure name and an optional formatted count. It hides the list without unmounting it. The editor decides where the panel lives and which selections survive a change of tool.
 - **Time.** `FrameTrack` accepts a zero-based frame and inclusive last frame. Pass a localized label and value text. The optional plot uses a 320 by 40 view box and a vertical percentage from the top, defaulting to 50. The host owns playback and seeking. Load `@tonewright/atelier/time.css` when using it.

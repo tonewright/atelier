@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ToolBar, FrameTrack, Button, Choice, PictureChoices, useFocusTargets, ColourPicker, Menu, Panel, Popover, Slider, Switch,
-  ThemeChoices, Modal, Segments,
+  ThemeChoices, Modal, Segments, AngleDial,
 } from "@tonewright/atelier-react";
 import "@tonewright/atelier-react/styles.css";
 import "@tonewright/atelier/time.css";
@@ -15,6 +15,7 @@ function Editor() {
   const [picked, pick] = useState(0);
   const [trial, preview] = useState();
   const [frame, seek] = useState(0);
+  const [angle, rotate] = useState(0);
   const [width, resize] = useState(320);
   const [value, change] = useState(0);
   const [committed, commit] = useState(0);
@@ -65,6 +66,14 @@ function Editor() {
       {["gain", "paper", "size"].map(key =>
         <Button key={key} onClick={() => fields.focus("off") || fields.focus(key)}>{key}</Button>)}
     </div>
+    <form style={{ width: "min(100%, 320px)" }} onSubmit={event => {
+      event.preventDefault();
+      throw Error("Editing an angle submitted the surrounding form");
+    }}>
+      <AngleDial label="Drehung" value={angle} onChange={rotate} format={n => n + "°"}
+        entryLabel="Grad eingeben" rangeError="Ganze Zahl von −180 bis 180"
+        numbers={{ decimal: String, parse: input => input.trim() ? Number(input.replace(",", ".")) : NaN }} />
+    </form>
   </main>;
 }
 
