@@ -3,6 +3,12 @@
   --at-transport-accent: #e7c68b;
   --at-accent: var(--at-transport-accent);
   --at-fg-muted: #c6cedd;
+  --at-transport-track: #c3d1eb40;
+  :root[data-at-theme] & {
+    --at-transport-accent: var(--state-selection);
+    --at-transport-track: var(--at-line-strong);
+    --at-fg-muted: var(--text-quiet);
+  }
   --at-control-h: 34px;
   --at-control-h-sm: 30px;
   font-variant-numeric: tabular-nums;
@@ -58,7 +64,7 @@
       transform: translateY(-50%);
       height: 4px;
       border-radius: 2px;
-      background: linear-gradient(to right, currentColor var(--at-progress), #c3d1eb40 var(--at-progress));
+      background: linear-gradient(to right, currentColor var(--at-progress), var(--at-transport-track) var(--at-progress));
     }
     i { width: 0; }
     i::after {

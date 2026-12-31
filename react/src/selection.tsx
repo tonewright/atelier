@@ -8,18 +8,20 @@ import { ControlMessages } from "./messages.js";
 
 export function Segments<T extends string>({
   label,
+  variant,
   items,
   active,
   change,
 }: {
   label: string;
+  variant?: "underline";
   items: readonly { id: T; label: string }[];
   active: T;
   change: (id: T) => void;
 }) {
   const name = useId();
   return (
-    <div className="at-segments" role="radiogroup" aria-label={label}>
+    <div className="at-segments" data-variant={variant} role="radiogroup" aria-label={label}>
       {items.map((item) => (
         <label key={item.id}>
           <input
@@ -168,17 +170,27 @@ export function Choice({
   );
 }
 
-export function Modal({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+export function Modal({ title, close, children, placement }: {
+  title: string;
+  close: () => void;
+  children: ReactNode;
+  placement?: "end";
+}) {
   const messages = useContext(ControlMessages);
   const dialog = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const node = dialog.current!;
+    if (placement === "end") node.setAttribute("closedby", "any");
     node.showModal();
     node.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
-    return () => node.close();
-  }, []);
+    return () => {
+      node.close();
+      node.removeAttribute("closedby");
+    };
+  }, [placement]);
   return (
-    <dialog className="at-dialog" role="dialog" aria-label={title} ref={dialog} onCancel={close}>
+    <dialog className="at-dialog" role="dialog" aria-label={title} ref={dialog} onCancel={close}
+      data-placement={placement}>
       <div className="at-dialog-heading">
         <strong>{title}</strong>
         <Icon label={messages.close} icon={X} click={close} />

@@ -41,6 +41,19 @@ export async function checkBrowser(folder) {
       </fieldset>
     </body></html>`)
     for (const style of ['roles.css', 'collection.css', 'actions.css', 'precision.css', 'selection.css', 'colour.css', 'surfaces.css', 'time.css']) await page.addStyleTag({ content: read(style) })
+    const backgrounds = await page.evaluate(() => {
+      const root = document.documentElement
+      root.style.background = 'var(--stage-background)'
+      const values = ['graphite', 'blue', 'onyx', 'umber'].map(theme => {
+        root.dataset.atTheme = theme
+        return getComputedStyle(root).backgroundImage
+      })
+      delete root.dataset.atTheme
+      root.style.removeProperty('background')
+      return values
+    })
+    assert.equal(new Set(backgrounds).size, 4)
+    assert.ok(!backgrounds.includes('none'))
     await page.evaluate(async ([collection, precision, actions, colour, surfaces, time, numbers]) => {
       const dependency = URL.createObjectURL(new Blob([numbers], { type: 'text/javascript' }))
       async function load(source) {

@@ -8,6 +8,12 @@
   --at-fg-faint: #7d8494;
   --at-fg-disabled: var(--at-fg-faint);
   --at-fg-on-accent: #17140c;
+  --at-property-edge: #d9c08a33;
+  &[data-at-theme] {
+    --at-fg-faint: var(--surface-border);
+    --at-fg-on-accent: var(--text-inverse);
+    --at-property-edge: var(--at-accent-soft);
+  }
   --at-accent: var(--state-selection);
   --at-accent-soft: color-mix(in oklab, var(--at-accent) 16%, transparent);
   --at-line-subtle: rgb(255 255 255 / 6%);
@@ -85,10 +91,14 @@ svg, img, canvas { display: block; max-width: 100%; }
 }
 .at-property-row[data-lit]::before {
   background:
-    linear-gradient(#d9c08a33, var(--at-accent), #d9c08a33) left / 3px 100% no-repeat,
+    linear-gradient(var(--at-property-edge), var(--at-accent), var(--at-property-edge)) left / 3px 100% no-repeat,
     linear-gradient(90deg, color-mix(in oklab, var(--at-accent) 12%, transparent), #ffffff0d 60%);
 }
 .at-command[data-pressed], .at-command[aria-expanded=true] { --at-bed: var(--at-state-hover); }
+.at-barbtn[aria-haspopup=dialog][aria-expanded=true] {
+  color: var(--at-accent);
+  --at-bed: var(--at-accent-soft);
+}
 .at-command, .at-menu-button, .at-field {
   display: inline-flex;
   align-items: center;

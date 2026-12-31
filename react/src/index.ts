@@ -13,3 +13,4 @@ export { Empty, Panel, PanelGroup, PanelItem, Scroller, Setting, SettingList, Sk
 export { useFocusTargets, type FocusTarget, type FocusProps } from "./focus.js";
 
 export { PictureChoices, navigateChoices, type PictureOption } from "./pictures.js";
+export { ThemeChoices, themes, type Theme } from "./themes.js";
