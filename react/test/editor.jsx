@@ -66,11 +66,14 @@ function Editor() {
       {["gain", "paper", "size"].map(key =>
         <Button key={key} onClick={() => fields.focus("off") || fields.focus(key)}>{key}</Button>)}
     </div>
-    <div style={{ width: "min(100%, 320px)" }}>
+    <form style={{ width: "min(100%, 320px)" }} onSubmit={event => {
+      event.preventDefault();
+      throw Error("Editing an angle submitted the surrounding form");
+    }}>
       <AngleDial label="Drehung" value={angle} onChange={rotate} format={n => n + "°"}
         entryLabel="Grad eingeben" rangeError="Ganze Zahl von −180 bis 180"
         numbers={{ decimal: String, parse: input => input.trim() ? Number(input.replace(",", ".")) : NaN }} />
-    </div>
+    </form>
   </main>;
 }
 

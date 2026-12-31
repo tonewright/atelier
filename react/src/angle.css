@@ -38,7 +38,7 @@
       min-height: 40px;
       direction: ltr;
     }
-    form { width: 100%; margin-bottom: var(--at-sp-1); }
+    > div { width: 100%; margin-bottom: var(--at-sp-1); }
     .at-field { width: 100%; }
     input { min-width: 0; width: 100%; text-align: center; }
     [role=alert] { display: block; color: var(--at-danger); font-size: var(--at-text-sm); }

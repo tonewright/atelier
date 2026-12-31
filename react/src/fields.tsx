@@ -50,13 +50,15 @@ export function DecimalField({
   disabled,
   invalid,
   cancel,
+  accept,
 }: {
   label: string;
-  name: string;
+  name?: string;
   initial: string;
   disabled: boolean;
   invalid: boolean;
   cancel: () => void;
+  accept?: (text: string) => void;
 }) {
   return (
     <label className="at-field">
@@ -68,9 +70,14 @@ export function DecimalField({
         defaultValue={initial}
         onFocus={(e) => e.target.select()}
         onKeyDown={(e) => {
-          if (!e.nativeEvent.isComposing && e.key === "Escape") {
+          if (e.nativeEvent.isComposing) return;
+          if (e.key === "Escape") {
             e.stopPropagation();
             cancel();
+          } else if (e.key === "Enter" && accept) {
+            e.preventDefault();
+            e.stopPropagation();
+            accept(e.currentTarget.value);
           }
         }}
         inputMode="decimal"

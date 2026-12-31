@@ -33,6 +33,10 @@ try {
   const typeAngle = control("button", "Grad eingeben");
   await typeAngle.click();
   const entry = control("textbox", "Grad eingeben");
+  assert.deepEqual(await entry.evaluate(input => [...new FormData(input.form)]), []);
+  await entry.fill("21");
+  await entry.dispatchEvent("keydown", { key: "Enter", isComposing: true });
+  assert.equal(await angle.inputValue(), "-179");
   for (const raw of ["", "181", "0,5"]) {
     await entry.fill(raw);
     await entry.press("Enter");

@@ -42,7 +42,11 @@ export function AngleDial({ label, value, onChange, format, entryLabel, rangeErr
   function move(event: PointerEvent<SVGCircleElement>) {
     if (drag.current?.pointer !== event.pointerId) return;
     const next = direction(event);
-    if (next !== undefined && next !== value) onChange(next);
+    if (next !== undefined && next !== value) change(next);
+  }
+  function change(degrees: number) {
+    // Rounding just left of the top can produce a visible minus sign on zero.
+    onChange(degrees === 0 ? 0 : degrees);
   }
   function cancel() {
     const gesture = drag.current;
@@ -54,6 +58,15 @@ export function AngleDial({ label, value, onChange, format, entryLabel, rangeErr
   function finish() {
     edit(false);
     slider.current?.focus({ preventScroll: true });
+  }
+  function accept(text: string) {
+    const next = numbers.parse(text);
+    if (!Number.isInteger(next) || Math.abs(next) > halfTurn) {
+      warn(true);
+      return;
+    }
+    change(next);
+    finish();
   }
 
   return <div className="at-angle">
@@ -103,21 +116,11 @@ export function AngleDial({ label, value, onChange, format, entryLabel, rangeErr
         onLostPointerCapture={event => { if (drag.current?.pointer === event.pointerId) cancel(); }} />
     </svg>
     <div className="at-angle-centre">
-      {editing ? <form onBlur={() => edit(false)} onInput={() => warn(false)}
-        onSubmit={event => {
-          event.preventDefault();
-          const next = numbers.parse(String(new FormData(event.currentTarget).get("angle")));
-          if (!Number.isInteger(next) || Math.abs(next) > halfTurn) {
-            warn(true);
-            return;
-          }
-          onChange(next);
-          finish();
-        }}>
-        <DecimalField name="angle" label={entryLabel} initial={numbers.decimal(value)}
-          invalid={invalid} disabled={false} cancel={finish} />
+      {editing ? <div onBlur={() => edit(false)} onInput={() => warn(false)}>
+        <DecimalField label={entryLabel} initial={numbers.decimal(value)}
+          invalid={invalid} disabled={false} cancel={finish} accept={accept} />
         {invalid && <span role="alert">{rangeError}</span>}
-      </form> : <Button aria-label={entryLabel} title={entryLabel}
+      </div> : <Button aria-label={entryLabel} title={entryLabel}
         onClick={() => { warn(false); edit(true); }}>{format(value)}</Button>}
       <span id={labelId}>{label}</span>
     </div>
