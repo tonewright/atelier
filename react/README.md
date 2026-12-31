@@ -4,13 +4,13 @@ Use these controls in a dedicated React 19 editor. The adapter is an optional GP
 
 ## Build and check
 
-Download both archives and verify their SHA-256 values against `SHA256SUMS` from the [same release](https://github.com/tonewright/atelier/releases/tag/v0.1.0-rc.2). In an editor with React and React DOM 19 installed, run
+Download both archives and verify their SHA-256 values against `SHA256SUMS` from the [same release](https://github.com/tonewright/atelier/releases/tag/v0.1.0-rc.3). In an editor with React and React DOM 19 installed, run
 
 ```sh
-npm install ./tonewright-atelier-0.1.0-rc.2.tgz ./tonewright-atelier-react-0.1.0-rc.2.tgz
+npm install ./tonewright-atelier-0.1.0-rc.3.tgz ./tonewright-atelier-react-0.1.0-rc.3.tgz
 ```
 
-For development, use Node.js 22.18 or later in the repository's `react` directory. Run `npm ci --ignore-scripts`, `npm test` and `npm run browser` with Chrome installed. The source build uses the previous browser candidate to test compatibility. The [release rehearsal](https://github.com/tonewright/atelier/blob/v0.1.0-rc.2/docs/releases.md) packages the matching pair. Use a bundler that resolves package CSS imports and local WOFF2 assets. Include both font notices in distributed applications.
+For development, use Node.js 22.18 or later in the repository's `react` directory. Run `npm ci --ignore-scripts`, `npm test` and `npm run browser` with Chrome installed. The source build uses the previous browser candidate to test compatibility. The [release rehearsal](https://github.com/tonewright/atelier/blob/v0.1.0-rc.3/docs/releases.md) packages the matching pair. Use a bundler that resolves package CSS imports and local WOFF2 assets. Include both font notices in distributed applications.
 
 The archive contains source, JavaScript, declarations, styles and the licence. It excludes dependencies. Check its compressed size in `release.json` and measure the final application bundle separately. Editors already using the pinned primitives share them through npm. Browser-only editors pay no runtime cost.
 
@@ -46,6 +46,14 @@ The [stylesheet](styles.css) applies document defaults and portal styles. Load i
 - **Colour.** Pass a six-digit hex colour. Update the displayed value on `onChange` and accept or restore the saved colour on `onChangeEnd`. Text entry sends one completed value. Keep undo in the host.
 - **Collections.** `CollectionPanel` takes an open flag, a translated disclosure name and an optional formatted count. It hides the list without unmounting it. The editor decides where the panel lives and which selections survive a change of tool.
 - **Time.** `FrameTrack` accepts a zero-based frame and inclusive last frame. Pass a localized label and value text. The optional plot uses a 320 by 40 view box and a vertical percentage from the top, defaulting to 50. The host owns playback and seeking. Load `@tonewright/atelier/time.css` when using it.
+
+Use the public `at-command-list` class on a popover’s command container to stack actions in a scrollable column.
+
+### Compact playback
+
+Use `<ToolBar variant="transport" label={label}>` around a `FrameTrack`, step buttons and a speed picker. The toolbar supplies a labelled group, compact controls and a round accent icon button. The host arranges the children, supplies translated labels and sets `busy` while waiting for data. The default toolbar is unchanged.
+
+Without points the track shows elapsed progress. With points it shows a curve and a position marker. Use `--at-track-height` to change the 32 px track height (minimum 26 px). Set `--at-track-grid` to a CSS background for a sampled plot. Keep the same frame and focus when toggling detail. Arrow keys move one frame. Home and End reach the bounds. Seeking reports the new frame immediately and the host decides whether to pause.
 
 The [exports](src/index.ts) define the available controls. React Aria Components handles input semantics and focus. Lucide supplies icons. Keep primitive classes private. In browser tests prefer accessible names and use `@tonewright/atelier-react/testing` only for geometry that has no accessible role.
 

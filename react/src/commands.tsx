@@ -38,8 +38,15 @@ export function BarButton({ label, small, pressed, title = label, ...props }:
     aria-label={label} on={pressed} {...props} />;
 }
 
-export function ToolBar({ label, children }: { label: string; children: ReactNode }) {
-  return <div role="group" aria-label={label} className="at-toolbar">{children}</div>;
+export function ToolBar({ label, variant, className, children, busy }: {
+  label: string;
+  variant?: "transport";
+  className?: string;
+  children: ReactNode;
+  busy?: boolean;
+}) {
+  const classes = ["at-toolbar", variant && "at-transport", className].filter(Boolean).join(" ");
+  return <div role="group" aria-label={label} aria-busy={busy} className={classes}>{children}</div>;
 }
 
 export function Popover({ label, ariaLabel, title, trigger, width, children }: {
