@@ -18,6 +18,8 @@ function Editor() {
   return <main className="atelier" data-workbench>
     <ToolBar label="Wiedergabe" variant="transport" className="preview">
       <Button icon variant="accent" aria-label="Anfang" onClick={() => seek(0)}>↤</Button>
+      <Button onClick={() => seek(75)}>Ende</Button>
+      <Menu ariaLabel="Tempo" value="1" options={[{ value: "1", label: "1×" }]} onChange={() => {}} />
       <FrameTrack frame={frame} last={75} label="Bild" text={frame + " von 75"} seek={seek}
         points={frame ? "0,40 320,0" : undefined} level={100 - frame * 100 / 75} />
     </ToolBar>

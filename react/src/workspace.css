@@ -164,14 +164,27 @@
   --at-fg: var(--text-main);
   --at-fg-muted: var(--text-quiet);
 }
-.at-flyout:has(.at-command-list) {
+.at-flyout:has(.at-command-list),
+:root:has(.atelier[data-workbench]) .at-picker-list {
   padding: 8px;
   border-radius: 18px;
 }
 
+.at-command-list .at-panel-item {
+  padding-inline: var(--at-sp-3);
+  font-size: var(--at-text-base);
+  .at-count { display: flex; color: inherit; }
+}
+:root:has(.atelier[data-workbench]) .at-picker-list {
+  min-width: max(var(--trigger-width), min(144px, 90vw));
+  font: 500 15px/1.35 var(--face-workspace);
+  .at-entry { min-height: 36px; }
+}
+
 /* One optical treatment for floating surfaces. Layout owns sizes and corner radii. */
 .atelier[data-workbench],
-.at-flyout:has(.at-command-list) {
+.at-flyout:has(.at-command-list),
+:root:has(.atelier[data-workbench]) .at-picker-list {
   --glass: linear-gradient(153deg, #f3f6ff0b, #bdd1ff02 57%), #090e19ab;
   --glass-line: #d5deff1c;
   --glass-filter: blur(26px) saturate(135%);
@@ -196,7 +209,8 @@
 
 .atelier[data-workbench] :is(.at-glass, .collectionPanel, dialog.at-dialog),
 .atelier[data-workbench] > aside,
-.at-flyout:has(.at-command-list) {
+.at-flyout:has(.at-command-list),
+:root:has(.atelier[data-workbench]) .at-picker-list {
   background: var(--glass);
   border: 1px solid var(--glass-line);
   box-shadow: var(--glass-shadow);
