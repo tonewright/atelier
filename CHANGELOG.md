@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-rc.3
+
+The [React toolbar](react/README.md#compact-playback) has an opt-in transport variant. A compact frame track shows elapsed progress or a sampled curve. It keeps the native range input for keyboard and pointer seeking. The host supplies the frame, playback commands and layout.
+
+Use `.at-command-list` to stack actions in a popover with consistent spacing.
+
+Install both archives together. Existing toolbars and browser imports need no changes.
+
 ## 0.1.0-rc.2
 
 The [React 19 adapter](react/README.md) is available as a separate archive. It includes controlled inputs, a colour picker, collection panels, menus and a frame track. It uses React Aria Components for input behaviour and Lucide for icons.

@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Button, ColourPicker, Menu, Panel, Popover, Slider, Switch,
+  ToolBar, FrameTrack, Button, ColourPicker, Menu, Panel, Popover, Slider, Switch,
 } from "@tonewright/atelier-react";
 import "@tonewright/atelier-react/styles.css";
+import "@tonewright/atelier/time.css";
 
 function Editor() {
+  const [frame, seek] = useState(0);
   const [width, resize] = useState(320);
   const [value, change] = useState(0);
   const [committed, commit] = useState(0);
@@ -14,11 +16,16 @@ function Editor() {
   const [layer, select] = useState("a");
   const [active, toggle] = useState(false);
   return <main className="atelier" data-workbench>
+    <ToolBar label="Wiedergabe" variant="transport" className="preview">
+      <Button icon variant="accent" aria-label="Anfang" onClick={() => seek(0)}>↤</Button>
+      <FrameTrack frame={frame} last={75} label="Bild" text={frame + " von 75"} seek={seek}
+        points={frame ? "0,40 320,0" : undefined} level={100 - frame * 100 / 75} />
+    </ToolBar>
     <Panel head={{ title: "Ebene" }} dock="end" resize={{
       label: "Breite", min: 240, max: 400, width, onChange: resize, onReset: () => resize(320),
     }}>
       <Popover label="Datei" ariaLabel="Datei">
-        {close => <Button onClick={close}>Zurück</Button>}
+        {close => <div className="at-command-list"><Button onClick={close}>Zurück</Button></div>}
       </Popover>
       <Switch label="Sichtbar" checked={active} onChange={toggle} />
       <Menu ariaLabel="Seite" value={layer} onChange={select}

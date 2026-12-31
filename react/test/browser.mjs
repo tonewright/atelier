@@ -18,6 +18,16 @@ try {
   await page.addStyleTag({ content: source(".css") });
   await page.addScriptTag({ content: source(".js") });
   const control = (role, name) => page.getByRole(role, { name });
+  const track = control("slider", "Bild");
+  assert.ok(await control("group", "Wiedergabe").isVisible());
+  const bounds = await track.boundingBox();
+  assert.equal(bounds.height, 32);
+  await track.press("End");
+  assert.equal(await track.getAttribute("aria-valuetext"), "75 von 75");
+  await track.press("ArrowLeft");
+  assert.equal(await track.inputValue(), "74");
+  await control("button", "Anfang").click();
+  assert.equal(await track.inputValue(), "0");
   const width = control("separator", "Breite");
   await width.press("Shift+ArrowLeft");
   assert.equal(await width.getAttribute("aria-valuenow"), "321");

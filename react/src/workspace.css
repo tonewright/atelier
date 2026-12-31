@@ -150,6 +150,14 @@
 }
 
 .at-command-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  max-height: min(76dvh, 42rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-line) transparent;
+  padding: 4px;
   --at-control-h: 40px;
   --at-text-base: 15px;
   --at-text-xs: 13px;
