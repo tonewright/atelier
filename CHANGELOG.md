@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.4
+
+Text buttons and pickers in compact playback now include 8 px of padding on each side. Allow for this space when sizing a custom toolbar. In a workbench, picker lists use the same surface as command menus and respect the solid panel setting.
+
 ## 0.1.0-rc.3
 
 The [React toolbar](react/README.md#compact-playback) has an opt-in transport variant. A compact frame track shows elapsed progress or a sampled curve. It keeps the native range input for keyboard and pointer seeking. The host supplies the frame, playback commands and layout.

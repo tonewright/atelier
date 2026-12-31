@@ -7,7 +7,7 @@
   --at-control-h-sm: 30px;
   font-variant-numeric: tabular-nums;
   .at-command:not(.at-command--icon), .at-picker .at-menu-button {
-    padding-inline: 0;
+    padding-inline: 8px;
     font: 500 15px/1.2 var(--face-workspace);
     gap: 5px;
   }
@@ -30,6 +30,7 @@
     --at-bed: transparent;
     --at-bed-hover: var(--at-state-hover);
     color: var(--at-fg);
+    &[aria-expanded=true] { --at-bed: var(--at-state-hover); }
     font-size: 14px;
     > svg { color: var(--at-fg-muted); width: 13px; }
   }

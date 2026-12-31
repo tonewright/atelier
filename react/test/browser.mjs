@@ -20,6 +20,22 @@ try {
   const control = (role, name) => page.getByRole(role, { name });
   const track = control("slider", "Bild");
   assert.ok(await control("group", "Wiedergabe").isVisible());
+  for (const button of [control("button", "Ende"), control("button", /Tempo/)]) {
+    await button.hover();
+    assert.deepEqual(await button.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.paddingInlineStart, style.paddingInlineEnd];
+    }), ["8px", "8px"]);
+  }
+  await control("button", /Tempo/).click();
+  const picker = control("listbox", /Tempo/);
+  assert.ok(await picker.isVisible());
+  const popup = page.locator(parts.popover).filter({ has: picker });
+  assert.equal(await popup.evaluate(el => getComputedStyle(el).borderRadius), "18px");
+  await page.locator("main").evaluate(el => el.setAttribute("data-solid", ""));
+  assert.equal(await popup.evaluate(el => getComputedStyle(el).backdropFilter), "none");
+  await page.locator("main").evaluate(el => el.removeAttribute("data-solid"));
+  await page.keyboard.press("Escape");
   const bounds = await track.boundingBox();
   assert.equal(bounds.height, 32);
   await track.press("End");
