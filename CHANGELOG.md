@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-rc.5
+
+Collections can display artwork by item ID, switch between lists and grids and skip disabled entries during keyboard navigation. Existing text lists keep their default layout.
+
+The React adapter adds [picture choices and focus targets](react/README.md#picture-choices-and-focus). Editors can preview a choice before committing it and move focus from search to a matching control.
+
 ## 0.1.0-rc.4
 
 Text buttons and pickers in compact playback now include 8 px of padding on each side. Allow for this space when sizing a custom toolbar. In a workbench, picker lists use the same surface as command menus and respect the solid panel setting.

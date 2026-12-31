@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ToolBar, FrameTrack, Button, ColourPicker, Menu, Panel, Popover, Slider, Switch,
+  ToolBar, FrameTrack, Button, Choice, PictureChoices, useFocusTargets, ColourPicker, Menu, Panel, Popover, Slider, Switch,
 } from "@tonewright/atelier-react";
 import "@tonewright/atelier-react/styles.css";
 import "@tonewright/atelier/time.css";
 
 function Editor() {
+  const fields = useFocusTargets();
+  const [picked, pick] = useState(0);
+  const [trial, preview] = useState();
   const [frame, seek] = useState(0);
   const [width, resize] = useState(320);
   const [value, change] = useState(0);
@@ -32,11 +35,24 @@ function Editor() {
       <Switch label="Sichtbar" checked={active} onChange={toggle} />
       <Menu ariaLabel="Seite" value={layer} onChange={select}
         options={[{ value: "a", label: "Vorne" }, { value: "b", label: "Hinten" }]} />
-      <Slider label="Stärke" value={value} onChange={change} onChangeEnd={commit} />
+      <Slider focusRef={fields.target("gain")} label="Stärke" value={value} onChange={change} onChangeEnd={commit} />
       <ColourPicker label="Farbe" value={colour} onChange={paint}
         onChangeEnd={next => { paint(next); save(next); }} />
       <output id="saved">{saved} {committed} {layer}</output>
     </Panel>
+    <div style={{ width: 300 }}>
+      <PictureChoices label="Papiere" columns={2} choose={pick} preview={preview} fallback="–"
+        items={["Weiß", "Weiß", "Blau", "Gelb"].map((label, id) =>
+          ({ id, label, disabled: id === 1, selected: picked === id }))} />
+      <output id="trial">{trial ?? "–"}</output>
+      <Choice label="Papier" focusRef={fields.target("paper")} value={0} change={() => {}}
+        options={[{ id: 0, name: "Matt" }, { id: 1, name: "Glanz" }]} />
+      <Choice label="Format" focusRef={fields.target("size")} value={0} change={() => {}}
+        options={[{ id: 0, name: "A4" }]} searchLabel="Suchen" />
+      <Switch disabled label="Verfügbar" focusRef={fields.target("off")} checked={false} onChange={() => {}} />
+      {["gain", "paper", "size"].map(key =>
+        <Button key={key} onClick={() => fields.focus("off") || fields.focus(key)}>{key}</Button>)}
+    </div>
   </main>;
 }
 

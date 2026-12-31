@@ -55,6 +55,7 @@ export async function checkBrowser(folder) {
       const hint = document.getElementById('hint')
       window.binding = bindTooltip(trigger, hint)
       const { bindCollection } = await load(collection)
+      window.bindCollection = bindCollection
       const { bindPrecisionRange, bindPrecisionField, bindPrecisionRow } = await load(precision)
       URL.revokeObjectURL(dependency)
       let selected = 'a'
@@ -217,6 +218,7 @@ export async function checkBrowser(folder) {
     await checkColour(page)
     await checkSurfaces(page)
     await checkTime(page)
+    await checkArtwork(page)
     assert.deepEqual(errors, [])
     console.log('The installed collection, range, field, property row, tooltip, colour picker, workspace surfaces and timeline passed in Chrome.')
   } finally {
@@ -409,4 +411,49 @@ async function checkTime(page) {
   assert.equal(await reference(), false)
   assert.equal(await compare.getAttribute('aria-pressed'), null)
   assert.equal(await scope.getByRole('slider').count(), 0)
+}
+
+async function checkArtwork(page) {
+  await page.evaluate(() => {
+    const root = document.createElement('section')
+    root.style.cssText = 'width:350px;height:370px;--at-cell-width:100px'
+    document.body.replaceChildren(root)
+    let selected = '0'
+    window.images = []
+    window.library = window.bindCollection(root, {
+      name: 'colours', state: {}, layout: 'grid',
+      items: ['Red', 'Red', 'Blue', 'Gold', 'Rose'].map((label, i) =>
+        ({ id: String(i), label, group: 'Paint', disabled: i === 1 })),
+      read: () => selected, select(id) { selected = id },
+      artwork(id, signal) {
+        window.lifetime = signal
+        const node = document.createElement('canvas')
+        node.dataset.id = id
+        window.images.push(node)
+        return node
+      }
+    })
+  })
+  const field = page.getByRole('searchbox', { name: 'Find colours' })
+  const focused = () => page.evaluate(() => document.activeElement.querySelector('canvas')?.dataset.id)
+  await field.press('ArrowDown')
+  await page.keyboard.press('ArrowRight')
+  assert.equal(await focused(), '2')
+  await page.keyboard.press('ArrowDown')
+  assert.equal(await focused(), '4')
+  await page.locator('section').evaluate(el => { el.style.width = '250px' })
+  await page.keyboard.press('ArrowUp')
+  assert.equal(await focused(), '2')
+  await page.keyboard.press('Enter')
+  await field.fill('red')
+  await page.evaluate(() => { window.library.setLayout('list'); window.library.keepVisible() })
+  const rows = page.getByRole('group', { name: 'colours' }).getByRole('button')
+  assert.equal(await rows.count(), 2)
+  assert.ok(await rows.nth(1).isDisabled())
+  await page.evaluate(() => window.library.showSelected(true))
+  assert.equal(await focused(), '2')
+  assert.equal(await field.inputValue(), '')
+  assert.ok(await page.evaluate(() => window.images.length === 5 && window.images.every(node => node.isConnected)))
+  await page.evaluate(() => window.library.destroy())
+  assert.ok(await page.evaluate(() => window.lifetime.aborted && window.images.every(node => !node.isConnected)))
 }

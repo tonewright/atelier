@@ -4,13 +4,13 @@ Use these controls in a dedicated React 19 editor. The adapter is an optional GP
 
 ## Build and check
 
-Download both archives and verify their SHA-256 values against `SHA256SUMS` from the [same release](https://github.com/tonewright/atelier/releases/tag/v0.1.0-rc.4). In an editor with React and React DOM 19 installed, run
+Download both archives and verify their SHA-256 values against `SHA256SUMS` from the [same release](https://github.com/tonewright/atelier/releases/tag/v0.1.0-rc.5). In an editor with React and React DOM 19 installed, run
 
 ```sh
-npm install ./tonewright-atelier-0.1.0-rc.4.tgz ./tonewright-atelier-react-0.1.0-rc.4.tgz
+npm install ./tonewright-atelier-0.1.0-rc.5.tgz ./tonewright-atelier-react-0.1.0-rc.5.tgz
 ```
 
-For development, use Node.js 22.18 or later in the repository's `react` directory. Run `npm ci --ignore-scripts`, `npm test` and `npm run browser` with Chrome installed. The source build uses the previous browser candidate to test compatibility. The [release rehearsal](https://github.com/tonewright/atelier/blob/v0.1.0-rc.4/docs/releases.md) packages the matching pair. Use a bundler that resolves package CSS imports and local WOFF2 assets. Include both font notices in distributed applications.
+For development, use Node.js 22.18 or later in the repository's `react` directory. Run `npm ci --ignore-scripts`, `npm test` and `npm run browser` with Chrome installed. The source build uses the previous browser candidate to test compatibility. The [release rehearsal](https://github.com/tonewright/atelier/blob/v0.1.0-rc.5/docs/releases.md) packages the matching pair. Use a bundler that resolves package CSS imports and local WOFF2 assets. Include both font notices in distributed applications.
 
 The archive contains source, JavaScript, declarations, styles and the licence. It excludes dependencies. Check its compressed size in `release.json` and measure the final application bundle separately. Editors already using the pinned primitives share them through npm. Browser-only editors pay no runtime cost.
 
@@ -48,6 +48,14 @@ The [stylesheet](styles.css) applies document defaults and portal styles. Load i
 - **Time.** `FrameTrack` accepts a zero-based frame and inclusive last frame. Pass a localized label and value text. The optional plot uses a 320 by 40 view box and a vertical percentage from the top, defaulting to 50. The host owns playback and seeking. Load `@tonewright/atelier/time.css` when using it.
 
 Use the public `at-command-list` class on a popover’s command container to stack actions in a scrollable column.
+
+### Picture choices and focus
+
+`PictureChoices` takes a group label, a positive column count, items and a `choose(id)` callback. Give each item a stable ID, translated label and optional description, decorative artwork, selected state and disabled state. Supply `fallback` for missing artwork. Keep interactive content outside the artwork.
+
+Mouse hover and keyboard focus call the optional `preview(id)`. Leaving, blurring or pressing Escape ends the preview with `preview(undefined)`. A click or keyboard activation calls `choose`. The host owns the selection and any preview rendering. Arrow keys, Home and End skip disabled choices.
+
+For searchable forms, create `const fields = useFocusTargets<string>()` once in the parent and pass `focusRef={fields.target(id)}` to each Slider, Switch, Toggle, Select or Choice. Call `fields.focus(id)` to focus the control. It returns false for disabled or unmounted fields, so a search can continue to the next match.
 
 ### Compact playback
 

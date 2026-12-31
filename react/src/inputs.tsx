@@ -1,3 +1,4 @@
+import { useControlFocus, type FocusProps } from "./focus.js";
 import type { ReactNode } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import {
@@ -6,7 +7,7 @@ import {
   Switch as Toggle,
 } from "react-aria-components";
 
-export function Switch({ label, checked, onChange, disabled, showLabel, className }: {
+export function Switch({ label, checked, onChange, disabled, showLabel, className, focusRef }: FocusProps & {
   label: string;
   checked: boolean;
   onChange: (value: boolean) => void;
@@ -14,7 +15,8 @@ export function Switch({ label, checked, onChange, disabled, showLabel, classNam
   showLabel?: boolean;
   className?: string;
 }) {
-  return <Toggle className={className ?? "at-switch-control"} aria-label={label}
+  const inputRef = useControlFocus<HTMLInputElement>(focusRef);
+  return <Toggle inputRef={inputRef} className={className ?? "at-switch-control"} aria-label={label}
     isSelected={checked} isDisabled={disabled} onChange={onChange}>
     {showLabel && label}<span className="at-toggle-track" aria-hidden />
   </Toggle>;
@@ -32,16 +34,17 @@ export function Radio({ value, disabled, children }: { value: string; disabled?:
   return <Option className="at-radio" value={value} isDisabled={disabled}>{children}</Option>;
 }
 
-export function Select<T extends string>({ ariaLabel, value, onChange, options, disabled }: ChoiceProps<T> & {
+export function Select<T extends string>({ ariaLabel, value, onChange, options, disabled, focusRef }: ChoiceProps<T> & FocusProps & {
   options: readonly { label: string; value: T }[];
   disabled?: boolean;
 }) {
+  const trigger = useControlFocus<HTMLButtonElement>(focusRef);
   return <Picker className="at-picker" aria-label={ariaLabel} isDisabled={disabled}
     value={value} onChange={key => {
       const match = options.find(item => item.value === key);
       if (match && match.value !== value) onChange(match.value);
     }}>
-    <Button className="at-menu-button">
+    <Button ref={trigger} className="at-menu-button">
       <SelectValue /><ChevronDown size={15} strokeWidth={1.5} aria-hidden />
     </Button>
     <Popover className="at-flyout at-picker-list" offset={6}>
@@ -54,7 +57,7 @@ export function Select<T extends string>({ ariaLabel, value, onChange, options, 
   </Picker>;
 }
 
-type RangeProps = ({ label: ReactNode; hideLabel?: false } | { label: string; hideLabel: true }) & {
+type RangeProps = FocusProps & ({ label: ReactNode; hideLabel?: false } | { label: string; hideLabel: true }) & {
   value: number;
   onChange: (value: number) => void;
   onChangeEnd?: (value: number) => void;
@@ -69,7 +72,8 @@ type RangeProps = ({ label: ReactNode; hideLabel?: false } | { label: string; hi
 };
 
 export function Slider({ label, value, onChange, onChangeEnd, min = 0, max = 100, step = 1,
-  format, hideLabel, inline, width, className = "", disabled }: RangeProps) {
+  format, hideLabel, inline, width, className = "", disabled, focusRef }: RangeProps) {
+  const inputRef = useControlFocus<HTMLInputElement>(focusRef);
   const name = inline ? "at-slider at-slider--inline" : "at-slider";
   return <Range className={(name + " " + className).trim()} minValue={min} maxValue={max}
     style={width === "fill" ? { flex: 1 } : { width }}
@@ -82,7 +86,7 @@ export function Slider({ label, value, onChange, onChangeEnd, min = 0, max = 100
     <SliderTrack className="at-slider__track">
       {({ state }) => <>
         <span style={{ width: state.getThumbPercent(0) * 100 + "%" }} />
-        <SliderThumb className="at-slider__thumb" aria-valuetext={format?.(value)} />
+        <SliderThumb inputRef={inputRef} className="at-slider__thumb" aria-valuetext={format?.(value)} />
       </>}
     </SliderTrack>
   </Range>;

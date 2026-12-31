@@ -9,3 +9,7 @@ export { BarButton, Button, Popover, ToolBar, buttonClass, glyph } from "./comma
 export { Radio, RadioGroup, Select, Slider, Switch } from "./inputs.js";
 export { ColourPicker } from "./colour.js";
 export { Empty, Panel, PanelGroup, PanelItem, Scroller, Setting, SettingList, Skeleton } from "./panels.js";
+
+export { useFocusTargets, type FocusTarget, type FocusProps } from "./focus.js";
+
+export { PictureChoices, navigateChoices, type PictureOption } from "./pictures.js";

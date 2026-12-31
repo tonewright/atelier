@@ -1,6 +1,6 @@
 {
   "name": "@tonewright/atelier-react",
-  "version": "0.1.0-rc.4",
+  "version": "0.1.0-rc.5",
   "private": true,
   "license": "GPL-3.0-or-later",
   "type": "module",
@@ -36,12 +36,12 @@
     "react-aria-components": "1.23.0"
   },
   "peerDependencies": {
-    "@tonewright/atelier": "0.1.0-rc.3 || 0.1.0-rc.4",
+    "@tonewright/atelier": "0.1.0-rc.4 || 0.1.0-rc.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@tonewright/atelier": "https://github.com/tonewright/atelier/releases/download/v0.1.0-rc.3/tonewright-atelier-0.1.0-rc.3.tgz",
+    "@tonewright/atelier": "https://github.com/tonewright/atelier/releases/download/v0.1.0-rc.4/tonewright-atelier-0.1.0-rc.4.tgz",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "esbuild": "0.25.12",

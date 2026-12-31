@@ -1,0 +1,66 @@
+.at-pictures {
+  display: grid;
+  gap: var(--at-picture-gap, 14px 12px);
+}
+.at-pictures .at-picture {
+  display: grid;
+  grid-template-columns: 100%;
+  height: auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 0;
+  align-content: start;
+  gap: 8px;
+  color: var(--ink, var(--text-main));
+  font-family: var(--face-workspace);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: var(--at-caption-line, inherit);
+  text-align: start;
+  &:disabled { opacity: 1; color: var(--muted, var(--text-quiet)); }
+  .at-caption {
+    padding-inline: var(--at-caption-inset, 2px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &[aria-pressed=true] .at-caption {
+    color: var(--gold, var(--state-selection));
+    font-weight: var(--at-selected-weight, 550);
+  }
+  .at-artwork {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--at-picture-ratio, 1.16);
+    max-height: var(--at-picture-max-height, none);
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--at-picture-background, color-mix(in srgb, var(--stage-haze) 70%, var(--surface-panel)));
+    box-shadow: inset 0 0 0 1px var(--line, var(--surface-line));
+    > img, > canvas {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: var(--at-picture-fit, cover);
+      object-position: var(--at-picture-position, center 32%);
+    }
+    &:not(:has(img, canvas:not([hidden]))) {
+      background-image: radial-gradient(ellipse at 50% 40%, var(--stage-falloff), var(--surface-panel));
+    }
+  }
+  &[aria-pressed=true] .at-artwork::after, &:enabled:hover .at-artwork::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--ink, var(--text-main));
+  }
+  &[aria-pressed=true] .at-artwork::after { border: 2px solid var(--gold, var(--state-selection)); }
+  @media (forced-colors: active) {
+    &[aria-pressed=true] .at-artwork { outline: 2px solid Highlight; }
+    &:disabled { color: GrayText; }
+  }
+}

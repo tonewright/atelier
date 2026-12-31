@@ -47,7 +47,7 @@
   overflow-wrap: anywhere;
   text-align: start;
 }
-[data-at-collection] .at-choices [hidden] { display: none; }
+[data-at-collection] .at-choices :is(.at-choice, .at-item)[hidden] { display: none; }
 [data-at-collection] .at-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -75,4 +75,90 @@
 }
 @media (min-height: 1050px) {
   [data-at-collection] .at-choices { --row-count: 8; }
+}
+
+[data-at-collection][data-at-layout=grid] .at-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--at-cell-width, 84px)), 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 5px;
+}
+[data-at-collection] .at-choice:disabled { cursor: default; opacity: .6; }
+
+/* An illustrated collection fills the host's available height. */
+[data-at-collection][data-at-visual] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  .at-thumbnail {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    object-fit: cover;
+    background-color: var(--surface-line);
+    flex: none;
+  }
+  .at-filters:not(.at-results) { display:grid; grid-template-columns:1fr; gap:6px; }
+  .at-filters input { width:100%; min-height:40px; }
+  .at-filters select.at-select { width:var(--at-filter-width, 100%); background:transparent; color:var(--ink, var(--text-main)); }
+  .at-filters:has(input:placeholder-shown):has(select option:first-child:checked) + .at-results:not(:focus-within) {
+    position:absolute; clip-path:inset(100%); pointer-events:none;
+  }
+  &[data-at-layout=grid] .at-choice {
+    flex-direction: column;
+    padding: 5px;
+    gap: 6px;
+    font-size: 13px;
+    position: relative;
+    min-width: 0;
+    min-height: max-content;
+    height: max-content;
+  }
+  &[data-at-layout=grid] .at-choice .at-thumbnail { width: 100%; height: auto; aspect-ratio: 1; min-height: 70px; }
+  &[data-at-layout=grid] .at-choice > span:last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  &[data-at-layout=grid] .at-choice[aria-pressed=true]::after {
+    position: absolute;
+    top: 5px;
+    inset-inline-end: 5px;
+    border-radius: 0 4px 0 4px;
+    padding: 3px 6px;
+    background: var(--surface-canvas);
+  }
+  .at-filters input {
+    border-color: transparent;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--ink, var(--text-main)) 6%, transparent);
+  }
+  .at-results { margin-block: 5px; }
+  .at-results button { padding-inline: 8px; font: inherit; color: var(--gold, var(--state-selection)); }
+  .at-choices { scrollbar-color:var(--line, var(--surface-line)) transparent; height: auto; flex: 1; min-height: 96px; padding: 5px 0; }
+  .at-choices .at-choice {
+    justify-content: flex-start;
+    gap: 12px;
+    font: 450 15px/1.3 var(--face-workspace);
+    padding: 6px 10px;
+    min-height: 45px;
+    margin-block-end: 2px;
+    color: var(--ink, var(--text-main));
+  }
+  .at-choice > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .at-choices .at-choice[aria-pressed=true] {
+    background: color-mix(in srgb, var(--gold, var(--state-selection)) 15%, transparent);
+    color: var(--gold, var(--state-selection));
+  }
+  .at-choices .at-choice[aria-pressed=true]::after {
+    font-size: 11px;
+    margin-inline-start: auto;
+  }
+  @media (forced-colors: active) {
+    .at-choice[aria-pressed=true] { border: 2px solid Highlight; }
+  }
 }
