@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+The React adapter adds [`AngleDial`](react/README.md) for whole-degree rotation by pointer, keyboard or numeric entry.
+
 ## 0.1.0-rc.6
 
 The browser package adds four opt-in [themes](docs/foundations.md#workspace-preferences).

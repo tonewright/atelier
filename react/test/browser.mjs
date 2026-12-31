@@ -23,6 +23,47 @@ try {
   await page.addStyleTag({ content: source(".css") });
   await page.addScriptTag({ content: source(".js") });
   const control = (role, name) => page.getByRole(role, { name });
+  const angle = control("slider", "Drehung");
+  await angle.scrollIntoViewIfNeeded();
+  await angle.press("End");
+  assert.equal(await angle.inputValue(), "180");
+  await angle.press("Home");
+  await angle.press("ArrowRight");
+  assert.equal(await angle.getAttribute("aria-valuetext"), "-179°");
+  const typeAngle = control("button", "Grad eingeben");
+  await typeAngle.click();
+  const entry = control("textbox", "Grad eingeben");
+  for (const raw of ["", "181", "0,5"]) {
+    await entry.fill(raw);
+    await entry.press("Enter");
+    assert.equal(await entry.getAttribute("aria-invalid"), "true");
+    assert.equal(await angle.inputValue(), "-179");
+  }
+  await entry.press("Escape");
+  assert.ok(await angle.evaluate(node => node === document.activeElement));
+  await typeAngle.press("Space");
+  await entry.fill("-42");
+  await entry.press("Enter");
+  assert.equal(await angle.inputValue(), "-42");
+  const dial = await angle.boundingBox();
+  const cx = dial.x + dial.width / 2, cy = dial.y + dial.height / 2;
+  const radius = dial.height * 0.39;
+  await page.mouse.click(cx + radius, cy);
+  assert.equal(await angle.inputValue(), "90");
+  await page.mouse.move(cx, cy - radius);
+  await page.mouse.down();
+  await page.mouse.move(cx - radius, cy);
+  assert.equal(await angle.inputValue(), "-90");
+  await page.keyboard.press("Escape");
+  await page.mouse.move(cx, cy + radius);
+  await page.mouse.up();
+  assert.equal(await angle.inputValue(), "90");
+  await page.mouse.move(cx - radius, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx, cy - radius);
+  await page.mouse.up();
+  assert.equal(await angle.inputValue(), "0");
+  await page.evaluate(() => scrollTo(0, 0));
   const track = control("slider", "Bild");
   assert.ok(await control("group", "Wiedergabe").isVisible());
   for (const button of [control("button", "Ende"), control("button", /Tempo/)]) {

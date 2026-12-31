@@ -1,4 +1,5 @@
 export { Action, Icon, Toggle } from "./actions.js";
+export { AngleDial } from "./angle.js";
 export { CollectionPanel } from "./collection.js";
 export { DecimalField, FindField, PropertyRow } from "./fields.js";
 export { ControlMessages, type ControlLabels } from "./messages.js";
