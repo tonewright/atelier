@@ -9,6 +9,7 @@ Atelier provides named visual decisions, input bindings and a desktop layout stu
 | `foundations/` | [Role definitions](../foundations/roles.tokens.json), generated [CSS](../foundations/roles.css), [font declarations](../foundations/fonts.css) and licensed font files | Local assets only |
 | `controls/` | [Reusable controls](controls.md), their styles and browser input bindings | Foundations and browser APIs |
 | `package/` | [Distribution manifest, declarations and package guide](decisions/005-package.md) | Public controls and foundations |
+| `react/` | [Optional React controls and workspace surfaces](../react/README.md) | Atelier browser package and the [adapter dependencies](decisions/005-package.md#react-adapter) |
 | `patterns/workspace/` | [Full-window composition](../patterns/workspace/workspace.css), including the frame, task-specific layouts, window constraints and display preferences | Foundations and browser APIs |
 | `showcase/` | [Interactive control guide](../showcase/index.html), translations, shared artwork, markup and viewing state | Controls, foundations and browser APIs |
 | `examples/fold/` | [Runnable example](../examples/fold/index.html), artwork, example interaction and simulated document history | Controls, foundations and browser APIs |

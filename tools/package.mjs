@@ -54,8 +54,7 @@ export function packageFiles() {
   return files
 }
 
-export function stagePackage(parent) {
-  const files = packageFiles()
+export function stagePackage(parent, files = packageFiles()) {
   const path = mkdtempSync(join(parent, 'atelier-'))
   for (const [name, content] of files) {
     const target = join(path, name)

@@ -1,16 +1,16 @@
-# Atelier · 0.1.0-rc.1
+# Atelier · 0.1.0-rc.2
 
-Experimental controls for creative editors. This prerelease has no runtime dependencies. Pin the exact archive while evaluating it. See [release and migration guidance](https://github.com/tonewright/atelier/blob/v0.1.0-rc.1/docs/releases.md).
+Experimental controls for creative editors. This prerelease has no runtime dependencies. Pin the exact archive while evaluating it. See [release and migration guidance](https://github.com/tonewright/atelier/blob/v0.1.0-rc.2/docs/releases.md).
 
 ## Try the preview
 
 Use the package asset from the matching GitHub prerelease or build it from source. From the repository root, run `node tools/package.mjs`. Change into the printed directory and run `npm pack --ignore-scripts --offline --pack-destination ..`. Copy the resulting archive from `dist/` into a disposable browser project and install it there.
 
 ```sh
-npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.1.0-rc.1.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund ./tonewright-atelier-0.1.0-rc.2.tgz
 ```
 
-For the examples below, use a browser project with a bundler that handles CSS imports. Place the HTML in the body and load the JavaScript from a module after it. Use one example per page. The [showcase](https://github.com/tonewright/atelier/tree/v0.1.0-rc.1/showcase) includes the style imports with each example.
+For the examples below, use a browser project with a bundler that handles CSS imports. Place the HTML in the body and load the JavaScript from a module after it. Use one example per page. The [showcase](https://github.com/tonewright/atelier/tree/v0.1.0-rc.2/showcase) includes the style imports with each example.
 
 ## Pair typefaces
 

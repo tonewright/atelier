@@ -8,11 +8,12 @@ import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { inspectFiles } from '../../tools/inspection.mjs'
 import * as candidate from '../../tools/package.mjs'
+import { reactFiles } from '../../tools/react-package.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
 const revision = git('rev-parse', 'HEAD')
-const prior = '9cbcf8fef6bc6e59f344cafdee389c520af3cef7'
+const prior = 'ef4142ac7e079054da2a051376e56a76ca3d0c75'
 assert.equal(git('status', '--porcelain'), '', 'Rehearse from a clean checkout')
 const folder = mkdtempSync(join(tmpdir(), 'atelier-upgrade-'))
 const node = (...args) => execFileSync(process.execPath, args, { cwd: folder, encoding: 'utf8' })
@@ -20,9 +21,8 @@ const npm = (...args) => node(process.env.npm_execpath, ...args,
   '--ignore-scripts', '--no-fund', '--no-audit', '--offline')
 const digest = data => createHash('sha256').update(data).digest('hex')
 
-function pack(builder) {
-  const sources = builder.packageFiles()
-  const [tar] = JSON.parse(npm('pack', builder.stagePackage(folder), '--json'))
+function pack(sources) {
+  const [tar] = JSON.parse(npm('pack', candidate.stagePackage(folder, sources), '--json'))
   inspectFiles(tar.files.map(file => file.path), sources)
   const bytes = readFileSync(join(folder, tar.filename))
   return { tar, sources, bytes }
@@ -53,11 +53,15 @@ try {
   const previous = join(folder, 'previous')
   mkdirSync(previous)
   execFileSync('tar', ['-xf', archive, '-C', previous])
-  const base = pack(await import(pathToFileURL(join(previous, 'tools/package.mjs'))))
-  const next = pack(candidate)
-  assert.equal(base.tar.version, '0.0.0-preview.0')
+  const builder = await import(pathToFileURL(join(previous, 'tools/package.mjs')))
+  const base = pack(builder.packageFiles())
+  const next = pack(candidate.packageFiles())
+  const react = pack(reactFiles())
+  assert.equal(react.tar.version, next.tar.version)
+  assert.ok(react.bytes.equals(pack(reactFiles()).bytes), 'React pack differs')
+  assert.equal(base.tar.version, '0.1.0-rc.1')
   assert.notEqual(next.tar.version, base.tar.version)
-  assert.ok(next.bytes.equals(pack(candidate).bytes), 'Repeated pack differs')
+  assert.ok(next.bytes.equals(pack(candidate.packageFiles()).bytes), 'Repeated pack differs')
   writeFileSync(join(folder, 'package.json'), '{"private":true}')
   install(base)
   install(next)
@@ -69,15 +73,18 @@ try {
   }
   mkdirSync(join(root, 'dist'), { recursive: true })
   const output = mkdtempSync(join(root, 'dist', 'release-'))
-  const name = next.tar.filename
-  const hash = digest(next.bytes)
-  writeFileSync(join(output, name), next.bytes)
-  writeFileSync(join(output, 'SHA256SUMS'), hash + '  ' + name + '\n')
-  writeFileSync(join(output, 'release.json'), JSON.stringify({
-    tag, revision, archive: name, sha256: hash, bytes: next.bytes.length,
-    files: [...next.sources].map(([path, body]) => ({ path, sha256: digest(body) }))
-  }, null, 2) + '\n')
-  console.log(tag, revision, hash, next.sources.size + ' files')
+  function describe({ tar, bytes, sources }) {
+    writeFileSync(join(output, tar.filename), bytes)
+    return {
+      archive: tar.filename, sha256: digest(bytes), bytes: bytes.length,
+      files: [...sources].map(([path, body]) => ({ path, sha256: digest(body) }))
+    }
+  }
+  const release = { tag, revision, ...describe(next), react: describe(react) }
+  const sums = [release, release.react].map(item => item.sha256 + '  ' + item.archive + '\n')
+  writeFileSync(join(output, 'SHA256SUMS'), sums.join(''))
+  writeFileSync(join(output, 'release.json'), JSON.stringify(release, null, 2) + '\n')
+  console.log(tag, revision, sums.join(''))
   console.log(relative(root, output))
 } finally {
   rmSync(folder, { recursive: true, force: true })

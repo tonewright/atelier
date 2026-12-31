@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-rc.2
+
+The [React 19 adapter](react/README.md) is available as a separate archive. It includes controlled inputs, a colour picker, collection panels, menus and a frame track. It uses React Aria Components for input behaviour and Lucide for icons.
+
+Browser consumers can update the archive and keep their current imports. The browser package has no new runtime dependencies or API changes. React editors should install both archives and import the adapter stylesheet once. It sets document defaults, including form styles and scrolling. Check other surfaces in the same document before upgrading.
+
 ## 0.1.0-rc.1
 
 First release candidate for browser editors. Use the [package guide](package/README.md) for installation and the [showcase](showcase/index.html) for working examples.

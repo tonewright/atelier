@@ -1,0 +1,258 @@
+.atelier,
+.at-status {
+  --at-text-xs: 13px;
+  --at-text-sm: 14px;
+  --at-text-base: 16px;
+  --at-text-md: 19px;
+  --at-control-h: 37px;
+  --at-control-h-sm: 31px;
+  font-family: var(--face-label);
+}
+
+.atelier {
+  --ink: var(--text-main);
+  --muted: var(--text-quiet);
+  --gold: var(--state-selection);
+  --line: var(--at-line);
+
+  @media (max-width: 1180px) {
+    --at-text-base: 15px;
+    .at-tool-group {
+      --at-text-base: 14px;
+    }
+  }
+  &[data-compact] {
+    --at-control-h: 32px;
+    --at-text-base: 14px;
+  }
+  > header,
+  > footer {
+    --at-text-base: 15px;
+  }
+  .at-action-row {
+    --at-control-h: 40px;
+    @media (max-height: 840px) {
+      --at-control-h: 34px;
+    }
+  }
+  .at-callout {
+    --at-text-base: 16px;
+  }
+
+  .at-toggle,
+  .at-dialog-heading,
+  .panelHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .at-toggle {
+    min-block-size: 24px;
+    padding-block: 0;
+  }
+
+  dialog {
+    background: var(--surface-canvas);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 24px;
+    box-shadow: var(--at-shadow-lg);
+    max-height: 90vh;
+  }
+  dialog::backdrop {
+    background: var(--at-shade);
+    backdrop-filter: blur(16px);
+  }
+
+  dialog.at-dialog {
+    inset: 0;
+    margin: auto;
+    inline-size: fit-content;
+    max-width: 90vw;
+  }
+
+  .at-picker {
+    max-width: 60%;
+  }
+  .at-picker .at-menu-button {
+    --at-bed: color-mix(in srgb, var(--gold) 9%, transparent);
+    --at-bed-hover: color-mix(in srgb, var(--gold) 16%, transparent);
+    color: var(--gold);
+    font: 500 15px/1.35 var(--face-workspace);
+  }
+  .at-trigger {
+    gap: 10px;
+  }
+  .at-trigger span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .at-trigger svg {
+    flex: none;
+  }
+  .at-search {
+    display: grid;
+    gap: 5px;
+    width: min(340px, 70vw);
+    max-height: 55vh;
+    overflow: auto;
+    margin-top: 12px;
+    padding: 4px;
+  }
+  .at-search .at-field {
+    font: inherit;
+    background: var(--surface-panel);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .at-search .at-search-results {
+    display: grid;
+    gap: 3px;
+  }
+  .at-search button {
+    height: auto;
+    min-height: 40px;
+    white-space: normal;
+    justify-content: space-between;
+    scroll-margin-top: 56px;
+    overflow-wrap: anywhere;
+  }
+  .at-search [aria-pressed="true"] {
+    color: var(--gold);
+  }
+  .at-trigger,
+  .at-select {
+    max-width: 60%;
+    background-color: color-mix(in srgb, var(--gold) 9%, transparent);
+    color: var(--gold);
+    border-color: transparent;
+    border-radius: 8px;
+    font: 500 15px/1.35 var(--face-workspace);
+    min-height: 36px;
+    padding-inline: 12px;
+  }
+  .at-select:is(:hover, :open):enabled {
+    background-color: color-mix(in srgb, var(--gold) 16%, transparent);
+    border-color: color-mix(in srgb, var(--gold) 36%, transparent);
+  }
+  .at-select::picker-icon {
+    color: currentColor;
+  }
+  .at-select::picker(select) {
+    padding: 5px;
+    border-radius: 10px;
+    border-color: var(--line);
+    min-inline-size: min(185px, 85vw);
+    background-color: var(--stage-raised);
+  }
+  .at-select option {
+    border-radius: 6px;
+    padding-inline: 11px;
+  }
+  @media (forced-colors: active) {
+    .at-select,
+    .at-select::picker(select) {
+      border-color: ButtonText;
+    }
+  }
+}
+
+/* A picker can fill a row or share it with its label. */
+.atelier .at-fill-choice :is(.at-picker, button.at-trigger) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: space-between;
+}
+.atelier .at-wide-choice .at-picker {
+  max-width: 100%;
+}
+.atelier .at-short-choice .at-menu-button {
+  padding-inline: var(--space-near);
+}
+.atelier .at-fill-choice.at-prominent > .at-picker .at-menu-button {
+  height: 100%;
+  color: inherit;
+  --at-bed: transparent;
+}
+.atelier .at-fill-choice.at-prominent > :is(.at-picker, .at-trigger) {
+  height: var(--at-picker-height, 44px);
+  background: #ffffff10;
+  color: var(--ink);
+  flex: none;
+}
+
+.at-toggle {
+  gap: var(--space-related);
+  font: 400 var(--size-body) / 1.35 var(--face-label);
+  color: var(--text-main);
+  min-block-size: var(--space-control);
+  cursor: pointer;
+}
+.at-toggle[data-disabled] {
+  color: var(--text-quiet);
+  cursor: default;
+}
+.at-toggle .at-toggle-track {
+  --at-accent: var(--state-selection);
+  --at-fg: var(--text-main);
+}
+
+.at-field > input {
+  min-width: 0;
+  width: 100%;
+  color: var(--at-fg);
+  background: transparent;
+  border: none;
+  outline: none;
+  user-select: text;
+  font: inherit;
+}
+
+.atelier .at-flat {
+  --at-bed: transparent;
+}
+.atelier .at-image-action {
+  --at-bed: transparent;
+  --at-bed-hover: transparent;
+  --at-bed-active: transparent;
+}
+.at-rows {
+  --at-setting-h: var(--at-sp-12);
+}
+.at-properties {
+  --at-gutter: 0px;
+  --at-setting-h: var(--at-control-h);
+}
+.at-properties .at-setting__control {
+  max-inline-size: 65%;
+}
+.at-loading .at-skeleton {
+  animation: none;
+  background: color-mix(in srgb, var(--text-main) 9%, transparent);
+  border-radius: 6px;
+}
+
+/* Reserve both endpoint radii, even in a clipped inspector. */
+.atelier aside .at-slider:not(.at-slider--inline) .at-slider__track,
+.atelier.at-inset-tracks .at-slider__track {
+  margin-inline: var(--at-sp-3);
+}
+.atelier .at-dock {
+  .at-panel__head {
+    padding: var(--padding) var(--padding) 0;
+    border: 0;
+  }
+  .at-panel__title {
+    font: 400 clamp(34px, 2.875vw, 52px) / 1.12 var(--face-title);
+    letter-spacing: -0.04em;
+  }
+}

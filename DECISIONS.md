@@ -11,6 +11,7 @@ Each decision has an owner below. Change the owner document first. If a later de
 | Visual regression checks and approval of changes | [003. Visual baseline](docs/decisions/003-visual-baseline.md) | Review protocol |
 | Precise values, gesture boundaries and numeric history | [004. Precision input](docs/decisions/004-precision-input.md) | A3 evaluation |
 | Package imports, TypeScript contracts and dependency policy | [005. Package boundary](docs/decisions/005-package.md) | Release candidate |
+| Optional React controls and provider boundary | [React adapter](docs/decisions/005-package.md#react-adapter) | Release candidate |
 | Versioning, deprecation, migration and publication | [Release policy](docs/releases.md) | A7.8 |
 | Typography, colour, layout and display defaults | [Foundations](docs/foundations.md) | Desktop reference |
 | Desktop visual trials, settings and measured coverage | [Lunaria](docs/studies/visuals.md) | A2 study |

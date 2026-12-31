@@ -38,3 +38,11 @@ test('keep foundations independent and examples downstream of patterns', () => {
   assert.ok(!dependencyAllowed('foundations/fonts.css', 'patterns/frame.css'))
   assert.ok(!dependencyAllowed('patterns/frame.css', 'examples/fold/study.css'))
 })
+
+test('only the adapter can reference its explicit package styles', () => {
+  const css = '@import "@tonewright/atelier/actions.css"'
+  assert.deepEqual(assetReferences('react/styles.css', css), [])
+  assert.deepEqual(assetReferences('controls/actions.css', css), ['controls/@tonewright/atelier/actions.css'])
+  assert.deepEqual(assetReferences('react/styles.css', '@import "@tonewright/atelier/private.css"'),
+    ['react/@tonewright/atelier/private.css'])
+})

@@ -4,7 +4,7 @@
 
 ## Decision
 
-Offer one package, `@tonewright/atelier`, with explicit entry points. A host should be able to bind a single slider without loading a typeface, styling its document or creating a workspace.
+Offer one framework-independent browser package, `@tonewright/atelier`, with explicit entry points. A host should be able to bind a single slider without loading a typeface, styling its document or creating a workspace.
 
 | Import after the package name | What it provides | Host responsibility |
 | --- | --- | --- |
@@ -39,6 +39,14 @@ The [default tests](../../tests/package.test.mjs) inspect the manifest, module e
 - Keep runtime imports independent of any host, UI framework, renderer and service. Prefer native input semantics. Evaluate an existing accessible primitive before implementing new device behaviour.
 - For a proposed dependency, record the task, alternative, licence, shipped size, maintenance owner, accessibility implications and removal path. A runtime addition requires revisiting this decision and the archive checks.
 - Keep test tools isolated. The default checks use Git and Node.js. The consumer fixture pins TypeScript 5.9.3 under Apache-2.0 to check declarations and rejected calls. A JavaScript import test alone misses type errors. The compiler stays outside the archive. Browser checks use the existing optional Chrome setup.
+
+## React adapter
+
+**Standing** Optional release candidate. The [React adapter](../../react/README.md) ships separately. It adds React components and an opt-in document stylesheet. The browser archive retains its original imports, dependency policy and checks.
+
+Atelier owns the controlled API, visual roles, message slots and workspace layout. [React Aria Components](https://react-spectrum.adobe.com/react-aria/) supplies keyboard interaction, focus management and accessible input semantics under Apache-2.0. A controlled colour edit can outlive a render while the host applies a change. The React picker therefore reports preview and end events directly instead of binding a synchronous browser editor to React-owned markup. React and React DOM 19 are MIT-licensed peers. Lucide React provides icons under the ISC licence and includes MIT-licensed Feather assets.
+
+Keep provider-specific selectors and tests inside the adapter. Changing providers requires checking the same controlled events, geometry and keyboard paths against the replacement. Removing the adapter leaves browser-only consumers unaffected. Review the [build and size notes](../../react/README.md) when changing dependencies.
 
 ## Alternatives and limits
 

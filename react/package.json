@@ -1,0 +1,53 @@
+{
+  "name": "@tonewright/atelier-react",
+  "version": "0.1.0-rc.2",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "description": "React controls and workspace surfaces for Atelier",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "styles.css",
+    "tsconfig.json"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "browser": "node test/browser.mjs",
+    "prepack": "npm run build && node -e \"require('node:fs').copyFileSync('../LICENSE','dist/LICENSE')\"",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.33.0",
+    "react-aria-components": "1.23.0"
+  },
+  "peerDependencies": {
+    "@tonewright/atelier": "0.1.0-rc.1 || 0.1.0-rc.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tonewright/atelier": "https://github.com/tonewright/atelier/releases/download/v0.1.0-rc.1/tonewright-atelier-0.1.0-rc.1.tgz",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.61.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "5.9.3"
+  }
+}

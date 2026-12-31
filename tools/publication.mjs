@@ -30,7 +30,12 @@ export function assetReferences(path, body) {
   if (path.endsWith('.css')) {
     for (const [, value] of body.matchAll(/(?:@import\s+|url\(\s*)["']?([^"'\s)]+)/gi)) refs.push(value)
   }
-  return refs.filter(ref => !ref.startsWith('#')).map(ref => {
+  // Package imports are resolved by the React consumer's bundler. Keep the
+  // exception local to its entry point and enumerate each permitted export.
+  const packageStyle = ref => path === 'react/styles.css' && (
+    /^@tonewright\/atelier\/(roles|actions|fonts|selection|surfaces)\.css$/.test(ref)
+  )
+  return refs.filter(ref => !ref.startsWith('#') && !packageStyle(ref)).map(ref => {
     if (/^(?:\/|[a-z][\w+.-]*:)/i.test(ref)) throw Error(path + ' needs a relative asset path')
     return posix.join(posix.dirname(path), ref.split(/[?#]/)[0])
   })
